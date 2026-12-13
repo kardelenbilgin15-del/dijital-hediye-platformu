@@ -1,0 +1,250 @@
+.tema-maket {
+  border: 1px solid;
+  border-radius: 3px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color var(--gecis-yumusak);
+}
+
+.maket-ust-serit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid;
+}
+
+.tema-maket-boyut-kart .maket-ust-serit {
+  padding-right: 2.35rem;
+}
+
+.maket-noktalar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.maket-noktalar span {
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 999px;
+}
+
+.maket-site-etiket {
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.maket-mini-nav {
+  display: inline-flex;
+  gap: 0.9rem;
+  font-size: 0.7rem;
+}
+
+.maket-govde {
+  padding: 0.95rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.tema-maket-boyut-buyuk .maket-govde {
+  padding: clamp(1.35rem, 3vw, 2rem);
+  gap: 1.35rem;
+}
+
+.maket-kahraman {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.maket-gun-etiketi {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tema-maket-boyut-buyuk .maket-gun-etiketi {
+  font-size: 0.74rem;
+}
+
+.maket-ana-baslik {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.tema-maket-boyut-buyuk .maket-ana-baslik {
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+}
+
+.maket-alt-baslik {
+  margin: 0;
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+
+.tema-maket-boyut-buyuk .maket-alt-baslik {
+  font-size: 0.86rem;
+}
+
+.maket-icerik-alani {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 0.6rem;
+}
+
+.tema-maket-boyut-buyuk .maket-icerik-alani {
+  gap: 1rem;
+}
+
+.maket-fotograf-cerceve {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 4.35rem;
+  padding: 0.5rem;
+  border: 1px solid;
+  border-radius: 2px;
+}
+
+.tema-maket-boyut-buyuk .maket-fotograf-cerceve {
+  min-height: 9.25rem;
+  padding: 1rem;
+}
+
+.maket-fotograf-siluet {
+  width: 3.2rem;
+  height: auto;
+}
+
+.tema-maket-boyut-buyuk .maket-fotograf-siluet {
+  width: 5rem;
+}
+
+.maket-fotograf-yazi {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.maket-mektup-blok {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem;
+  border: 1px solid;
+  border-radius: 2px;
+}
+
+.tema-maket-boyut-buyuk .maket-mektup-blok {
+  padding: 1.15rem;
+  gap: 0.65rem;
+}
+
+.maket-mektup-etiket {
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.tema-maket-boyut-buyuk .maket-mektup-etiket {
+  font-size: 0.7rem;
+}
+
+.maket-mektup-metin {
+  margin: 0;
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.maket-satir-cizgileri {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.maket-satir-cizgileri span {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  width: 100%;
+}
+
+.maket-satir-cizgileri span:last-child {
+  width: 68%;
+}
+
+.maket-alt-bilgi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid;
+  font-size: 0.72rem;
+}
+
+/* Tema Bazlı Özgün Yerleşim ve Stil Karakterleri */
+.tema-maket-romantik .maket-kahraman,
+.tema-maket-glamour .maket-kahraman {
+  text-align: center;
+  align-items: center;
+}
+
+.tema-maket-romantik .maket-fotograf-cerceve {
+  border-radius: 999px 999px 2px 2px;
+}
+
+.tema-maket-vintage .maket-govde {
+  margin: 0.55rem;
+  border: 1px double;
+}
+
+.tema-maket-vintage .maket-ana-baslik {
+  font-style: italic;
+}
+
+.tema-maket-glamour .maket-govde {
+  margin: 0.55rem;
+  border: 1px solid;
+}
+
+.tema-maket-editorial .maket-ana-baslik {
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.tema-maket-editorial .maket-kahraman {
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid currentColor;
+}
+
+.tema-maket-eglenceli .maket-fotograf-cerceve {
+  transform: rotate(-1.5deg);
+}
+
+.tema-maket-eglenceli .maket-mektup-blok {
+  border-radius: 8px;
+}
+
+@media (max-width: 520px) {
+  .tema-maket-boyut-buyuk .maket-icerik-alani {
+    grid-template-columns: 1fr;
+  }
+
+  .maket-mini-nav {
+    display: none;
+  }
+}

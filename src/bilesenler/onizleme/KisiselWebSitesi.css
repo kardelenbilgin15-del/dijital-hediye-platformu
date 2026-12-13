@@ -1,0 +1,745 @@
+.kws-sayfa {
+  min-height: calc(100vh - 3.5rem);
+  background-color: var(--kws-zemin);
+  color: var(--kws-metin);
+  font-family: var(--kws-govde-font);
+  padding: clamp(2rem, 5vw, 4.5rem) clamp(1rem, 3vw, 2.5rem);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.kws-cerceve {
+  width: min(100%, 1060px);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* Üst Başlık / Kahraman Alanı */
+.kws-ust-bilgi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.kws-ust-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.kws-gun-etiketi {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--kws-vurgu);
+}
+
+.kws-ozel-tarih {
+  font-size: 0.85rem;
+  color: var(--kws-ikincil-metin);
+}
+
+.kws-ana-baslik {
+  margin: 0;
+  font-family: var(--kws-baslik-font);
+  font-size: clamp(2.2rem, 5.2vw, 4.1rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--kws-metin);
+  overflow-wrap: anywhere;
+}
+
+.kws-alici-satir {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--kws-vurgu);
+}
+
+.kws-alici-satir strong {
+  color: var(--kws-metin);
+  font-weight: 600;
+}
+
+.kws-kisa-aciklama {
+  margin: 0;
+  max-width: 58ch;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.65;
+  color: var(--kws-ikincil-metin);
+  overflow-wrap: anywhere;
+}
+
+.kws-sus-ayrac {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: min(100%, 16rem);
+  margin-top: 0.5rem;
+}
+
+.kws-ayrac-cizgi {
+  flex: 1;
+  height: 1px;
+  background-color: var(--kws-cerceve);
+}
+
+.kws-ayrac-simge {
+  font-size: 0.8rem;
+  color: var(--kws-vurgu);
+}
+
+/* Ana Akış */
+.kws-ana-akis {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 5vw, 4rem);
+}
+
+.kws-bolum-ust {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.kws-bolum-etiket {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--kws-vurgu);
+}
+
+.kws-bolum-sayac {
+  font-family: var(--kws-baslik-font);
+  font-size: 1.05rem;
+  color: var(--kws-ikincil-metin);
+}
+
+/* Kişisel Mektup */
+.kws-mektup-bolumu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+  background-color: var(--kws-ikincil-zemin);
+  border: 1px solid var(--kws-cerceve);
+  border-radius: 3px;
+}
+
+.kws-mektup-metin {
+  margin: 0;
+  font-family: var(--kws-baslik-font);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  line-height: 1.75;
+  color: var(--kws-metin);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Fotoğraf Galerisi */
+.kws-foto-izgara {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.65rem);
+  align-items: start;
+}
+
+.kws-foto-izgara.tek-foto {
+  grid-template-columns: 1fr;
+}
+
+.kws-foto-kart {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  border: 1px solid var(--kws-cerceve);
+  background-color: var(--kws-ikincil-zemin);
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.kws-foto-kutu {
+  overflow: hidden;
+  background-color: var(--kws-zemin);
+}
+
+.kws-foto-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.kws-foto-izgara.tek-foto .kws-foto-img,
+.kws-foto-tekli .kws-foto-img {
+  aspect-ratio: auto;
+  max-height: 70vh;
+  object-fit: contain;
+  margin-inline: auto;
+}
+
+.kws-foto-no {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--kws-ikincil-metin);
+}
+
+/* Videolar */
+.kws-video-izgara {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.65rem);
+}
+
+.kws-video-izgara.tek-video {
+  grid-template-columns: 1fr;
+}
+
+.kws-video-kart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.65rem;
+  background-color: var(--kws-ikincil-zemin);
+  border: 1px solid var(--kws-cerceve);
+  border-radius: 3px;
+}
+
+.kws-video-oynatici {
+  width: 100%;
+  height: auto;
+  max-height: 68vh;
+  background-color: #161412;
+  border-radius: 2px;
+  display: block;
+}
+
+.kws-video-no {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--kws-ikincil-metin);
+}
+
+/* Ek Bölümler */
+.kws-ek-bolumler-alani {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+}
+
+.kws-ek-bolum-kart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: clamp(1.25rem, 2.6vw, 1.85rem);
+  background-color: var(--kws-ikincil-zemin);
+  border: 1px solid var(--kws-cerceve);
+  border-radius: 3px;
+}
+
+.kws-ek-no {
+  font-family: var(--kws-baslik-font);
+  font-size: 1.05rem;
+  color: var(--kws-vurgu);
+}
+
+.kws-ek-baslik {
+  margin: 0;
+  font-family: var(--kws-baslik-font);
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--kws-metin);
+  overflow-wrap: anywhere;
+}
+
+.kws-ek-icerik {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--kws-ikincil-metin);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Alt İmza */
+.kws-alt-imza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--kws-cerceve);
+  font-size: 0.85rem;
+  color: var(--kws-ikincil-metin);
+}
+
+.kws-tema-etiket {
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--kws-vurgu);
+}
+
+/* Boş İçerik Durumu */
+.kws-bos-durum {
+  padding: clamp(2rem, 5vw, 3.5rem);
+  background-color: var(--kws-ikincil-zemin);
+  border: 1px solid var(--kws-cerceve);
+  border-radius: 4px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.kws-bos-baslik {
+  margin: 0;
+  font-family: var(--kws-baslik-font);
+  font-size: 1.75rem;
+  font-weight: 500;
+}
+
+.kws-bos-aciklama {
+  margin: 0;
+  max-width: 34rem;
+  color: var(--kws-ikincil-metin);
+}
+
+.kws-bos-dugme {
+  margin-top: 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.4rem;
+  border: 1px solid var(--kws-cerceve);
+  background-color: var(--kws-zemin);
+  color: var(--kws-metin);
+  border-radius: 3px;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+/* =====================================================================
+   1. MINIMALIST: Bol beyaz alan, mimari çizgiler, duru asimetrik galeri
+   ===================================================================== */
+.kws-tema-minimalist .kws-cerceve {
+  width: min(100%, 920px);
+  gap: clamp(3.25rem, 6.5vw, 5.25rem);
+}
+
+.kws-tema-minimalist .kws-ust-bilgi {
+  padding-bottom: clamp(1.75rem, 4vw, 2.75rem);
+  border-bottom: 1px solid var(--kws-cerceve);
+}
+
+.kws-tema-minimalist .kws-ana-baslik {
+  font-size: clamp(2rem, 4.4vw, 3.35rem);
+  letter-spacing: -0.03em;
+}
+
+.kws-tema-minimalist .kws-mektup-bolumu {
+  background-color: transparent;
+  border: 0;
+  border-left: 1px solid var(--kws-cerceve);
+  border-radius: 0;
+  padding: 0.25rem 0 0.25rem clamp(1.25rem, 3vw, 2.5rem);
+  max-width: 62ch;
+}
+
+.kws-tema-minimalist .kws-mektup-metin {
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  line-height: 1.85;
+}
+
+.kws-tema-minimalist .kws-foto-izgara:not(.tek-foto) .kws-foto-kart.ilk-kart {
+  grid-column: 1 / -1;
+}
+
+.kws-tema-minimalist .kws-foto-izgara:not(.tek-foto) .kws-foto-kart.ilk-kart .kws-foto-img {
+  aspect-ratio: 16 / 9;
+}
+
+.kws-tema-minimalist .kws-foto-kart {
+  border: 0;
+  background-color: transparent;
+  border-radius: 0;
+}
+
+.kws-tema-minimalist .kws-ek-bolumler-alani {
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.kws-tema-minimalist .kws-ek-bolum-kart {
+  background-color: transparent;
+  border: 0;
+  border-top: 1px solid var(--kws-cerceve);
+  border-radius: 0;
+  padding: 1.5rem 0 0;
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  column-gap: 1.5rem;
+}
+
+.kws-tema-minimalist .kws-ek-no {
+  grid-row: 1 / span 2;
+}
+
+/* =====================================================================
+   2. VINTAGE: Çift çerçeveli albüm, polaroid kartlar, damgalı tarih
+   ===================================================================== */
+.kws-tema-vintage .kws-cerceve {
+  padding: clamp(1.5rem, 4vw, 3.25rem);
+  border: 3px double var(--kws-cerceve);
+  background-color: var(--kws-zemin);
+  box-shadow: 0 18px 45px rgba(59, 47, 38, 0.06);
+}
+
+.kws-tema-vintage .kws-ust-bilgi {
+  align-items: center;
+  text-align: center;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--kws-cerceve);
+}
+
+.kws-tema-vintage .kws-ust-meta {
+  justify-content: center;
+}
+
+.kws-tema-vintage .kws-ozel-tarih {
+  padding: 0.2rem 0.65rem;
+  border: 1px dashed var(--kws-vurgu);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+.kws-tema-vintage .kws-ana-baslik {
+  font-style: italic;
+}
+
+.kws-tema-vintage .kws-kisa-aciklama {
+  margin-inline: auto;
+}
+
+.kws-tema-vintage .kws-mektup-bolumu {
+  border: 1px solid var(--kws-cerceve);
+  outline: 1px solid var(--kws-cerceve);
+  outline-offset: -6px;
+}
+
+.kws-tema-vintage .kws-mektup-metin {
+  font-style: italic;
+}
+
+.kws-tema-vintage .kws-foto-izgara:not(.tek-foto) {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.75rem;
+}
+
+.kws-tema-vintage .kws-foto-kart {
+  padding: 0.65rem 0.65rem 1.25rem;
+  background-color: #fffdf9;
+  border-color: var(--kws-cerceve);
+  box-shadow: 0 8px 20px rgba(59, 47, 38, 0.08);
+  transform: rotate(-1.3deg);
+  transition: transform 0.25s ease;
+}
+
+.kws-tema-vintage .kws-foto-kart:nth-child(even) {
+  transform: rotate(1.2deg);
+}
+
+.kws-tema-vintage .kws-foto-kart:hover {
+  transform: rotate(0deg);
+}
+
+.kws-tema-vintage .kws-foto-no {
+  padding-top: 0.35rem;
+  text-align: center;
+  font-family: var(--kws-baslik-font);
+  font-style: italic;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: none;
+}
+
+/* =====================================================================
+   3. ROMANTIK: Merkezlenmiş şiirsel denge, kemer çerçeveli baş fotoğraf
+   ===================================================================== */
+.kws-tema-romantik .kws-cerceve {
+  width: min(100%, 960px);
+}
+
+.kws-tema-romantik .kws-ust-bilgi {
+  align-items: center;
+  text-align: center;
+}
+
+.kws-tema-romantik .kws-ust-meta {
+  justify-content: center;
+}
+
+.kws-tema-romantik .kws-kisa-aciklama {
+  margin-inline: auto;
+}
+
+.kws-tema-romantik .kws-mektup-bolumu {
+  text-align: center;
+  align-items: center;
+  border-radius: 14px;
+  max-width: 48rem;
+  margin-inline: auto;
+}
+
+.kws-tema-romantik .kws-mektup-metin {
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  line-height: 1.85;
+}
+
+.kws-tema-romantik .kws-foto-kart {
+  border-radius: 12px;
+}
+
+.kws-tema-romantik .kws-foto-kart.ilk-kart {
+  border-radius: 999px 999px 14px 14px;
+}
+
+.kws-tema-romantik .kws-foto-kart.ilk-kart .kws-foto-img {
+  aspect-ratio: 4 / 5;
+}
+
+.kws-tema-romantik .kws-foto-izgara:not(.tek-foto) .kws-foto-kart:not(.ilk-kart) .kws-foto-img {
+  aspect-ratio: 4 / 3;
+}
+
+.kws-tema-romantik .kws-ek-bolum-kart {
+  border-radius: 12px;
+  text-align: center;
+  align-items: center;
+}
+
+/* =====================================================================
+   4. GLAMOUR: Gece antrasit & şampanya çerçeve, müze galerisi estetiği
+   ===================================================================== */
+.kws-tema-glamour .kws-cerceve {
+  padding: clamp(1.75rem, 4.5vw, 3.5rem);
+  border: 1px solid rgba(201, 177, 140, 0.35);
+  outline: 1px solid rgba(201, 177, 140, 0.14);
+  outline-offset: 8px;
+}
+
+.kws-tema-glamour .kws-ust-bilgi {
+  align-items: center;
+  text-align: center;
+  padding-bottom: 1.75rem;
+}
+
+.kws-tema-glamour .kws-ust-meta {
+  justify-content: center;
+}
+
+.kws-tema-glamour .kws-ana-baslik {
+  letter-spacing: 0.01em;
+}
+
+.kws-tema-glamour .kws-mektup-bolumu {
+  border-left: 2px solid var(--kws-vurgu);
+  padding-left: clamp(1.5rem, 3.5vw, 2.5rem);
+}
+
+.kws-tema-glamour .kws-foto-kart {
+  padding: 0.55rem;
+  border-color: rgba(201, 177, 140, 0.32);
+}
+
+.kws-tema-glamour .kws-foto-izgara:not(.tek-foto) .kws-foto-kart.ilk-kart {
+  grid-column: 1 / -1;
+}
+
+.kws-tema-glamour .kws-foto-izgara:not(.tek-foto) .kws-foto-kart.ilk-kart .kws-foto-img {
+  aspect-ratio: 16 / 9;
+}
+
+.kws-tema-glamour .kws-video-kart {
+  border-color: rgba(201, 177, 140, 0.32);
+}
+
+.kws-tema-glamour .kws-ek-bolum-kart {
+  border-color: rgba(201, 177, 140, 0.28);
+}
+
+/* =====================================================================
+   5. EDITORIAL: Dergi kapağı mizanpajı, iki sütunlu hikâye ve baş harf
+   ===================================================================== */
+.kws-tema-editorial .kws-ust-bilgi {
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid var(--kws-metin);
+}
+
+.kws-tema-editorial .kws-ust-meta {
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--kws-cerceve);
+}
+
+.kws-tema-editorial .kws-ana-baslik {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 600;
+  font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+}
+
+.kws-tema-editorial .kws-editorial-hikaye {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.kws-tema-editorial .kws-editorial-mektup {
+  background-color: transparent;
+  border: 0;
+  border-top: 2px solid var(--kws-metin);
+  border-radius: 0;
+  padding: 1.25rem 0 0;
+}
+
+.kws-tema-editorial .kws-mektup-metin {
+  font-family: var(--kws-govde-font);
+  font-size: 1.05rem;
+  line-height: 1.82;
+}
+
+.kws-tema-editorial .kws-mektup-metin::first-letter {
+  font-family: var(--kws-baslik-font);
+  font-size: 3rem;
+  font-weight: 600;
+  float: left;
+  line-height: 0.85;
+  padding-right: 0.5rem;
+  padding-top: 0.15rem;
+  color: var(--kws-metin);
+}
+
+.kws-tema-editorial .kws-foto-kart {
+  border-radius: 0;
+  padding: 0.5rem;
+}
+
+.kws-tema-editorial .kws-foto-no {
+  padding-top: 0.25rem;
+}
+
+.kws-tema-editorial .kws-ek-bolum-kart {
+  background-color: transparent;
+  border: 0;
+  border-top: 1px solid var(--kws-metin);
+  border-radius: 0;
+  padding: 1.15rem 0 0;
+}
+
+/* =====================================================================
+   6. EGLENCELI: Sıcak kartlar, hap rozetler, enerjik anı panosu
+   ===================================================================== */
+.kws-tema-eglenceli .kws-gun-etiketi {
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--kws-cerceve);
+  border-radius: 999px;
+  background-color: var(--kws-ikincil-zemin);
+}
+
+.kws-tema-eglenceli .kws-mektup-bolumu {
+  border-radius: 16px;
+  border-width: 2px;
+}
+
+.kws-tema-eglenceli .kws-foto-izgara:not(.tek-foto) {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.kws-tema-eglenceli .kws-foto-kart {
+  border-radius: 14px;
+  padding: 0.5rem;
+  border-width: 2px;
+  transform: rotate(-0.7deg);
+  transition: transform 0.22s ease;
+}
+
+.kws-tema-eglenceli .kws-foto-kart:nth-child(even) {
+  transform: rotate(0.8deg);
+}
+
+.kws-tema-eglenceli .kws-foto-kart:hover {
+  transform: rotate(0deg);
+}
+
+.kws-tema-eglenceli .kws-foto-kutu {
+  border-radius: 10px;
+}
+
+.kws-tema-eglenceli .kws-foto-no {
+  padding-inline: 0.25rem;
+  color: var(--kws-vurgu);
+  font-weight: 600;
+}
+
+.kws-tema-eglenceli .kws-video-kart,
+.kws-tema-eglenceli .kws-ek-bolum-kart {
+  border-radius: 16px;
+  border-width: 2px;
+}
+
+.kws-tema-eglenceli .kws-ek-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background-color: var(--kws-zemin);
+  border: 1px solid var(--kws-cerceve);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+/* =====================================================================
+   TABLET & MOBIL DUYARLILIK
+   ===================================================================== */
+@media (max-width: 820px) {
+  .kws-tema-editorial .kws-editorial-hikaye {
+    grid-template-columns: 1fr;
+  }
+
+  .kws-ek-bolumler-alani {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .kws-foto-izgara,
+  .kws-video-izgara {
+    grid-template-columns: 1fr;
+  }
+
+  .kws-tema-minimalist .kws-ek-bolum-kart {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  .kws-tema-glamour .kws-cerceve {
+    outline-offset: 4px;
+  }
+}

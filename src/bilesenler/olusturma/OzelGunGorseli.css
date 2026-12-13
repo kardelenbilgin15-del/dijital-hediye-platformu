@@ -1,0 +1,33 @@
+.ozel-gun-gorsel-karti {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 7.75rem;
+  border-radius: 2px;
+  border: 1px solid var(--renk-sinir);
+  overflow: hidden;
+  transition: border-color var(--gecis-yumusak);
+}
+
+.ozel-gun-kart-sira {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.75rem;
+  font-family: var(--yazi-serif);
+  font-size: 0.95rem;
+  color: var(--renk-antrasit-soluk);
+}
+
+.ozel-gun-svg-cerceve {
+  width: 7.5rem;
+  height: 5.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ozel-gun-svg {
+  width: 100%;
+  height: 100%;
+}

@@ -1,0 +1,48 @@
+.marka-alani {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.marka-kapsam {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.marka-gecici-cerceve {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.36rem 0.85rem;
+  border: 1px dashed var(--renk-sinir-guclu);
+  border-radius: 3px;
+  background-color: var(--renk-fildisi);
+  transition: border-color var(--gecis-yumusak), background-color var(--gecis-yumusak);
+}
+
+.marka-alani:hover .marka-gecici-cerceve {
+  border-color: var(--renk-antrasit);
+  background-color: var(--renk-krem);
+}
+
+.marka-gecici-metin {
+  font-family: var(--yazi-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  color: var(--renk-antrasit);
+}
+
+.marka-alt-yazi {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--renk-antrasit-soluk);
+}
+
+.marka-logo {
+  height: 2rem;
+  width: auto;
+}

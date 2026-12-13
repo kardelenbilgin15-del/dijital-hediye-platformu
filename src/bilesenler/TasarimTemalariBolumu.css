@@ -1,0 +1,173 @@
+.tasarim-temalari-bolumu {
+  background-color: var(--renk-krem);
+}
+
+.temalar-baslik-alani {
+  margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+}
+
+.temalar-izgara {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.tema-karti {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--renk-fildisi);
+  border: 1px solid var(--renk-sinir);
+  border-radius: 2px;
+  padding: 1.15rem;
+  transition: border-color var(--gecis-yumusak), transform var(--gecis-yumusak);
+}
+
+.tema-karti:hover {
+  border-color: var(--renk-sinir-guclu);
+  transform: translateY(-2px);
+}
+
+.tema-vitrin {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 10.5rem;
+  padding: 1.25rem;
+  border: 1px solid;
+  border-radius: 1px;
+}
+
+.tema-vitrin-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.75rem;
+}
+
+.tema-vitrin-cizgi {
+  width: 2rem;
+  height: 1px;
+}
+
+.tema-palet-noktalari {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.tema-palet-nokta {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 999px;
+  border: 1px solid;
+}
+
+.tema-vitrin-baslik {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.tema-vitrin-alt {
+  margin: 0.35rem 0 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+/* Tema bazlı tipografi karakterleri */
+.tema-yazi-duz .tema-vitrin-baslik {
+  font-family: var(--yazi-duz);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.tema-yazi-serif .tema-vitrin-baslik {
+  font-family: var(--yazi-serif);
+  font-weight: 500;
+}
+
+.tema-yazi-serif-italik .tema-vitrin-baslik {
+  font-family: var(--yazi-serif);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.tema-yazi-editorial .tema-vitrin-baslik {
+  font-family: var(--yazi-serif);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-size: 1.2rem;
+}
+
+.tema-yazi-duz-yumusak .tema-vitrin-baslik {
+  font-family: var(--yazi-duz);
+  font-size: 1.28rem;
+  font-weight: 600;
+}
+
+.tema-govde {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.25rem 0.25rem 0.25rem;
+}
+
+.tema-baslik-satir {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.tema-ad {
+  margin: 0;
+  font-family: var(--yazi-serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  color: var(--renk-antrasit);
+}
+
+.tema-renk-etiket {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--renk-antrasit-soluk);
+}
+
+.tema-tanim {
+  margin: 0.65rem 0 1.25rem;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--renk-antrasit-soluk);
+  flex: 1;
+}
+
+.tema-baglanti {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--renk-antrasit);
+  transition: gap var(--gecis-yumusak), color var(--gecis-yumusak);
+}
+
+.tema-baglanti:hover {
+  gap: 0.7rem;
+  color: var(--renk-gul-kurusu-koyu);
+}
+
+@media (max-width: 980px) {
+  .temalar-izgara {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .temalar-izgara {
+    grid-template-columns: 1fr;
+  }
+}

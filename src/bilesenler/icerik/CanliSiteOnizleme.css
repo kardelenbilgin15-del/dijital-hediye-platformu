@@ -1,0 +1,384 @@
+.canli-onizleme-panel {
+  position: sticky;
+  top: 5.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.canli-panel-ust {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.canli-panel-etiket {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--renk-gul-kurusu-koyu);
+}
+
+.canli-panel-baslik {
+  margin: 0.15rem 0 0;
+  font-family: var(--yazi-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--renk-antrasit);
+}
+
+.canli-site-tuval {
+  border: 1px solid;
+  border-radius: 3px;
+  overflow: hidden;
+  transition: background-color var(--gecis-yumusak), color var(--gecis-yumusak);
+}
+
+.canli-ust-cubuk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid;
+}
+
+.canli-site-etiket {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.canli-site-govde {
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.45rem;
+}
+
+.canli-kahraman {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.canli-meta-satir {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.canli-gun-rozet {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.canli-tarih {
+  font-size: 0.78rem;
+}
+
+.canli-site-baslik {
+  margin: 0.15rem 0 0;
+  font-size: clamp(1.65rem, 2.6vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.12;
+  word-break: break-word;
+}
+
+.canli-alici-satir {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.canli-kisa-aciklama {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.canli-bolum {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.canli-bolum-etiket {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.canli-fotograf-izgara {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.canli-fotograf-izgara.tekli {
+  grid-template-columns: 1fr;
+}
+
+.canli-foto-cerceve {
+  margin: 0;
+  border: 1px solid;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.canli-foto-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.canli-bos-galeri {
+  padding: 1.35rem 1rem;
+  border: 1px dashed;
+  border-radius: 2px;
+  text-align: center;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.canli-mesaj-kutusu {
+  padding: 1.2rem 1.25rem;
+  border: 1px solid;
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.canli-mesaj-metin {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.canli-mesaj-metin.yer-tutucu {
+  opacity: 0.65;
+  font-style: italic;
+}
+
+.canli-video-izgara {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+.canli-video-cerceve {
+  padding: 0.4rem;
+  border: 1px solid;
+  border-radius: 2px;
+}
+
+.canli-video-oynatici {
+  width: 100%;
+  max-height: 15rem;
+  border-radius: 2px;
+  display: block;
+}
+
+.canli-ek-bolumler {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.canli-ek-bolum {
+  padding: 1rem 1.15rem;
+  border: 1px solid;
+  border-radius: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.canli-ek-baslik {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.canli-ek-icerik {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.canli-site-alt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding-top: 0.9rem;
+  border-top: 1px solid;
+  font-size: 0.75rem;
+}
+
+/* =====================================================
+   6 TEMA İÇİN ÖZGÜN TASARIM DİLİ VE YERLEŞİM FARKLARI
+   ===================================================== */
+
+/* 1. Minimalist: Geniş nefes alan boşluklar, sol hizalı duru çizgiler */
+.canli-tema-minimalist .canli-site-govde {
+  gap: 1.85rem;
+  padding: clamp(1.5rem, 3vw, 2.35rem);
+}
+
+.canli-tema-minimalist .canli-kahraman {
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid;
+}
+
+.canli-tema-minimalist .canli-site-baslik {
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  letter-spacing: -0.02em;
+}
+
+/* 2. Vintage: Çift çizgili kartpostal çerçeve, Polaroid foto marjı, italik serif */
+.canli-tema-vintage .canli-site-govde {
+  margin: 0.65rem;
+  border: 1px double;
+  gap: 1.5rem;
+}
+
+.canli-tema-vintage .canli-site-baslik {
+  font-style: italic;
+}
+
+.canli-tema-vintage .canli-foto-cerceve {
+  padding: 0.45rem 0.45rem 0.95rem;
+  background-color: #FFFDF9 !important;
+  transform: rotate(-1.2deg);
+}
+
+.canli-tema-vintage .canli-foto-cerceve:nth-child(even) {
+  transform: rotate(1.1deg);
+}
+
+.canli-tema-vintage .canli-tarih {
+  padding: 0.15rem 0.5rem;
+  border: 1px dashed;
+  font-size: 0.72rem;
+}
+
+/* 3. Romantik: Merkezlenmiş şiirsel denge, kemer çerçeveli baş fotoğraf */
+.canli-tema-romantik .canli-kahraman {
+  text-align: center;
+  align-items: center;
+}
+
+.canli-tema-romantik .canli-foto-cerceve.ilk-foto {
+  border-radius: 999px 999px 4px 4px;
+}
+
+.canli-tema-romantik .canli-mesaj-kutusu {
+  text-align: center;
+  border-radius: 6px;
+}
+
+.canli-tema-romantik .canli-mesaj-metin {
+  font-style: italic;
+  font-size: 1.18rem;
+}
+
+/* 4. Glamour: Gece antrasit & şampanya altın iç çerçeve, yüksek kontrast serif */
+.canli-tema-glamour .canli-site-govde {
+  margin: 0.65rem;
+  border: 1px solid;
+  gap: 1.6rem;
+}
+
+.canli-tema-glamour .canli-kahraman {
+  text-align: center;
+  align-items: center;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid;
+}
+
+.canli-tema-glamour .canli-foto-cerceve {
+  padding: 0.35rem;
+}
+
+.canli-tema-glamour .canli-mesaj-kutusu {
+  border-left: 2px solid #C9B18C;
+}
+
+/* 5. Editorial: Dergi kapağı mizanpajı, üst çizgi ve asimetrik ilk fotoğraf */
+.canli-tema-editorial .canli-kahraman {
+  padding-bottom: 1rem;
+  border-bottom: 2px solid currentColor;
+}
+
+.canli-tema-editorial .canli-site-baslik {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.3vw, 1.95rem);
+}
+
+.canli-tema-editorial .canli-fotograf-izgara:not(.tekli) .canli-foto-cerceve.ilk-foto {
+  grid-column: 1 / -1;
+}
+
+.canli-tema-editorial .canli-ek-bolumler {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* 6. Eğlenceli: Yumuşak yuvarlatılmış kartlar, hap rozet, sıcak ritim */
+.canli-tema-eglenceli .canli-gun-rozet {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid;
+  border-radius: 999px;
+}
+
+.canli-tema-eglenceli .canli-foto-cerceve {
+  border-radius: 10px;
+}
+
+.canli-tema-eglenceli .canli-mesaj-kutusu,
+.canli-tema-eglenceli .canli-ek-bolum {
+  border-radius: 10px;
+}
+
+.canli-modal-kutu {
+  width: min(100%, 56rem);
+  max-height: 92vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background-color: var(--renk-fildisi);
+  border: 1px solid var(--renk-sinir);
+  border-radius: 4px;
+}
+
+@media (max-width: 1080px) {
+  .canli-onizleme-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .canli-fotograf-izgara,
+  .canli-tema-editorial .canli-ek-bolumler {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,40 @@
+.yasal-sayfa {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  background-color: var(--renk-kirik-beyaz);
+}
+
+.yasal-icerik-alani {
+  max-width: 48rem;
+}
+
+.yasal-giris {
+  margin: 1.5rem 0 2.5rem;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--renk-antrasit-soluk);
+}
+
+.yasal-maddeler {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding-block: 2rem;
+  margin-bottom: 2.25rem;
+  border-top: 1px solid var(--renk-sinir);
+  border-bottom: 1px solid var(--renk-sinir);
+}
+
+.yasal-madde-baslik {
+  margin: 0 0 0.5rem;
+  font-family: var(--yazi-serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  color: var(--renk-antrasit);
+}
+
+.yasal-madde-metin {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--renk-antrasit-soluk);
+}

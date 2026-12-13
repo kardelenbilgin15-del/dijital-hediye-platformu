@@ -1,0 +1,56 @@
+.video-listesi {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.video-onizleme-kart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.7rem;
+  background-color: var(--renk-kirik-beyaz);
+  border: 1px solid var(--renk-sinir);
+  border-radius: 3px;
+}
+
+.video-oynatici {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background-color: var(--renk-antrasit);
+  border-radius: 2px;
+  object-fit: cover;
+}
+
+.video-kart-alt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.video-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.video-dosya-adi {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--renk-antrasit);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.video-boyut {
+  font-size: 0.72rem;
+  color: var(--renk-antrasit-soluk);
+}
+
+@media (max-width: 640px) {
+  .video-listesi {
+    grid-template-columns: 1fr;
+  }
+}

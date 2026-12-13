@@ -1,0 +1,73 @@
+.alt-bilgi {
+  background-color: var(--renk-krem);
+  border-top: 1px solid var(--renk-sinir);
+  padding-block: clamp(3.5rem, 6vw, 4.75rem) 2rem;
+}
+
+.alt-bilgi-ust {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 0.8fr) minmax(0, 0.8fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--renk-sinir);
+}
+
+.alt-bilgi-aciklama {
+  margin: 1.15rem 0 0;
+  max-width: 24rem;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--renk-antrasit-soluk);
+}
+
+.alt-bilgi-baslik {
+  margin: 0 0 1rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--renk-antrasit-soluk);
+}
+
+.alt-bilgi-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+}
+
+.alt-bilgi-liste a,
+.alt-bilgi-buton-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--renk-antrasit-yumusak);
+  text-align: left;
+  transition: color var(--gecis-yumusak);
+}
+
+.alt-bilgi-liste a:hover,
+.alt-bilgi-buton-link:hover {
+  color: var(--renk-gul-kurusu-koyu);
+}
+
+.alt-bilgi-taban {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 1.5rem;
+  font-size: 0.8rem;
+  color: var(--renk-antrasit-soluk);
+}
+
+@media (max-width: 820px) {
+  .alt-bilgi-ust {
+    grid-template-columns: 1fr;
+  }
+}

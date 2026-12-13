@@ -1,0 +1,10 @@
+# Supabase Edge Functions yapılandırması
+# Kullanıcı hesabı olmadan anonim yayınlama ve şifreli erişim desteklendiği için
+# ve yeni Supabase publishable (sb_publishable_...) anahtarlarıyla uyumlu olması adına
+# JWT doğrulaması fonksiyon içi güvenlik (şifre hash + yayın tokenı + hız sınırı) ile yönetilir.
+
+[functions.site-yayinla]
+verify_jwt = false
+
+[functions.site-erisim]
+verify_jwt = false

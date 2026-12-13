@@ -1,0 +1,77 @@
+.sablon-ekleme-alani {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.sablon-dugme-grubu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sablon-ekle-dugme {
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--renk-sinir);
+  border-radius: 999px;
+  background-color: var(--renk-kirik-beyaz);
+  font-size: 0.82rem;
+  color: var(--renk-antrasit-yumusak);
+  cursor: pointer;
+  transition:
+    border-color var(--gecis-yumusak),
+    background-color var(--gecis-yumusak),
+    color var(--gecis-yumusak);
+}
+
+.sablon-ekle-dugme:hover {
+  border-color: var(--renk-antrasit);
+  background-color: var(--renk-krem);
+  color: var(--renk-antrasit);
+}
+
+.sablon-bos-dugme {
+  border-style: dashed;
+  color: var(--renk-gul-kurusu-koyu);
+}
+
+.ek-bolum-listesi {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ek-bolum-karti {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.1rem;
+  background-color: var(--renk-kirik-beyaz);
+  border: 1px solid var(--renk-sinir);
+  border-radius: 3px;
+}
+
+.ek-bolum-kart-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ek-bolum-no {
+  font-family: var(--yazi-serif);
+  font-size: 1.15rem;
+  color: var(--renk-gul-kurusu-koyu);
+}
+
+.ek-bolum-eylemler {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ek-bolum-metin {
+  resize: vertical;
+  min-height: 5.5rem;
+  line-height: 1.6;
+}

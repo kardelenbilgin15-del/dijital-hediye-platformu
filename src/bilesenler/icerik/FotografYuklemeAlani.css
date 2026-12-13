@@ -1,0 +1,174 @@
+.bolum-baslik-sayac-satir {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.medya-sayac-rozet {
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background-color: var(--renk-krem);
+  color: var(--renk-antrasit-yumusak);
+}
+
+.birakma-alani {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.75rem;
+  padding: 1.85rem 1.25rem;
+  background-color: var(--renk-kirik-beyaz);
+  border: 1px dashed var(--renk-sinir-guclu);
+  border-radius: 3px;
+  transition:
+    background-color var(--gecis-yumusak),
+    border-color var(--gecis-yumusak);
+}
+
+.birakma-alani.surukleniyor {
+  background-color: var(--renk-gul-kurusu-acik);
+  border-color: var(--renk-gul-kurusu-koyu);
+}
+
+.birakma-baslik {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--renk-antrasit);
+}
+
+.birakma-bilgi {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--renk-antrasit-soluk);
+}
+
+.medya-hata-mesaji {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  background-color: var(--renk-gul-kurusu-acik);
+  border-left: 2px solid var(--renk-gul-kurusu-koyu);
+  font-size: 0.85rem;
+  color: var(--renk-antrasit);
+}
+
+.fotograf-izgara {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.fotograf-kucuk-kart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.6rem;
+  background-color: var(--renk-kirik-beyaz);
+  border: 1px solid var(--renk-sinir);
+  border-radius: 3px;
+}
+
+.fotograf-kucuk-cerceve {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: var(--renk-krem);
+}
+
+.fotograf-kucuk-gorsel {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fotograf-sira-rozet {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.4rem;
+  padding: 0.15rem 0.45rem;
+  background-color: rgba(255, 253, 249, 0.9);
+  border: 1px solid var(--renk-sinir);
+  border-radius: 2px;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--renk-antrasit);
+}
+
+.fotograf-dosya-adi {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--renk-antrasit-soluk);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fotograf-kart-eylemler {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.sira-dugmeleri {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.sira-dugme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--renk-sinir);
+  border-radius: 2px;
+  background-color: var(--renk-fildisi);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: border-color var(--gecis-yumusak), background-color var(--gecis-yumusak);
+}
+
+.sira-dugme:hover:not(:disabled) {
+  border-color: var(--renk-antrasit);
+  background-color: var(--renk-krem);
+}
+
+.sira-dugme:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.medya-sil-dugme {
+  border: 0;
+  background: none;
+  padding: 0.25rem 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--renk-gul-kurusu-koyu);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background-color var(--gecis-yumusak);
+}
+
+.medya-sil-dugme:hover {
+  background-color: var(--renk-gul-kurusu-acik);
+}
+
+@media (max-width: 680px) {
+  .fotograf-izgara {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 440px) {
+  .fotograf-izgara {
+    grid-template-columns: 1fr;
+  }
+}

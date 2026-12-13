@@ -1,0 +1,247 @@
+export const GECERLI_OZEL_GUNLER = new Set([
+  'dogumGunu',
+  'yildonumu',
+  'sevgililerGunu',
+  'annelerGunu',
+  'babalarGunu',
+  'arkadaslik',
+  'mezuniyet',
+  'yeniIsBasari',
+  'tesekkur',
+  'sanaOzel',
+]);
+
+export const GECERLI_TEMALAR = new Set([
+  'minimalist',
+  'vintage',
+  'romantik',
+  'glamour',
+  'editorial',
+  'eglenceli',
+]);
+
+export const DESTEKLENEN_GORSEL_MIMELERI = new Set([
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/gif',
+]);
+
+export const DESTEKLENEN_VIDEO_MIMELERI = new Set([
+  'video/mp4',
+  'video/webm',
+  'video/quicktime',
+]);
+
+export const MAKS_FOTOGRAF_BOYUTU = 10 * 1024 * 1024; // 10 MB
+export const MAKS_VIDEO_BOYUTU = 50 * 1024 * 1024; // 50 MB (Supabase Free Plan sınırı)
+export const MAKS_FOTOGRAF_SAYISI = 20;
+export const MAKS_VIDEO_SAYISI = 3;
+export const MAKS_TOPLAM_MEDYA_BOYUTU = 120 * 1024 * 1024; // Site başı 120 MB üst sınır
+
+export const MIN_SIFRE_UZUNLUGU = 6;
+export const MAKS_SIFRE_UZUNLUGU = 128;
+
+const KOD_ALFABESI = '23456789abcdefghjkmnpqrstuvwxyz';
+const PBKDF2_ITERASYON = 120_000;
+
+export function corsBasliklariGetir(istek?: Request): Record<string, string> {
+  const izinliKoken =
+    (typeof Deno !== 'undefined' && Deno.env.get('ALLOWED_ORIGIN')) || '';
+  const istekKokeni = istek?.headers.get('origin') || '*';
+  const koken = izinliKoken || istekKokeni;
+
+  return {
+    'Access-Control-Allow-Origin': koken,
+    'Access-Control-Allow-Headers':
+      'authorization, x-client-info, apikey, content-type',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    Vary: 'Origin',
+  };
+}
+
+export function jsonYanit(
+  govde: unknown,
+  durum = 200,
+  istek?: Request
+): Response {
+  return new Response(JSON.stringify(govde), {
+    status: durum,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      ...corsBasliklariGetir(istek),
+    },
+  });
+}
+
+function baytlariHexYap(baytlar: Uint8Array): string {
+  return Array.from(baytlar, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function hexBaytlaraCevir(hex: string): Uint8Array {
+  const uzunluk = Math.floor(hex.length / 2);
+  const cikti = new Uint8Array(uzunluk);
+  for (let i = 0; i < uzunluk; i++) {
+    cikti[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
+  }
+  return cikti;
+}
+
+export function zamanSabitEsitMi(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let fark = 0;
+  for (let i = 0; i < a.length; i++) {
+    fark |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return fark === 0;
+}
+
+/**
+ * Kriptografik olarak güvenli, tahmin edilmesi zor 12 karakterlik site kodu üretir (xxxx-xxxx-xxxx).
+ */
+export function siteKoduUret(): string {
+  const rastgele = new Uint8Array(12);
+  crypto.getRandomValues(rastgele);
+  let ham = '';
+  for (let i = 0; i < 12; i++) {
+    ham += KOD_ALFABESI[rastgele[i] % KOD_ALFABESI.length];
+  }
+  return `${ham.slice(0, 4)}-${ham.slice(4, 8)}-${ham.slice(8, 12)}`;
+}
+
+/**
+ * Kullanıcı girişini standart xxxx-xxxx-xxxx biçimine getirir; geçersizse null döner.
+ */
+export function siteKoduNormalizeEt(girdi: unknown): string | null {
+  if (typeof girdi !== 'string') return null;
+  const temiz = girdi.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (temiz.length !== 12) return null;
+  return `${temiz.slice(0, 4)}-${temiz.slice(4, 8)}-${temiz.slice(8, 12)}`;
+}
+
+export function rastgeleAnahtarUret(baytSayisi = 24): string {
+  const baytlar = new Uint8Array(baytSayisi);
+  crypto.getRandomValues(baytlar);
+  return baytlariHexYap(baytlar);
+}
+
+export async function sha256Hex(metin: string): Promise<string> {
+  const veri = new TextEncoder().encode(metin);
+  const ozet = await crypto.subtle.digest('SHA-256', veri);
+  return baytlariHexYap(new Uint8Array(ozet));
+}
+
+/**
+ * PBKDF2-SHA256 ile tuzlanmış güvenli şifre özeti üretir.
+ */
+export async function sifreOzetle(
+  sifre: string,
+  mevcutTuzHex?: string
+): Promise<{ ozetHex: string; tuzHex: string }> {
+  const tuzBaytlari = mevcutTuzHex
+    ? hexBaytlaraCevir(mevcutTuzHex)
+    : crypto.getRandomValues(new Uint8Array(16));
+
+  const temelAnahtar = await crypto.subtle.importKey(
+    'raw',
+    new TextEncoder().encode(sifre),
+    { name: 'PBKDF2' },
+    false,
+    ['deriveBits']
+  );
+
+  const turetilen = await crypto.subtle.deriveBits(
+    {
+      name: 'PBKDF2',
+      salt: tuzBaytlari,
+      iterations: PBKDF2_ITERASYON,
+      hash: 'SHA-256',
+    },
+    temelAnahtar,
+    256
+  );
+
+  return {
+    ozetHex: baytlariHexYap(new Uint8Array(turetilen)),
+    tuzHex: baytlariHexYap(tuzBaytlari),
+  };
+}
+
+export async function sifreDogrula(
+  sifre: string,
+  beklenenOzetHex: string,
+  tuzHex: string
+): Promise<boolean> {
+  const { ozetHex } = await sifreOzetle(sifre, tuzHex);
+  return zamanSabitEsitMi(ozetHex, beklenenOzetHex);
+}
+
+export function istemciIpAl(istek: Request): string {
+  const xff = istek.headers.get('x-forwarded-for');
+  if (xff) {
+    return xff.split(',')[0].trim();
+  }
+  return (
+    istek.headers.get('cf-connecting-ip') ||
+    istek.headers.get('x-real-ip') ||
+    'bilinmeyen'
+  );
+}
+
+export function kisiselBilgileriTemizle(ham: unknown): Record<string, string> {
+  const kaynak = typeof ham === 'object' && ham !== null ? (ham as Record<string, unknown>) : {};
+  const kes = (deger: unknown, maks: number) =>
+    typeof deger === 'string' ? deger.trim().slice(0, maks) : '';
+
+  return {
+    aliciAdi: kes(kaynak.aliciAdi, 60),
+    hazirlayanAdi: kes(kaynak.hazirlayanAdi, 60),
+    siteBasligi: kes(kaynak.siteBasligi, 90),
+    mesaj: kes(kaynak.mesaj, 10_000),
+    ozelTarih: kes(kaynak.ozelTarih, 20),
+    kisaAciklama: kes(kaynak.kisaAciklama, 140),
+  };
+}
+
+export function ekBolumleriTemizle(
+  ham: unknown
+): Array<{ id: string; baslik: string; icerik: string }> {
+  if (!Array.isArray(ham)) return [];
+  return ham
+    .slice(0, 15)
+    .map((oge, indeks) => {
+      const kayit =
+        typeof oge === 'object' && oge !== null
+          ? (oge as Record<string, unknown>)
+          : {};
+      return {
+        id:
+          typeof kayit.id === 'string' && kayit.id.trim()
+            ? kayit.id.trim().slice(0, 64)
+            : `bolum-${indeks + 1}`,
+        baslik:
+          typeof kayit.baslik === 'string' ? kayit.baslik.trim().slice(0, 80) : '',
+        icerik:
+          typeof kayit.icerik === 'string'
+            ? kayit.icerik.trim().slice(0, 5_000)
+            : '',
+      };
+    })
+    .filter((b) => b.baslik || b.icerik);
+}
+
+export function dosyaUzantisiAl(dosyaAdi: string, mimeTuru: string): string {
+  const mimeHaritasi: Record<string, string> = {
+    'image/jpeg': 'jpg',
+    'image/png': 'png',
+    'image/webp': 'webp',
+    'image/gif': 'gif',
+    'video/mp4': 'mp4',
+    'video/webm': 'webm',
+    'video/quicktime': 'mov',
+  };
+  if (mimeHaritasi[mimeTuru]) return mimeHaritasi[mimeTuru];
+  const eslesme = /\.([a-z0-9]{2,5})$/i.exec(dosyaAdi);
+  return eslesme ? eslesme[1].toLowerCase() : 'bin';
+}

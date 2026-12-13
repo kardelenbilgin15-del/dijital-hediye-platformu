@@ -1,0 +1,78 @@
+.nasil-calisir-bolumu {
+  background-color: var(--renk-krem);
+}
+
+.nasil-ust-izgara {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: end;
+  gap: clamp(2rem, 4vw, 4rem);
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.nasil-gorsel-kutu {
+  padding: 0.75rem;
+  background-color: var(--renk-fildisi);
+  border: 1px solid var(--renk-sinir);
+  border-radius: 2px;
+}
+
+.nasil-gorsel {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.adimlar-listesi {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.adim-karti {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.75rem, 3vw, 2.25rem);
+  background-color: var(--renk-fildisi);
+  border: 1px solid var(--renk-sinir);
+  border-radius: 2px;
+}
+
+.adim-numara {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-family: var(--yazi-serif);
+  font-size: 2.15rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--renk-gul-kurusu-koyu);
+}
+
+.adim-baslik {
+  margin: 0;
+  font-family: var(--yazi-serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--renk-antrasit);
+}
+
+.adim-aciklama {
+  margin: 0.85rem 0 0;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--renk-antrasit-soluk);
+}
+
+@media (max-width: 900px) {
+  .nasil-ust-izgara {
+    grid-template-columns: 1fr;
+  }
+
+  .adimlar-listesi {
+    grid-template-columns: 1fr;
+  }
+}

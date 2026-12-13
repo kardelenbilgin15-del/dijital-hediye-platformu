@@ -1,0 +1,82 @@
+.kahraman-bolumu {
+  padding-block: clamp(3rem, 6vw, 5.5rem) clamp(4rem, 7vw, 6.5rem);
+  background-color: var(--renk-kirik-beyaz);
+}
+
+.kahraman-izgara {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 5rem);
+}
+
+.kahraman-icerik {
+  max-width: 36rem;
+}
+
+.kahraman-baslik {
+  margin: 0;
+  font-family: var(--yazi-serif);
+  font-size: clamp(2.55rem, 5.2vw, 4.15rem);
+  font-weight: 500;
+  line-height: 1.07;
+  letter-spacing: -0.02em;
+  color: var(--renk-antrasit);
+}
+
+.kahraman-aciklama {
+  margin: 1.5rem 0 0;
+  max-width: 32rem;
+  font-size: clamp(1rem, 1.3vw, 1.1rem);
+  line-height: 1.75;
+  color: var(--renk-antrasit-soluk);
+}
+
+.kahraman-dugmeler {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 2.25rem;
+}
+
+.kahraman-gorsel-cerceve {
+  margin: 0;
+}
+
+.kahraman-paspartu {
+  padding: clamp(0.75rem, 1.5vw, 1.25rem);
+  background-color: var(--renk-fildisi);
+  border: 1px solid var(--renk-sinir);
+  border-radius: 2px;
+}
+
+.kahraman-gorsel {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 1px;
+}
+
+.kahraman-gorsel-not {
+  margin-top: 0.85rem;
+  font-family: var(--yazi-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--renk-antrasit-soluk);
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .kahraman-izgara {
+    grid-template-columns: 1fr;
+  }
+
+  .kahraman-gorsel-cerceve {
+    max-width: 28rem;
+  }
+
+  .kahraman-gorsel-not {
+    text-align: left;
+  }
+}

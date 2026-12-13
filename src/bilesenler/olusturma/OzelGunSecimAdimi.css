@@ -1,0 +1,141 @@
+.olustur-adim {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 2.75rem);
+}
+
+.adim-baslik-alani {
+  max-width: 40rem;
+}
+
+.ozel-gun-kart-izgara {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.ozel-gun-secim-karti {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0.9rem;
+  background-color: var(--renk-fildisi);
+  border: 1px solid var(--renk-sinir);
+  border-radius: 3px;
+  cursor: pointer;
+  transition:
+    border-color var(--gecis-yumusak),
+    background-color var(--gecis-yumusak),
+    transform var(--gecis-yumusak),
+    box-shadow var(--gecis-yumusak);
+}
+
+.ozel-gun-secim-karti:hover {
+  border-color: var(--renk-sinir-guclu);
+  transform: translateY(-2px);
+}
+
+.ozel-gun-secim-karti.secili {
+  border-color: var(--renk-antrasit);
+  box-shadow: inset 0 0 0 1px var(--renk-antrasit), var(--renk-golge-ince);
+  background-color: var(--renk-kirik-beyaz);
+}
+
+.secim-onay-rozeti {
+  position: absolute;
+  top: 1.35rem;
+  right: 1.35rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 999px;
+  background-color: var(--renk-antrasit);
+  color: var(--renk-fildisi);
+  font-size: 0.78rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity var(--gecis-yumusak), transform var(--gecis-yumusak);
+}
+
+.secim-onay-rozeti.gorunur {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ozel-gun-kart-metin {
+  padding: 0.95rem 0.2rem 0.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ozel-gun-kart-baslik {
+  margin: 0;
+  font-family: var(--yazi-serif);
+  font-size: 1.38rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--renk-antrasit);
+}
+
+.ozel-gun-kart-aciklama {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--renk-antrasit-soluk);
+}
+
+.adim-alt-cubuk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--renk-sinir);
+}
+
+.adim-durum-notu {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--renk-antrasit-soluk);
+}
+
+.adim-alt-cubuk .dugme:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+@media (max-width: 1150px) {
+  .ozel-gun-kart-izgara {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 740px) {
+  .ozel-gun-kart-izgara {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ozel-gun-kart-izgara {
+    grid-template-columns: 1fr;
+  }
+
+  .adim-alt-cubuk {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .adim-alt-cubuk .dugme {
+    width: 100%;
+  }
+}
