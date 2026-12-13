@@ -1,8 +1,9 @@
 import { medyaDosyasiGetir } from './medyaDeposu';
+import { MAKS_TOPLAM_MEDYA_BOYUTU } from './icerikLimitleri';
 
 export const MIN_SIFRE_UZUNLUGU = 6;
 export const MAKS_SIFRE_UZUNLUGU = 128;
-export const MAKS_TOPLAM_MEDYA_BOYUTU = 120 * 1024 * 1024; // 120 MB
+export { MAKS_TOPLAM_MEDYA_BOYUTU };
 
 /**
  * Ortam değişkenlerinden yalnızca istemciye açık Supabase yapılandırmasını okur.
@@ -85,7 +86,6 @@ async function edgeFonksiyonuCagir(fonksiyonAdi, govde) {
       headers: {
         'Content-Type': 'application/json',
         apikey: publishableKey,
-        Authorization: `Bearer ${publishableKey}`,
       },
       body: JSON.stringify(govde),
     });
@@ -220,4 +220,20 @@ export async function siteErisimDogrula({ siteKodu, sifre }) {
     siteKodu,
     sifre,
   });
+}
+
+/**
+ * Sunucu/servis hata kodunu aktif dilin hata sözlüğüyle eşleştirir.
+ * Bilinmeyen hata kodlarında belirtilen genel hata anahtarına düşer.
+ */
+export function hataMesajiCozumle(
+  hata,
+  hataSozlugu = {},
+  varsayilanAnahtar = 'YAYINLAMA_HATASI'
+) {
+  const kod = typeof hata === 'string' ? hata : hata?.kod;
+  if (kod && typeof hataSozlugu[kod] === 'string') {
+    return hataSozlugu[kod];
+  }
+  return hataSozlugu[varsayilanAnahtar] || hataSozlugu.SUNUCU_HATASI || '';
 }

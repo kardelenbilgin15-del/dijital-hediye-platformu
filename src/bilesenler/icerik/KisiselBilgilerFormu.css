@@ -63,6 +63,25 @@
   color: var(--renk-antrasit-soluk);
 }
 
+.alan-sayac {
+  font-size: 0.72rem;
+  color: var(--renk-antrasit-soluk);
+  font-variant-numeric: tabular-nums;
+}
+
+.alan-sayac.yakin,
+.alan-sayac.sinirda {
+  color: var(--renk-gul-kurusu-koyu);
+  font-weight: 500;
+}
+
+.alan-uyari-notu {
+  margin: 0.1rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--renk-gul-kurusu-koyu);
+}
+
 .alan-girdi {
   width: 100%;
   padding: 0.8rem 0.95rem;

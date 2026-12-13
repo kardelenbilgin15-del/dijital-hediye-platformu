@@ -24,10 +24,31 @@
     color var(--gecis-yumusak);
 }
 
-.sablon-ekle-dugme:hover {
+.sablon-ekle-dugme:hover:not(:disabled) {
   border-color: var(--renk-antrasit);
   background-color: var(--renk-krem);
   color: var(--renk-antrasit);
+}
+
+.sablon-ekle-dugme:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ek-bolum-limit-bilgi {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--renk-antrasit-soluk);
+}
+
+.ek-bolum-sayac-vurgulu {
+  color: var(--renk-gul-kurusu-koyu);
+}
+
+.ek-bolum-yaklasma-notu {
+  margin: 0.1rem 0 0;
+  font-size: 0.78rem;
+  color: var(--renk-antrasit-soluk);
 }
 
 .sablon-bos-dugme {

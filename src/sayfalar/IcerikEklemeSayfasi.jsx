@@ -8,6 +8,7 @@ import { FotografYuklemeAlani } from '../bilesenler/icerik/FotografYuklemeAlani'
 import { VideoYuklemeAlani } from '../bilesenler/icerik/VideoYuklemeAlani';
 import { EkBolumlerAlani } from '../bilesenler/icerik/EkBolumlerAlani';
 import { CanliSiteOnizleme } from '../bilesenler/icerik/CanliSiteOnizleme';
+import { toplamMedyaBoyutuHesapla } from '../veri/icerikLimitleri';
 import './IcerikEklemeSayfasi.css';
 
 /**
@@ -50,6 +51,7 @@ export function IcerikEklemeSayfasi() {
 
   const gunMetni = ceviri.olusturAkisi.ozelGunAdimi.kategoriler[ozelGun];
   const temaMetni = ceviri.tasarimTemalari.ogeler[tasarimTemasi];
+  const toplamMedyaBoyutu = toplamMedyaBoyutuHesapla(fotograflar, videolar);
 
   const adimaGit = (hedefAdim) => {
     if (hedefAdim === 1 || hedefAdim === 2) {
@@ -131,6 +133,7 @@ export function IcerikEklemeSayfasi() {
 
               <FotografYuklemeAlani
                 fotograflar={fotograflar}
+                toplamMedyaBoyutu={toplamMedyaBoyutu}
                 onFotografEkle={fotografEkle}
                 onFotografSil={fotografSil}
                 onFotografSirala={fotografSirala}
@@ -138,6 +141,7 @@ export function IcerikEklemeSayfasi() {
 
               <VideoYuklemeAlani
                 videolar={videolar}
+                toplamMedyaBoyutu={toplamMedyaBoyutu}
                 onVideoEkle={videoEkle}
                 onVideoSil={videoSil}
               />

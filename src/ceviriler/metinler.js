@@ -172,6 +172,22 @@ export const metinler = {
         backendHazirDegil:
           'Sunucu doğrulama servisi (Supabase Edge Function: site-erisim) henüz aktif edilmemiş. Kurulum tamamlandığında gerçek şifre doğrulaması çalışacaktır.',
         agHatasi: 'Bağlantı kurulamadı. Lütfen internet bağlantınızı kontrol edin.',
+        GECERSIZ_ERISIM: 'Site kodu veya şifre hatalı.',
+        COK_FAZLA_DENEME:
+          'Çok fazla hatalı deneme yapıldı. Güvenlik nedeniyle bir süre sonra tekrar deneyin.',
+        MEDYA_ERISIM_HATASI:
+          'Medya dosyalarına geçici erişim bağlantısı oluşturulurken bir hata oluştu. Lütfen tekrar deneyin.',
+        BACKEND_HAZIR_DEGIL:
+          'Sunucu doğrulama servisi (Supabase Edge Function: site-erisim) henüz aktif edilmemiş. Kurulum tamamlandığında gerçek şifre doğrulaması çalışacaktır.',
+        YAPILANDIRMA_EKSIK:
+          'Supabase bağlantı bilgileri (.env.local) eksik. Lütfen yapılandırmayı kontrol edin.',
+        AG_HATASI: 'Bağlantı kurulamadı. Lütfen internet bağlantınızı kontrol edin.',
+        SUNUCU_YAPILANDIRMA_HATASI:
+          'Sunucu yapılandırması eksik olduğu için doğrulama tamamlanamadı.',
+        GECERSIZ_JSON: 'İstek verisi sunucu tarafından okunamadı.',
+        YONTEM_IZIN_YOK: 'Bu işlem için geçersiz HTTP yöntemi kullanıldı.',
+        SUNUCU_HATASI:
+          'Doğrulama sırasında beklenmeyen bir sunucu hatası oluştu. Lütfen tekrar deneyin.',
       },
     },
     altBilgi: {
@@ -367,6 +383,9 @@ export const metinler = {
         mesajEtiket: 'Kişisel mesaj / mektup',
         mesajYerTutucu:
           'İçinden geçenleri, birlikte yaşadığınız anıları veya söylemek istediğin özel sözleri buraya yazabilirsin.',
+        sinirAsildiUyarisi:
+          'Bu alan için en fazla {maks} karakter girebilirsiniz. Sınırı aşan kısım kırpıldı.',
+        siniraYakinBilgi: 'Karakter sınırına yaklaşıldı.',
       },
       fotografYukleme: {
         baslik: 'Fotoğraf Yükleme',
@@ -376,10 +395,18 @@ export const metinler = {
         dosyaSecButonu: 'Fotoğraf Seç',
         desteklenenTurler: 'Desteklenen türler: JPG, PNG, WebP, GIF',
         maksBoyutNotu: 'Fotoğraf başına en fazla 10 MB',
+        maksAdetNotu: 'En fazla 20 fotoğraf · Toplam medya en fazla 120 MB',
+        toplamBoyutEtiketi: 'Toplam medya',
         gecersizTurHatasi:
           'Bazı dosyalar desteklenmediği için eklenmedi. Yalnızca JPG, PNG, WebP veya GIF görseller seçebilirsin.',
+        gecersizBoyutHatasi:
+          'Boş veya boyutu okunamayan dosyalar eklenemedi.',
         boyutAsimiHatasi:
           '10 MB sınırını aşan fotoğraflar eklenemedi. Lütfen daha küçük boyutlu görseller seç.',
+        sayiAsimiHatasi:
+          'En fazla 20 fotoğraf ekleyebilirsiniz. Sınırı aşan fotoğraflar eklenmedi.',
+        toplamBoyutAsimiHatasi:
+          'Fotoğraf ve videoların toplam boyutu 120 MB sınırını aşıyor. Sınırı aşan dosyalar eklenmedi.',
         silButonu: 'Sil',
         solaTasiAria: 'Fotoğrafı bir sıra öne al',
         sagaTasiAria: 'Fotoğrafı bir sıra arkaya al',
@@ -394,10 +421,18 @@ export const metinler = {
         dosyaSecButonu: 'Video Seç',
         desteklenenTurler: 'Desteklenen türler: MP4, WebM, MOV',
         maksBoyutNotu: 'Video başına en fazla 50 MB',
+        maksAdetNotu: 'En fazla 3 video · Toplam medya en fazla 120 MB',
+        toplamBoyutEtiketi: 'Toplam medya',
         gecersizTurHatasi:
           'Desteklenmeyen video formatı. Lütfen MP4, WebM veya MOV dosyası seç.',
+        gecersizBoyutHatasi:
+          'Boş veya boyutu okunamayan video dosyası eklenemedi.',
         boyutAsimiHatasi:
           'Seçilen video 50 MB boyut sınırını aşıyor. Lütfen daha küçük boyutlu bir video seç.',
+        sayiAsimiHatasi:
+          'En fazla 3 video ekleyebilirsiniz. Sınırı aşan videolar eklenmedi.',
+        toplamBoyutAsimiHatasi:
+          'Fotoğraf ve videoların toplam boyutu 120 MB sınırını aşıyor. Sınırı aşan videolar eklenmedi.',
         silButonu: 'Videoyu Sil',
         adetBilgisi: 'video eklendi',
       },
@@ -405,6 +440,15 @@ export const metinler = {
         baslik: 'Kişisel İçerik Bölümleri',
         altAciklama:
           'İstersen sayfana özel başlık ve notlardan oluşan ek bölümler ekleyebilirsin.',
+        limitBilgisi:
+          'En fazla 15 bölüm ekleyebilirsiniz; başlık 80, bölüm metni 5.000 karakter ile sınırlıdır.',
+        bolumAdetBirimi: 'bölüm',
+        siniraYakinUyarisi:
+          'Ek bölüm sınırına yaklaşıyorsunuz (en fazla 15 bölüm).',
+        maksBolumUyarisi:
+          'En fazla 15 ek bölüm ekleyebilirsiniz. Yeni bölüm eklemek için mevcut bölümlerden birini kaldırın.',
+        karakterSinirUyarisi:
+          'Bu alanda en fazla {maks} karakter kullanabilirsiniz. Sınırı aşan kısım kırpıldı.',
         hazirSablonlarBaslik: 'Örnek Bölüm Önerileri (Tıkla ve Ekle)',
         sablonlar: [
           'Birlikte yaşadığımız anılar',
@@ -535,9 +579,47 @@ export const metinler = {
           'Supabase bağlantı bilgileri (.env.local) eksik. Lütfen yapılandırmayı kontrol edin.',
         TOPLAM_BOYUT_ASIMI:
           'Toplam medya boyutu site başına izin verilen 120 MB sınırını aşıyor. Lütfen bazı dosya boyutlarını küçültün.',
+        DOSYA_SAYISI_ASIMI:
+          'Medya sayısı izin verilen sınırı (en fazla 20 fotoğraf ve 3 video) aşıyor. Lütfen fazla dosyaları kaldırın.',
+        DOSYA_BOYUTU_ASIMI:
+          'Dosyalardan biri tekil boyut sınırını (fotoğraf için 10 MB, video için 50 MB) aşıyor.',
+        GECERSIZ_DOSYA_BOYUTU:
+          'Seçilen medya dosyalarından biri boş veya geçersiz boyuta sahip.',
+        DESTEKLENMEYEN_DOSYA:
+          'Desteklenmeyen bir dosya türü algılandı. Yalnızca JPG, PNG, WebP, GIF görseller ve MP4, WebM, MOV videolar yüklenebilir.',
+        GECERSIZ_SIFRE_UZUNLUGU:
+          'Site şifresi en az 6, en fazla 128 karakter uzunluğunda olmalıdır.',
+        GECERSIZ_SECIMLER:
+          'Seçilen özel gün veya tasarım teması geçersiz görünüyor. Lütfen seçimlerinizi kontrol edin.',
+        EKSIK_MEDYA_DOSYASI:
+          'Medya dosyalarının bir kısmı özel depolama alanına yüklenemedi. Lütfen yayınlamayı tekrar deneyin.',
+        MEDYA_OKUMA_HATASI:
+          'Tarayıcıdaki medya dosyalarından biri okunamadı. Lütfen ilgili fotoğraf veya videoyu yeniden ekleyin.',
         MEDYA_YUKLEME_HATASI:
           'Fotoğraf veya video dosyaları özel depolama alanına yüklenirken bir hata oluştu. Lütfen tekrar deneyin.',
+        MEDYA_KAYIT_HATASI:
+          'Medya kayıtları veritabanına kaydedilirken bir hata oluştu. Lütfen tekrar deneyin.',
+        YUKLEME_URL_HATASI:
+          'Özel yükleme bağlantıları oluşturulurken bir hata oluştu. Lütfen tekrar deneyin.',
+        DEPOLAMA_DOGRULAMA_HATASI:
+          'Yüklenen medya dosyaları depolama alanında doğrulanamadı. Lütfen tekrar deneyin.',
+        KOD_URETILEMEDI:
+          'Benzersiz site kodu üretilemedi. Lütfen yeniden yayınlamayı deneyin.',
+        SITE_BULUNAMADI:
+          'Yayınlama kaydı bulunamadı. Lütfen yayınlama işlemini baştan başlatın.',
+        YETKISIZ_TAMAMLAMA:
+          'Yayınlama doğrulama anahtarı geçersiz veya süresi dolmuş. Lütfen işlemi yeniden başlatın.',
+        GECERSIZ_TAMAMLAMA_ISTEGI:
+          'Yayınlama tamamlama isteği eksik veya geçersiz bilgi içeriyor.',
+        SUNUCU_YAPILANDIRMA_HATASI:
+          'Sunucu yapılandırması eksik olduğu için yayınlama gerçekleştirilemedi.',
+        GECERSIZ_JSON: 'İstek verisi sunucu tarafından okunamadı.',
+        YONTEM_IZIN_YOK: 'Bu işlem için geçersiz HTTP yöntemi kullanıldı.',
+        GECERSIZ_ISLEM: 'Sunucuya geçersiz bir yayınlama işlemi gönderildi.',
+        COK_FAZLA_DENEME:
+          'Çok fazla deneme yapıldı. Güvenlik nedeniyle bir süre sonra tekrar deneyin.',
         AG_HATASI: 'Sunucuya bağlanılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.',
+        SUNUCU_HATASI: 'Sunucu tarafında beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.',
         YAYINLAMA_HATASI: 'Yayınlama sırasında beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.',
       },
     },
@@ -780,6 +862,22 @@ export const metinler = {
         backendHazirDegil:
           'The verification service (Supabase Edge Function: site-erisim) is not deployed yet. Real passphrase verification will work once backend setup is completed.',
         agHatasi: 'Network connection failed. Please check your internet connection.',
+        GECERSIZ_ERISIM: 'Invalid site code or passphrase.',
+        COK_FAZLA_DENEME:
+          'Too many failed attempts. Please wait a little while before trying again.',
+        MEDYA_ERISIM_HATASI:
+          'An error occurred while preparing temporary access links for media files. Please try again.',
+        BACKEND_HAZIR_DEGIL:
+          'The verification service (Supabase Edge Function: site-erisim) is not deployed yet. Real passphrase verification will work once backend setup is completed.',
+        YAPILANDIRMA_EKSIK:
+          'Supabase environment configuration (.env.local) is missing. Please check your setup.',
+        AG_HATASI: 'Network connection failed. Please check your internet connection.',
+        SUNUCU_YAPILANDIRMA_HATASI:
+          'Verification could not be completed due to missing server configuration.',
+        GECERSIZ_JSON: 'The server could not read the request payload.',
+        YONTEM_IZIN_YOK: 'An invalid HTTP method was used for this request.',
+        SUNUCU_HATASI:
+          'An unexpected server error occurred during verification. Please try again.',
       },
     },
     altBilgi: {
@@ -975,6 +1073,9 @@ export const metinler = {
         mesajEtiket: 'Personal message / letter',
         mesajYerTutucu:
           'Write whatever is on your heart—shared memories, quiet moments, or the words only you can say.',
+        sinirAsildiUyarisi:
+          'You can enter up to {maks} characters in this field. Extra text was trimmed.',
+        siniraYakinBilgi: 'Approaching character limit.',
       },
       fotografYukleme: {
         baslik: 'Upload Photographs',
@@ -984,10 +1085,18 @@ export const metinler = {
         dosyaSecButonu: 'Select Photos',
         desteklenenTurler: 'Supported formats: JPG, PNG, WebP, GIF',
         maksBoyutNotu: 'Up to 10 MB per photo',
+        maksAdetNotu: 'Up to 20 photos · Total media up to 120 MB',
+        toplamBoyutEtiketi: 'Total media',
         gecersizTurHatasi:
           'Some files were skipped because they are not supported. Please choose JPG, PNG, WebP, or GIF images.',
+        gecersizBoyutHatasi:
+          'Empty or unreadable files could not be added.',
         boyutAsimiHatasi:
           'Photos larger than 10 MB could not be added. Please select smaller image files.',
+        sayiAsimiHatasi:
+          'You can add up to 20 photos. Photos exceeding the limit were skipped.',
+        toplamBoyutAsimiHatasi:
+          'Total photo and video size exceeds the 120 MB limit. Files exceeding the limit were skipped.',
         silButonu: 'Remove',
         solaTasiAria: 'Move photo earlier',
         sagaTasiAria: 'Move photo later',
@@ -1002,10 +1111,18 @@ export const metinler = {
         dosyaSecButonu: 'Select Video',
         desteklenenTurler: 'Supported formats: MP4, WebM, MOV',
         maksBoyutNotu: 'Up to 50 MB per video',
+        maksAdetNotu: 'Up to 3 videos · Total media up to 120 MB',
+        toplamBoyutEtiketi: 'Total media',
         gecersizTurHatasi:
           'Unsupported video format. Please choose an MP4, WebM, or MOV file.',
+        gecersizBoyutHatasi:
+          'Empty or unreadable video files could not be added.',
         boyutAsimiHatasi:
           'The selected video exceeds the 50 MB size limit. Please choose a smaller video.',
+        sayiAsimiHatasi:
+          'You can add up to 3 videos. Videos exceeding the limit were skipped.',
+        toplamBoyutAsimiHatasi:
+          'Total photo and video size exceeds the 120 MB limit. Videos exceeding the limit were skipped.',
         silButonu: 'Remove Video',
         adetBilgisi: 'videos added',
       },
@@ -1013,6 +1130,15 @@ export const metinler = {
         baslik: 'Custom Content Sections',
         altAciklama:
           'Optionally add extra sections with custom titles and stories to personalize your page further.',
+        limitBilgisi:
+          'You can add up to 15 sections; titles are limited to 80 and section text to 5,000 characters.',
+        bolumAdetBirimi: 'sections',
+        siniraYakinUyarisi:
+          'You are approaching the 15-section limit.',
+        maksBolumUyarisi:
+          'You can add up to 15 custom sections. Remove an existing section to add a new one.',
+        karakterSinirUyarisi:
+          'You can use up to {maks} characters in this field. Extra text was trimmed.',
         hazirSablonlarBaslik: 'Suggested Sections (Click to Add)',
         sablonlar: [
           'Memories we shared',
@@ -1143,9 +1269,47 @@ export const metinler = {
           'Supabase environment configuration (.env.local) is missing. Please check your setup.',
         TOPLAM_BOYUT_ASIMI:
           'Total media size exceeds the 120 MB per-site limit. Please remove or resize some files.',
+        DOSYA_SAYISI_ASIMI:
+          'Media count exceeds the allowed limit (up to 20 photos and 3 videos). Please remove extra files.',
+        DOSYA_BOYUTU_ASIMI:
+          'One of the files exceeds the per-file size limit (10 MB for photos, 50 MB for videos).',
+        GECERSIZ_DOSYA_BOYUTU:
+          'One of the selected media files is empty or has an invalid size.',
+        DESTEKLENMEYEN_DOSYA:
+          'An unsupported file type was detected. Only JPG, PNG, WebP, GIF images and MP4, WebM, MOV videos are supported.',
+        GECERSIZ_SIFRE_UZUNLUGU:
+          'Your site passphrase must be between 6 and 128 characters long.',
+        GECERSIZ_SECIMLER:
+          'The selected occasion or design theme appears invalid. Please review your selections.',
+        EKSIK_MEDYA_DOSYASI:
+          'Some media files did not finish uploading to private storage. Please try publishing again.',
+        MEDYA_OKUMA_HATASI:
+          'One of the browser media files could not be read. Please re-add that photo or video.',
         MEDYA_YUKLEME_HATASI:
           'An error occurred while uploading media files to private storage. Please try again.',
+        MEDYA_KAYIT_HATASI:
+          'An error occurred while saving media metadata. Please try again.',
+        YUKLEME_URL_HATASI:
+          'An error occurred while generating private upload links. Please try again.',
+        DEPOLAMA_DOGRULAMA_HATASI:
+          'Uploaded media files could not be verified in storage. Please try again.',
+        KOD_URETILEMEDI:
+          'Could not generate a unique site code. Please try publishing again.',
+        SITE_BULUNAMADI:
+          'Publication record was not found. Please start publishing again.',
+        YETKISIZ_TAMAMLAMA:
+          'Publication verification token is invalid or expired. Please restart publishing.',
+        GECERSIZ_TAMAMLAMA_ISTEGI:
+          'The publish completion request is missing required details.',
+        SUNUCU_YAPILANDIRMA_HATASI:
+          'Publishing could not proceed due to missing server configuration.',
+        GECERSIZ_JSON: 'The server could not read the request payload.',
+        YONTEM_IZIN_YOK: 'An invalid HTTP method was used for this request.',
+        GECERSIZ_ISLEM: 'An invalid publishing operation was sent to the server.',
+        COK_FAZLA_DENEME:
+          'Too many attempts. Please wait a little while before trying again.',
         AG_HATASI: 'Could not reach the server. Please check your internet connection.',
+        SUNUCU_HATASI: 'An unexpected server error occurred. Please try again.',
         YAYINLAMA_HATASI: 'An unexpected error occurred while publishing. Please try again.',
       },
     },

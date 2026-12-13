@@ -45,19 +45,34 @@ export const MAKS_SIFRE_UZUNLUGU = 128;
 const KOD_ALFABESI = '23456789abcdefghjkmnpqrstuvwxyz';
 const PBKDF2_ITERASYON = 120_000;
 
-export function corsBasliklariGetir(istek?: Request): Record<string, string> {
-  const izinliKoken =
+function izinliOriginleriAl(): Set<string> {
+  const ham =
     (typeof Deno !== 'undefined' && Deno.env.get('ALLOWED_ORIGIN')) || '';
-  const istekKokeni = istek?.headers.get('origin') || '*';
-  const koken = izinliKoken || istekKokeni;
+  return new Set(
+    ham
+      .split(',')
+      .map((deger) => deger.trim().replace(/\/+$/, ''))
+      .filter(Boolean)
+  );
+}
 
-  return {
-    'Access-Control-Allow-Origin': koken,
+export function corsBasliklariGetir(istek?: Request): Record<string, string> {
+  const izinliOriginler = izinliOriginleriAl();
+  const istekOrigin = istek?.headers.get('origin')?.trim() || '';
+  const normalOrigin = istekOrigin.replace(/\/+$/, '');
+
+  const basliklar: Record<string, string> = {
     'Access-Control-Allow-Headers':
-      'authorization, x-client-info, apikey, content-type',
+      'apikey, content-type, x-client-info, authorization',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     Vary: 'Origin',
   };
+
+  if (istekOrigin && izinliOriginler.has(normalOrigin)) {
+    basliklar['Access-Control-Allow-Origin'] = istekOrigin;
+  }
+
+  return basliklar;
 }
 
 export function jsonYanit(

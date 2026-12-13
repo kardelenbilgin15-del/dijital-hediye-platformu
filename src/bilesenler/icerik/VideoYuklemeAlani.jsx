@@ -1,24 +1,28 @@
 import { useId, useRef, useState } from 'react';
 import { useDil } from '../../baglam/DilBaglami';
+import {
+  boyutMbBicimle,
+  MAKS_TOPLAM_MEDYA_BOYUTU,
+  MAKS_VIDEO_SAYISI,
+  medyaDosyalariniDogrula,
+  toplamMedyaBoyutuHesapla,
+} from '../../veri/icerikLimitleri';
 import './VideoYuklemeAlani.css';
 
-const DESTEKLENEN_VIDEO_TURLERI = [
-  'video/mp4',
-  'video/webm',
-  'video/quicktime',
-];
-const MAKS_VIDEO_BOYUTU = 50 * 1024 * 1024; // 50 MB
-
-function boyutuBicimle(bayt) {
-  const mb = bayt / (1024 * 1024);
-  return `${mb.toFixed(1)} MB`;
-}
+const HATA_KODU_METIN_ANAHTARI = {
+  DESTEKLENMEYEN_DOSYA: 'gecersizTurHatasi',
+  GECERSIZ_DOSYA_BOYUTU: 'gecersizBoyutHatasi',
+  DOSYA_BOYUTU_ASIMI: 'boyutAsimiHatasi',
+  DOSYA_SAYISI_ASIMI: 'sayiAsimiHatasi',
+  TOPLAM_BOYUT_ASIMI: 'toplamBoyutAsimiHatasi',
+};
 
 /**
  * Aşama 3 - Çoklu Video Yükleme, Doğrulama, Ön İzleme ve Silme Bileşeni.
  */
 export function VideoYuklemeAlani({
   videolar,
+  toplamMedyaBoyutu,
   onVideoEkle,
   onVideoSil,
 }) {
@@ -28,37 +32,22 @@ export function VideoYuklemeAlani({
   const videoInputRef = useRef(null);
 
   const [surukleniyorMu, setSurukleniyorMu] = useState(false);
-  const [hataMesaji, setHataMesaji] = useState('');
+  const [hataKodlari, setHataKodlari] = useState([]);
+
+  const guncelToplamBoyut =
+    typeof toplamMedyaBoyutu === 'number'
+      ? toplamMedyaBoyutu
+      : toplamMedyaBoyutuHesapla([], videolar);
 
   const dosyalariIsle = (dosyaListesi) => {
-    const dosyalar = Array.from(dosyaListesi || []);
-    if (!dosyalar.length) return;
-
-    const gecerliler = [];
-    let turHatasi = false;
-    let boyutHatasi = false;
-
-    dosyalar.forEach((dosya) => {
-      const uzantiGecerliMi =
-        !dosya.type && /\.(mp4|webm|mov)$/i.test(dosya.name);
-      if (!DESTEKLENEN_VIDEO_TURLERI.includes(dosya.type) && !uzantiGecerliMi) {
-        turHatasi = true;
-        return;
-      }
-      if (dosya.size > MAKS_VIDEO_BOYUTU) {
-        boyutHatasi = true;
-        return;
-      }
-      gecerliler.push(dosya);
+    const { gecerliler, hataKodlari: yeniHatalar } = medyaDosyalariniDogrula({
+      secilenDosyalar: dosyaListesi,
+      tur: 'video',
+      mevcutAdet: videolar.length,
+      mevcutToplamBoyut: guncelToplamBoyut,
     });
 
-    if (turHatasi) {
-      setHataMesaji(metin.gecersizTurHatasi);
-    } else if (boyutHatasi) {
-      setHataMesaji(metin.boyutAsimiHatasi);
-    } else {
-      setHataMesaji('');
-    }
+    setHataKodlari(yeniHatalar);
 
     if (gecerliler.length > 0) {
       onVideoEkle(gecerliler);
@@ -70,6 +59,15 @@ export function VideoYuklemeAlani({
     olay.target.value = '';
   };
 
+  const silmeIsle = (videoId) => {
+    setHataKodlari([]);
+    onVideoSil(videoId);
+  };
+
+  const hataMesajlari = hataKodlari
+    .map((kod) => metin[HATA_KODU_METIN_ANAHTARI[kod]])
+    .filter(Boolean);
+
   return (
     <section className="icerik-kart-bolum" aria-labelledby="video-yukleme-baslik">
       <div className="icerik-bolum-baslik-alani">
@@ -77,11 +75,15 @@ export function VideoYuklemeAlani({
           <h2 id="video-yukleme-baslik" className="icerik-bolum-baslik">
             {metin.baslik}
           </h2>
-          {videolar.length > 0 && (
+          <div className="medya-sayac-grubu">
             <span className="medya-sayac-rozet">
-              {videolar.length} {metin.adetBilgisi}
+              {videolar.length} / {MAKS_VIDEO_SAYISI} {metin.adetBilgisi}
             </span>
-          )}
+            <span className="medya-sayac-rozet medya-boyut-rozet">
+              {metin.toplamBoyutEtiketi}: {boyutMbBicimle(guncelToplamBoyut)} /{' '}
+              {boyutMbBicimle(MAKS_TOPLAM_MEDYA_BOYUTU)}
+            </span>
+          </div>
         </div>
         <p className="icerik-bolum-aciklama">{metin.altAciklama}</p>
       </div>
@@ -126,12 +128,17 @@ export function VideoYuklemeAlani({
         <p className="birakma-bilgi">
           {metin.desteklenenTurler} · {metin.maksBoyutNotu}
         </p>
+        <p className="birakma-bilgi">{metin.maksAdetNotu}</p>
       </div>
 
-      {hataMesaji && (
-        <p className="medya-hata-mesaji" role="alert">
-          {hataMesaji}
-        </p>
+      {hataMesajlari.length > 0 && (
+        <div className="medya-hata-mesaji" role="alert">
+          {hataMesajlari.map((mesaj, indeks) => (
+            <p key={indeks} className="medya-hata-satir">
+              {mesaj}
+            </p>
+          ))}
+        </div>
       )}
 
       {videolar.length > 0 && (
@@ -150,13 +157,13 @@ export function VideoYuklemeAlani({
                   <p className="video-dosya-adi" title={video.ad}>
                     {video.ad}
                   </p>
-                  <span className="video-boyut">{boyutuBicimle(video.boyut)}</span>
+                  <span className="video-boyut">{boyutMbBicimle(video.boyut)}</span>
                 </div>
 
                 <button
                   type="button"
                   className="medya-sil-dugme"
-                  onClick={() => onVideoSil(video.id)}
+                  onClick={() => silmeIsle(video.id)}
                 >
                   {metin.silButonu}
                 </button>
