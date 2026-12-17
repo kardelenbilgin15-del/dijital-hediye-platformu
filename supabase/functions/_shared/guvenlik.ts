@@ -192,16 +192,69 @@ export async function sifreDogrula(
   return zamanSabitEsitMi(ozetHex, beklenenOzetHex);
 }
 
-export function istemciIpAl(istek: Request): string {
-  const xff = istek.headers.get('x-forwarded-for');
-  if (xff) {
-    return xff.split(',')[0].trim();
+export const GUVENILIR_IP_YOK_FALLBACK = 'guvenilir-ip-yok';
+
+export function ipAdresiNormalizeEt(deger: unknown): string | null {
+  if (typeof deger !== 'string') return null;
+  const temiz = deger.trim().toLowerCase();
+  if (!temiz || temiz.length > 64) return null;
+
+  const ipv4Eslesme = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(temiz);
+  if (ipv4Eslesme) {
+    const oktetler = ipv4Eslesme.slice(1, 5);
+    const gecerliMi = oktetler.every((oktet) => {
+      const sayi = Number(oktet);
+      return sayi >= 0 && sayi <= 255 && String(sayi) === oktet;
+    });
+    return gecerliMi ? oktetler.join('.') : null;
   }
-  return (
-    istek.headers.get('cf-connecting-ip') ||
-    istek.headers.get('x-real-ip') ||
-    'bilinmeyen'
-  );
+
+  if (temiz.includes(':')) {
+    try {
+      const url = new URL(`http://[${temiz}]`);
+      if (url.hostname.startsWith('[') && url.hostname.endsWith(']')) {
+        return url.hostname.slice(1, -1);
+      }
+    } catch {
+      return null;
+    }
+  }
+
+  return null;
+}
+
+/**
+ * Supabase gateway (Cloudflare / Kong) tarafından sağlanan güvenilir IP başlıklarını okur.
+ * İstemci tarafından kolayca taklit edilebilen X-Forwarded-For başlığını kesinlikle kullanmaz.
+ * Güvenilir IP belirlenemezse tahmin yürütmez; sabit fail-closed fallback döner.
+ */
+export function guvenilirIpBilgisiAl(istek: Request): {
+  ip: string;
+  kaynak: 'cf-connecting-ip' | 'x-real-ip' | 'fallback';
+  guvenilirMi: boolean;
+} {
+  const adayBasliklar = ['cf-connecting-ip', 'x-real-ip'] as const;
+
+  for (const baslik of adayBasliklar) {
+    const normalIp = ipAdresiNormalizeEt(istek.headers.get(baslik));
+    if (normalIp) {
+      return {
+        ip: normalIp,
+        kaynak: baslik,
+        guvenilirMi: true,
+      };
+    }
+  }
+
+  return {
+    ip: GUVENILIR_IP_YOK_FALLBACK,
+    kaynak: 'fallback',
+    guvenilirMi: false,
+  };
+}
+
+export function istemciIpAl(istek: Request): string {
+  return guvenilirIpBilgisiAl(istek).ip;
 }
 
 export function kisiselBilgileriTemizle(ham: unknown): Record<string, string> {

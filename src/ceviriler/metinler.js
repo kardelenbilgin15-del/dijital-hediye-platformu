@@ -184,6 +184,8 @@ export const metinler = {
         AG_HATASI: 'Bağlantı kurulamadı. Lütfen internet bağlantınızı kontrol edin.',
         SUNUCU_YAPILANDIRMA_HATASI:
           'Sunucu yapılandırması eksik olduğu için doğrulama tamamlanamadı.',
+        HIZ_SINIRI_DOGRULAMA_HATASI:
+          'Güvenlik deneme sınırı doğrulanamadığı için istek tamamlanamadı. Lütfen tekrar deneyin.',
         GECERSIZ_JSON: 'İstek verisi sunucu tarafından okunamadı.',
         YONTEM_IZIN_YOK: 'Bu işlem için geçersiz HTTP yöntemi kullanıldı.',
         SUNUCU_HATASI:
@@ -603,6 +605,10 @@ export const metinler = {
           'Özel yükleme bağlantıları oluşturulurken bir hata oluştu. Lütfen tekrar deneyin.',
         DEPOLAMA_DOGRULAMA_HATASI:
           'Yüklenen medya dosyaları depolama alanında doğrulanamadı. Lütfen tekrar deneyin.',
+        MEDYA_METADATA_DOGRULANAMADI:
+          'Depolama alanındaki medya dosyasının boyut veya tür bilgisi doğrulanamadı. Lütfen yüklemeyi tekrar deneyin.',
+        MEDYA_TUTARSIZLIGI:
+          'Depolama alanına yüklenen dosyanın boyutu veya türü bildirilen medya bilgisiyle uyuşmuyor.',
         KOD_URETILEMEDI:
           'Benzersiz site kodu üretilemedi. Lütfen yeniden yayınlamayı deneyin.',
         SITE_BULUNAMADI:
@@ -617,7 +623,9 @@ export const metinler = {
         YONTEM_IZIN_YOK: 'Bu işlem için geçersiz HTTP yöntemi kullanıldı.',
         GECERSIZ_ISLEM: 'Sunucuya geçersiz bir yayınlama işlemi gönderildi.',
         COK_FAZLA_DENEME:
-          'Çok fazla deneme yapıldı. Güvenlik nedeniyle bir süre sonra tekrar deneyin.',
+          'Çok fazla yayınlama veya güvenlik denemesi yapıldı. Lütfen bir süre sonra tekrar deneyin.',
+        HIZ_SINIRI_DOGRULAMA_HATASI:
+          'Güvenlik hız sınırı doğrulanamadığı için yayınlama başlatılamadı. Lütfen tekrar deneyin.',
         AG_HATASI: 'Sunucuya bağlanılamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.',
         SUNUCU_HATASI: 'Sunucu tarafında beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.',
         YAYINLAMA_HATASI: 'Yayınlama sırasında beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.',
@@ -874,6 +882,8 @@ export const metinler = {
         AG_HATASI: 'Network connection failed. Please check your internet connection.',
         SUNUCU_YAPILANDIRMA_HATASI:
           'Verification could not be completed due to missing server configuration.',
+        HIZ_SINIRI_DOGRULAMA_HATASI:
+          'Could not verify security rate-limit state. Please try again.',
         GECERSIZ_JSON: 'The server could not read the request payload.',
         YONTEM_IZIN_YOK: 'An invalid HTTP method was used for this request.',
         SUNUCU_HATASI:
@@ -1293,6 +1303,10 @@ export const metinler = {
           'An error occurred while generating private upload links. Please try again.',
         DEPOLAMA_DOGRULAMA_HATASI:
           'Uploaded media files could not be verified in storage. Please try again.',
+        MEDYA_METADATA_DOGRULANAMADI:
+          'Could not verify uploaded file size or MIME metadata in storage. Please try publishing again.',
+        MEDYA_TUTARSIZLIGI:
+          'Uploaded storage file size or MIME type does not match the declared media record.',
         KOD_URETILEMEDI:
           'Could not generate a unique site code. Please try publishing again.',
         SITE_BULUNAMADI:
@@ -1307,7 +1321,9 @@ export const metinler = {
         YONTEM_IZIN_YOK: 'An invalid HTTP method was used for this request.',
         GECERSIZ_ISLEM: 'An invalid publishing operation was sent to the server.',
         COK_FAZLA_DENEME:
-          'Too many attempts. Please wait a little while before trying again.',
+          'Too many publishing or verification attempts. Please wait a little while before trying again.',
+        HIZ_SINIRI_DOGRULAMA_HATASI:
+          'Could not verify security rate-limit state before publishing. Please try again.',
         AG_HATASI: 'Could not reach the server. Please check your internet connection.',
         SUNUCU_HATASI: 'An unexpected server error occurred. Please try again.',
         YAYINLAMA_HATASI: 'An unexpected error occurred while publishing. Please try again.',
