@@ -37,6 +37,11 @@
   transition: background-color var(--gecis-yumusak), color var(--gecis-yumusak);
 }
 
+.canli-gercek-onizleme-govde {
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
 .canli-ust-cubuk {
   display: flex;
   align-items: center;
@@ -234,47 +239,97 @@
    6 TEMA İÇİN ÖZGÜN TASARIM DİLİ VE YERLEŞİM FARKLARI
    ===================================================== */
 
-/* 1. Minimalist: Geniş nefes alan boşluklar, sol hizalı duru çizgiler */
+/* 1. Minimalist: Beyaz/kırık beyaz zemin, #111111 ince çizgiler, ince büyük harf ve siyah-beyaz görseller */
 .canli-tema-minimalist .canli-site-govde {
   gap: 1.85rem;
   padding: clamp(1.5rem, 3vw, 2.35rem);
+  border-radius: 0;
 }
 
 .canli-tema-minimalist .canli-kahraman {
   padding-bottom: 1.15rem;
-  border-bottom: 1px solid;
+  border-bottom: 1px solid #111111;
 }
 
 .canli-tema-minimalist .canli-site-baslik {
-  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
-  letter-spacing: -0.02em;
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  font-weight: 200;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-/* 2. Vintage: Çift çizgili kartpostal çerçeve, Polaroid foto marjı, italik serif */
+.canli-tema-minimalist .canli-foto-cerceve,
+.canli-tema-minimalist .canli-mesaj-kutusu,
+.canli-tema-minimalist .canli-video-cerceve,
+.canli-tema-minimalist .canli-ek-bolum {
+  border-radius: 0;
+}
+
+.canli-tema-minimalist .canli-foto-img {
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.1);
+}
+
+/* 2. Vintage: Editoryal dergi ve nostaljik fotoğraf arşivi */
 .canli-tema-vintage .canli-site-govde {
-  margin: 0.65rem;
-  border: 1px double;
-  gap: 1.5rem;
+  gap: 1.65rem;
+  padding: clamp(1.35rem, 3vw, 2.2rem);
+  border: 1px solid #C9C2B6;
+  border-radius: 0;
+}
+
+.canli-tema-vintage .canli-kahraman {
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid #C9C2B6;
 }
 
 .canli-tema-vintage .canli-site-baslik {
-  font-style: italic;
+  font-weight: 400;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  font-size: clamp(1.5rem, 2.4vw, 2.05rem);
 }
 
-.canli-tema-vintage .canli-foto-cerceve {
-  padding: 0.45rem 0.45rem 0.95rem;
-  background-color: #FFFDF9 !important;
-  transform: rotate(-1.2deg);
-}
-
-.canli-tema-vintage .canli-foto-cerceve:nth-child(even) {
-  transform: rotate(1.1deg);
+.canli-tema-vintage .canli-gun-rozet {
+  border-radius: 0;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
 }
 
 .canli-tema-vintage .canli-tarih {
   padding: 0.15rem 0.5rem;
-  border: 1px dashed;
-  font-size: 0.72rem;
+  border: 1px solid #C9C2B6;
+  background-color: #EFECE4;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.canli-tema-vintage .canli-foto-cerceve {
+  padding: 0.5rem;
+  background-color: #EFECE4 !important;
+  border-radius: 0;
+  border-color: #C9C2B6 !important;
+  transform: none;
+}
+
+.canli-tema-vintage .canli-foto-cerceve:nth-child(even) {
+  transform: none;
+}
+
+.canli-tema-vintage .canli-foto-img {
+  object-fit: cover;
+  filter: grayscale(100%) sepia(18%) contrast(1.08) brightness(0.96);
+}
+
+.canli-tema-vintage .canli-mesaj-kutusu,
+.canli-tema-vintage .canli-video-cerceve,
+.canli-tema-vintage .canli-ek-bolum {
+  border-radius: 0;
+  border-color: #C9C2B6 !important;
+  background-color: #EFECE4 !important;
 }
 
 /* 3. Romantik: Merkezlenmiş şiirsel denge, kemer çerçeveli baş fotoğraf */

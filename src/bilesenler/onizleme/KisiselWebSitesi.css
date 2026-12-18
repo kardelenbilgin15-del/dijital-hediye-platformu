@@ -224,6 +224,26 @@
   display: block;
 }
 
+.kws-video-hata {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 11rem;
+  padding: 1.5rem;
+  background-color: var(--kws-zemin);
+  border: 1px dashed var(--kws-cerceve);
+  border-radius: 2px;
+  text-align: center;
+}
+
+.kws-video-hata-metin {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--kws-ikincil-metin);
+}
+
 .kws-video-no {
   font-size: 0.72rem;
   letter-spacing: 0.12em;

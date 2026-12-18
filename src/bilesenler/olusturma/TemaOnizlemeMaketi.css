@@ -196,6 +196,26 @@
 }
 
 /* Tema Bazlı Özgün Yerleşim ve Stil Karakterleri */
+.tema-maket-minimalist .maket-govde {
+  border-radius: 0;
+}
+
+.tema-maket-minimalist .maket-ana-baslik {
+  font-weight: 200;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tema-maket-minimalist .maket-kahraman {
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid #111111;
+}
+
+.tema-maket-minimalist .maket-fotograf-cerceve,
+.tema-maket-minimalist .maket-mektup-blok {
+  border-radius: 0;
+}
+
 .tema-maket-romantik .maket-kahraman,
 .tema-maket-glamour .maket-kahraman {
   text-align: center;
@@ -206,13 +226,47 @@
   border-radius: 999px 999px 2px 2px;
 }
 
+.tema-maket-vintage {
+  background-image: radial-gradient(rgba(31, 29, 26, 0.03) 1px, transparent 0);
+  background-size: 6px 6px;
+}
+
+.tema-maket-vintage .maket-ust-serit {
+  border-bottom-width: 1px;
+}
+
 .tema-maket-vintage .maket-govde {
-  margin: 0.55rem;
-  border: 1px double;
+  margin: 0.45rem;
+  border: 1px solid #C9C2B6;
+  border-radius: 0;
+}
+
+.tema-maket-vintage .maket-kahraman {
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid #C9C2B6;
+  text-align: left;
+}
+
+.tema-maket-vintage .maket-gun-etiketi {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.62rem;
 }
 
 .tema-maket-vintage .maket-ana-baslik {
-  font-style: italic;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  font-style: normal;
+}
+
+.tema-maket-vintage .maket-fotograf-cerceve {
+  border-radius: 0;
+  filter: grayscale(100%) sepia(18%) contrast(1.06);
+}
+
+.tema-maket-vintage .maket-mektup-blok {
+  border-radius: 0;
 }
 
 .tema-maket-glamour .maket-govde {

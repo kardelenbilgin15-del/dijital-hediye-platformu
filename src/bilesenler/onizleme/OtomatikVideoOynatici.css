@@ -1,0 +1,47 @@
+.kws-video-kapsam {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.kws-video-oynatici {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.kws-video-ses-dugme {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.78rem;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  background-color: rgba(17, 17, 17, 0.72);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.kws-video-ses-dugme:hover {
+  background-color: rgba(17, 17, 17, 0.9);
+  border-color: #ffffff;
+}
+
+.kws-tema-minimalist .kws-video-ses-dugme {
+  border-radius: 0;
+  background-color: rgba(17, 17, 17, 0.85);
+  border-color: #ffffff;
+  letter-spacing: 0.14em;
+}

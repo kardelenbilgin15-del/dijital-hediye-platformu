@@ -90,6 +90,60 @@ export function jsonYanit(
   });
 }
 
+/**
+ * Edge Function ortamından Supabase URL ve sunucu anahtarını çözer.
+ * SUPABASE_SECRET_KEYS tanımlıysa mutlaka geçerli bir JSON nesnesi ve dolu bir `default`
+ * anahtarı içermelidir; aksi durumda fallback yapılmadan null döner.
+ * Yalnızca SUPABASE_SECRET_KEYS hiç tanımlı değilse geçiş dönemi için
+ * SUPABASE_SERVICE_ROLE_KEY fallback olarak kullanılır.
+ */
+export function supabaseSunucuYapilandirmasiAl(
+  ortamOku: (anahtar: string) => string | undefined = (anahtar) =>
+    typeof Deno !== 'undefined' ? Deno.env.get(anahtar) : undefined
+): { url: string; key: string } | null {
+  const url = (ortamOku('SUPABASE_URL') || '').trim();
+  if (!url) return null;
+
+  const hamSecretKeys = ortamOku('SUPABASE_SECRET_KEYS');
+  if (hamSecretKeys !== undefined) {
+    if (typeof hamSecretKeys !== 'string' || hamSecretKeys.trim() === '') {
+      return null;
+    }
+
+    let cozulmus: unknown;
+    try {
+      cozulmus = JSON.parse(hamSecretKeys);
+    } catch {
+      return null;
+    }
+
+    if (
+      typeof cozulmus !== 'object' ||
+      cozulmus === null ||
+      Array.isArray(cozulmus)
+    ) {
+      return null;
+    }
+
+    const varsayilanAnahtar = (cozulmus as Record<string, unknown>).default;
+    if (
+      typeof varsayilanAnahtar === 'string' &&
+      varsayilanAnahtar.trim() !== ''
+    ) {
+      return { url, key: varsayilanAnahtar.trim() };
+    }
+
+    return null;
+  }
+
+  const legacyKey = (ortamOku('SUPABASE_SERVICE_ROLE_KEY') || '').trim();
+  if (legacyKey) {
+    return { url, key: legacyKey };
+  }
+
+  return null;
+}
+
 function baytlariHexYap(baytlar: Uint8Array): string {
   return Array.from(baytlar, (b) => b.toString(16).padStart(2, '0')).join('');
 }
@@ -312,4 +366,83 @@ export function dosyaUzantisiAl(dosyaAdi: string, mimeTuru: string): string {
   if (mimeHaritasi[mimeTuru]) return mimeHaritasi[mimeTuru];
   const eslesme = /\.([a-z0-9]{2,5})$/i.exec(dosyaAdi);
   return eslesme ? eslesme[1].toLowerCase() : 'bin';
+}
+
+const IZINLI_KADRAJ_ORANLARI = new Set([
+  'otomatik',
+  '4/3',
+  '16/9',
+  '4/5',
+  '1/1',
+]);
+
+function kadrajSayisiSinirla(
+  deger: unknown,
+  min: number,
+  maks: number,
+  varsayilan: number
+): number {
+  if (typeof deger !== 'number' || !Number.isFinite(deger)) {
+    return varsayilan;
+  }
+  return Math.min(maks, Math.max(min, Math.round(deger * 100) / 100));
+}
+
+export function fotografKadrajTemizle(
+  ham: unknown
+): { odakX: number; odakY: number; yakinlastirma: number; oran: string } | null {
+  if (typeof ham !== 'object' || ham === null || Array.isArray(ham)) {
+    return null;
+  }
+  const kayit = ham as Record<string, unknown>;
+  const odakX = kadrajSayisiSinirla(kayit.odakX, 0, 100, 50);
+  const odakY = kadrajSayisiSinirla(kayit.odakY, 0, 100, 50);
+  const yakinlastirma = kadrajSayisiSinirla(kayit.yakinlastirma, 1, 3, 1);
+  const oran =
+    typeof kayit.oran === 'string' && IZINLI_KADRAJ_ORANLARI.has(kayit.oran)
+      ? kayit.oran
+      : 'otomatik';
+
+  if (
+    odakX === 50 &&
+    odakY === 50 &&
+    yakinlastirma === 1 &&
+    oran === 'otomatik'
+  ) {
+    return null;
+  }
+
+  return { odakX, odakY, yakinlastirma, oran };
+}
+
+export function medyaKadrajTemizle(
+  ham: unknown
+): { odakX: number; odakY: number; yakinlastirma: number; oran: string } | null {
+  return fotografKadrajTemizle(ham);
+}
+
+const SLOT_ID_DESENI = /^[a-z0-9_]{2,48}$/;
+
+export function slotIdTemizle(ham: unknown): string | null {
+  if (typeof ham !== 'string') return null;
+  const temiz = ham.trim();
+  return SLOT_ID_DESENI.test(temiz) ? temiz : null;
+}
+
+export function slotMetinleriTemizle(
+  ham: unknown
+): Record<string, string> | null {
+  if (typeof ham !== 'object' || ham === null || Array.isArray(ham)) {
+    return null;
+  }
+  const sonuc: Record<string, string> = {};
+  for (const [anahtar, deger] of Object.entries(ham as Record<string, unknown>)) {
+    const temizAnahtar = slotIdTemizle(anahtar);
+    if (!temizAnahtar || typeof deger !== 'string') continue;
+    const temizDeger = deger.trim().slice(0, 10_000);
+    if (temizDeger) {
+      sonuc[temizAnahtar] = temizDeger;
+    }
+  }
+  return sonuc;
 }

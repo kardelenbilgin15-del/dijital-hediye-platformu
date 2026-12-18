@@ -3,59 +3,98 @@ import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useDil } from '../baglam/DilBaglami';
 import { useOlusturma } from '../baglam/OlusturmaBaglami';
 import { OlusturUstCubuk } from '../bilesenler/olusturma/OlusturUstCubuk';
-import { KisiselBilgilerFormu } from '../bilesenler/icerik/KisiselBilgilerFormu';
-import { FotografYuklemeAlani } from '../bilesenler/icerik/FotografYuklemeAlani';
-import { VideoYuklemeAlani } from '../bilesenler/icerik/VideoYuklemeAlani';
-import { EkBolumlerAlani } from '../bilesenler/icerik/EkBolumlerAlani';
+import { SablonIcerikFormu } from '../bilesenler/icerik/SablonIcerikFormu';
+import { SablonMedyaSlotAlani } from '../bilesenler/icerik/SablonMedyaSlotAlani';
 import { CanliSiteOnizleme } from '../bilesenler/icerik/CanliSiteOnizleme';
 import { toplamMedyaBoyutuHesapla } from '../veri/icerikLimitleri';
+import { sifreKurallariniKontrolEt } from '../veri/sifreDogrulama';
+import { slotEksikEtiketiAl } from '../veri/slotGosterimYardimcilari';
 import './IcerikEklemeSayfasi.css';
 
 /**
  * Aşama 3 Sayfası (/olustur/icerik)
- * Kişisel bilgiler, fotoğraf/video yükleme, ek bölümler ve canlı web sitesi önizlemesini sunar.
+ * Seçilen özel gün ve temaya karşılık gelen şablonun tanımladığı slotları
+ * dinamik form olarak sunar ve gerçek tema önizlemesini anında günceller.
  */
 export function IcerikEklemeSayfasi() {
-  const { ceviri } = useDil();
+  const { dil, ceviri } = useDil();
   const yonlendir = useNavigate();
   const {
     ozelGun,
     tasarimTemasi,
+    aktifSablon,
+    sablonEksikleri,
+    slotMetinleri,
+    slotMetiniGuncelle,
+    slotMedyalari,
+    slotMedyasiAta,
+    slotMedyasiSil,
+    slotMedyaKadrajGuncelle,
+    topluFotografSlotlaraEkle,
     kisiselBilgiler,
-    kisiselBilgiGuncelle,
     fotograflar,
-    fotografEkle,
-    fotografSil,
-    fotografSirala,
     videolar,
-    videoEkle,
-    videoSil,
     ekBolumler,
-    ekBolumEkle,
-    ekBolumGuncelle,
-    ekBolumSil,
-    ekBolumSirala,
+    hazirlananSifre,
+    sifreTekrari,
+    yayinlananSite,
   } = useOlusturma();
 
   const [mobilGorunum, setMobilGorunum] = useState('duzenle');
+  const [gosterEksikUyarilari, setGosterEksikUyarilari] = useState(false);
   const metin = ceviri.icerikAkisi;
+  const sablonFormMetni = metin.sablonFormu;
 
   useEffect(() => {
     document.title = metin.sayfaBasligi;
     window.scrollTo(0, 0);
   }, [metin.sayfaBasligi]);
 
-  if (!ozelGun || !tasarimTemasi) {
+  if (yayinlananSite) {
+    return <Navigate to="/olustur/yayinla" replace />;
+  }
+
+  if (!ozelGun || !tasarimTemasi || !aktifSablon) {
     return <Navigate to="/olustur" replace />;
   }
 
   const gunMetni = ceviri.olusturAkisi.ozelGunAdimi.kategoriler[ozelGun];
   const temaMetni = ceviri.tasarimTemalari.ogeler[tasarimTemasi];
   const toplamMedyaBoyutu = toplamMedyaBoyutuHesapla(fotograflar, videolar);
+  const sifreGecerliMi = sifreKurallariniKontrolEt(
+    hazirlananSifre,
+    sifreTekrari
+  ).gecerliMi;
+
+  const slotaOdaklan = (slotId) => {
+    setMobilGorunum('duzenle');
+    setTimeout(() => {
+      const hedef = document.getElementById(`slot-alan-${slotId}`);
+      if (hedef) {
+        hedef.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 30);
+  };
 
   const adimaGit = (hedefAdim) => {
     if (hedefAdim === 1 || hedefAdim === 2) {
       yonlendir('/olustur', { state: { adim: hedefAdim } });
+      return;
+    }
+    if (hedefAdim === 4) {
+      if (!sablonEksikleri.tamamMi) {
+        setGosterEksikUyarilari(true);
+        const ilkEksik = sablonEksikleri.eksikZorunluSlotlar[0];
+        if (ilkEksik) {
+          slotaOdaklan(ilkEksik.slotId);
+        }
+        return;
+      }
+      yonlendir('/olustur/guvenlik');
+      return;
+    }
+    if (hedefAdim === 5 && sablonEksikleri.tamamMi && sifreGecerliMi) {
+      yonlendir('/olustur/yayinla');
     }
   };
 
@@ -66,6 +105,8 @@ export function IcerikEklemeSayfasi() {
         onAdimaGit={adimaGit}
         ozelGunSecildiMi={Boolean(ozelGun)}
         temaSecildiMi={Boolean(tasarimTemasi)}
+        icerikTamamMi={sablonEksikleri.tamamMi}
+        sifreGecerliMi={sifreGecerliMi}
       />
 
       <main className="olustur-ana-alan">
@@ -87,6 +128,43 @@ export function IcerikEklemeSayfasi() {
                 <strong className="hap-deger">{temaMetni?.ad}</strong>
               </div>
             </div>
+          </div>
+
+          {/* Zorunlu Slot İlerleme Çubuğu */}
+          <div
+            className={`sablon-durum-seridi ${
+              sablonEksikleri.tamamMi ? 'tamam' : 'eksik'
+            }`}
+            aria-live="polite"
+          >
+            <div className="sablon-durum-ust">
+              <strong>
+                {sablonEksikleri.tamamMi
+                  ? sablonFormMetni.tumZorunlularTamam
+                  : sablonFormMetni.zorunluIlerlemeBilgisi
+                      .replace('{dolu}', String(sablonEksikleri.doluZorunluSayisi))
+                      .replace(
+                        '{toplam}',
+                        String(sablonEksikleri.toplamZorunluSayisi)
+                      )}
+              </strong>
+            </div>
+
+            {!sablonEksikleri.tamamMi &&
+              sablonEksikleri.eksikZorunluSlotlar.length > 0 && (
+                <div className="sablon-eksik-hap-grubu">
+                  {sablonEksikleri.eksikZorunluSlotlar.map((eksik) => (
+                    <button
+                      key={eksik.slotId}
+                      type="button"
+                      className="sablon-eksik-hap"
+                      onClick={() => slotaOdaklan(eksik.slotId)}
+                    >
+                      {slotEksikEtiketiAl(eksik, dil)}
+                    </button>
+                  ))}
+                </div>
+              )}
           </div>
 
           {/* Mobil / Tablet Hızlı Sekme Geçişi */}
@@ -125,33 +203,22 @@ export function IcerikEklemeSayfasi() {
                 mobilGorunum === 'onizle' ? 'mobilde-gizli' : ''
               }`}
             >
-              <KisiselBilgilerFormu
-                ozelGun={ozelGun}
-                kisiselBilgiler={kisiselBilgiler}
-                onAlanDegistir={kisiselBilgiGuncelle}
+              <SablonIcerikFormu
+                sablon={aktifSablon}
+                slotMetinleri={slotMetinleri}
+                onSlotMetiniDegistir={slotMetiniGuncelle}
+                gosterEksikUyarilari={gosterEksikUyarilari}
               />
 
-              <FotografYuklemeAlani
-                fotograflar={fotograflar}
+              <SablonMedyaSlotAlani
+                sablon={aktifSablon}
+                slotMedyalari={slotMedyalari}
                 toplamMedyaBoyutu={toplamMedyaBoyutu}
-                onFotografEkle={fotografEkle}
-                onFotografSil={fotografSil}
-                onFotografSirala={fotografSirala}
-              />
-
-              <VideoYuklemeAlani
-                videolar={videolar}
-                toplamMedyaBoyutu={toplamMedyaBoyutu}
-                onVideoEkle={videoEkle}
-                onVideoSil={videoSil}
-              />
-
-              <EkBolumlerAlani
-                ekBolumler={ekBolumler}
-                onBolumEkle={ekBolumEkle}
-                onBolumGuncelle={ekBolumGuncelle}
-                onBolumSil={ekBolumSil}
-                onBolumSirala={ekBolumSirala}
+                onTopluFotografEkle={topluFotografSlotlaraEkle}
+                onSlotMedyasiAta={slotMedyasiAta}
+                onSlotMedyasiSil={slotMedyasiSil}
+                onSlotMedyaKadrajGuncelle={slotMedyaKadrajGuncelle}
+                gosterEksikUyarilari={gosterEksikUyarilari}
               />
             </div>
 
@@ -167,9 +234,25 @@ export function IcerikEklemeSayfasi() {
                 fotograflar={fotograflar}
                 videolar={videolar}
                 ekBolumler={ekBolumler}
+                sablon={aktifSablon}
+                slotMetinleri={slotMetinleri}
+                slotMedyalari={slotMedyalari}
+                eksikSlotlariGoster
+                onSlotSec={slotaOdaklan}
               />
             </div>
           </div>
+
+          {gosterEksikUyarilari && !sablonEksikleri.tamamMi && (
+            <div className="sablon-gecis-uyari" role="alert">
+              <strong>{sablonFormMetni.eksikZorunluOzetBaslik}</strong>{' '}
+              <span>
+                {sablonEksikleri.eksikZorunluSlotlar
+                  .map((eksik) => slotEksikEtiketiAl(eksik, dil))
+                  .join(' · ')}
+              </span>
+            </div>
+          )}
 
           <div className="icerik-alt-cubuk">
             <button
@@ -189,10 +272,18 @@ export function IcerikEklemeSayfasi() {
                 </p>
               </div>
 
-              <Link to="/olustur/onizleme" className="dugme dugme-birincil">
+              <Link to="/olustur/onizleme" className="dugme dugme-ikincil">
                 <span>{metin.altCubuk.sonOnizlemeButonu}</span>
-                <span aria-hidden="true">→</span>
               </Link>
+
+              <button
+                type="button"
+                className="dugme dugme-birincil"
+                onClick={() => adimaGit(4)}
+              >
+                <span>{metin.altCubuk.guvenligeGecButonu}</span>
+                <span aria-hidden="true">→</span>
+              </button>
             </div>
           </div>
         </div>

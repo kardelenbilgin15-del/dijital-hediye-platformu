@@ -152,3 +152,106 @@ export async function medyaSiralariniGuncelle(siraliIdler) {
     db.close();
   }
 }
+
+/**
+ * Tek bir fotoğrafın kadraj (konum/yakınlaştırma/oran) ayarını orijinal Blob'u koruyarak IndexedDB'de günceller.
+ */
+export async function medyaKadrajGuncelle(medyaId, kadraj) {
+  if (!indexedDbDestekleniyorMu() || !medyaId) return;
+  const db = await veritabaniniAc();
+  try {
+    const islem = db.transaction(DEPO_ADI, 'readwrite');
+    const depo = islem.objectStore(DEPO_ADI);
+    await new Promise((resolve, reject) => {
+      const okuma = depo.get(medyaId);
+      okuma.onsuccess = () => {
+        const kayit = okuma.result;
+        if (!kayit) {
+          resolve();
+          return;
+        }
+        kayit.kadraj = kadraj || null;
+        const yazma = depo.put(kayit);
+        yazma.onsuccess = () => resolve();
+        yazma.onerror = () => reject(yazma.error);
+      };
+      okuma.onerror = () => reject(okuma.error);
+    });
+    await islemTamamla(islem);
+  } finally {
+    db.close();
+  }
+}
+
+/**
+ * Eski slotId'siz medya kayıtlarına atanan slotId değerlerini orijinal Blob'u koruyarak
+ * IndexedDB üzerinde kalıcılaştırır; mevcut geçerli slotId'lerin üzerine yazmaz.
+ */
+export async function medyaSlotIdleriniGuncelle(eslemeler) {
+  if (
+    !indexedDbDestekleniyorMu() ||
+    !Array.isArray(eslemeler) ||
+    eslemeler.length === 0
+  ) {
+    return;
+  }
+
+  const gecerliEslemeler = eslemeler.filter(
+    (oge) =>
+      oge &&
+      typeof oge.id === 'string' &&
+      oge.id &&
+      typeof oge.slotId === 'string' &&
+      oge.slotId.trim()
+  );
+
+  if (gecerliEslemeler.length === 0) return;
+
+  const db = await veritabaniniAc();
+  try {
+    const islem = db.transaction(DEPO_ADI, 'readwrite');
+    const depo = islem.objectStore(DEPO_ADI);
+
+    await Promise.all(
+      gecerliEslemeler.map(
+        ({ id, slotId }) =>
+          new Promise((resolve, reject) => {
+            const okuma = depo.get(id);
+            okuma.onsuccess = () => {
+              const kayit = okuma.result;
+              const mevcutSlotId =
+                typeof kayit?.slotId === 'string' ? kayit.slotId.trim() : '';
+              if (!kayit || mevcutSlotId) {
+                resolve();
+                return;
+              }
+              kayit.slotId = slotId.trim();
+              const yazma = depo.put(kayit);
+              yazma.onsuccess = () => resolve();
+              yazma.onerror = () => reject(yazma.error);
+            };
+            okuma.onerror = () => reject(okuma.error);
+          })
+      )
+    );
+
+    await islemTamamla(islem);
+  } finally {
+    db.close();
+  }
+}
+
+/**
+ * Yeni bir hediye taslağı başlatıldığında tüm kayıtlı medya dosyalarını IndexedDB'den temizler.
+ */
+export async function tumMedyalariTemizle() {
+  if (!indexedDbDestekleniyorMu()) return;
+  const db = await veritabaniniAc();
+  try {
+    const islem = db.transaction(DEPO_ADI, 'readwrite');
+    islem.objectStore(DEPO_ADI).clear();
+    await islemTamamla(islem);
+  } finally {
+    db.close();
+  }
+}

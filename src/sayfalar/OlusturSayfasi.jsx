@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useDil } from '../baglam/DilBaglami';
 import { useOlusturma } from '../baglam/OlusturmaBaglami';
 import { olusturmaOzelGunleri } from '../veri/olusturmaVerisi';
 import { tasarimTemalariVerisi } from '../veri/tasarimTemalariVerisi';
 import { OlusturUstCubuk } from '../bilesenler/olusturma/OlusturUstCubuk';
+import { sifreKurallariniKontrolEt } from '../veri/sifreDogrulama';
 import { OzelGunSecimAdimi } from '../bilesenler/olusturma/OzelGunSecimAdimi';
 import { TemaSecimAdimi } from '../bilesenler/olusturma/TemaSecimAdimi';
 import './OlusturSayfasi.css';
@@ -16,7 +17,16 @@ import './OlusturSayfasi.css';
  */
 export function OlusturSayfasi() {
   const { ceviri } = useDil();
-  const { ozelGun, setOzelGun, tasarimTemasi, setTasarimTemasi } = useOlusturma();
+  const {
+    ozelGun,
+    setOzelGun,
+    tasarimTemasi,
+    setTasarimTemasi,
+    sablonEksikleri,
+    hazirlananSifre,
+    sifreTekrari,
+    yayinlananSite,
+  } = useOlusturma();
   const [aramaParametreleri, setAramaParametreleri] = useSearchParams();
   const konum = useLocation();
   const yonlendir = useNavigate();
@@ -70,6 +80,11 @@ export function OlusturSayfasi() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [aktifAdim]);
 
+  const sifreGecerliMi = sifreKurallariniKontrolEt(
+    hazirlananSifre,
+    sifreTekrari
+  ).gecerliMi;
+
   const adimaGit = (hedefAdim) => {
     if (hedefAdim === 1) {
       setAktifAdim(1);
@@ -89,8 +104,26 @@ export function OlusturSayfasi() {
     }
     if (hedefAdim === 3 && ozelGun && tasarimTemasi) {
       yonlendir('/olustur/icerik');
+      return;
+    }
+    if (hedefAdim === 4 && ozelGun && tasarimTemasi && sablonEksikleri.tamamMi) {
+      yonlendir('/olustur/guvenlik');
+      return;
+    }
+    if (
+      hedefAdim === 5 &&
+      ozelGun &&
+      tasarimTemasi &&
+      sablonEksikleri.tamamMi &&
+      sifreGecerliMi
+    ) {
+      yonlendir('/olustur/yayinla');
     }
   };
+
+  if (yayinlananSite) {
+    return <Navigate to="/olustur/yayinla" replace />;
+  }
 
   return (
     <div className="olustur-kabuk">
@@ -99,6 +132,8 @@ export function OlusturSayfasi() {
         onAdimaGit={adimaGit}
         ozelGunSecildiMi={Boolean(ozelGun)}
         temaSecildiMi={Boolean(tasarimTemasi)}
+        icerikTamamMi={sablonEksikleri.tamamMi}
+        sifreGecerliMi={sifreGecerliMi}
       />
 
       <main className="olustur-ana-alan">

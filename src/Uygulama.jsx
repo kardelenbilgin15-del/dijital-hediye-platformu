@@ -7,6 +7,9 @@ import { AnaSayfa } from './sayfalar/AnaSayfa';
 import { OlusturSayfasi } from './sayfalar/OlusturSayfasi';
 import { IcerikEklemeSayfasi } from './sayfalar/IcerikEklemeSayfasi';
 import { SonOnizlemeSayfasi } from './sayfalar/SonOnizlemeSayfasi';
+import { GuvenlikSayfasi } from './sayfalar/GuvenlikSayfasi';
+import { YayinlamaSayfasi } from './sayfalar/YayinlamaSayfasi';
+import { AliciSayfasi } from './sayfalar/AliciSayfasi';
 import { YasalSayfa } from './sayfalar/YasalSayfa';
 
 function UygulamaYerlesimi() {
@@ -14,7 +17,12 @@ function UygulamaYerlesimi() {
   const olusturmaSayfasiMi =
     konum.pathname === '/olustur' ||
     konum.pathname === '/olustur/icerik' ||
-    konum.pathname === '/olustur/onizleme';
+    konum.pathname === '/olustur/onizleme' ||
+    konum.pathname === '/olustur/guvenlik' ||
+    konum.pathname === '/olustur/yayinla';
+
+  const aliciSayfasiMi =
+    konum.pathname === '/hediye' || konum.pathname.startsWith('/hediye/');
 
   if (olusturmaSayfasiMi) {
     return (
@@ -22,6 +30,17 @@ function UygulamaYerlesimi() {
         <Route path="/olustur" element={<OlusturSayfasi />} />
         <Route path="/olustur/icerik" element={<IcerikEklemeSayfasi />} />
         <Route path="/olustur/onizleme" element={<SonOnizlemeSayfasi />} />
+        <Route path="/olustur/guvenlik" element={<GuvenlikSayfasi />} />
+        <Route path="/olustur/yayinla" element={<YayinlamaSayfasi />} />
+      </Routes>
+    );
+  }
+
+  if (aliciSayfasiMi) {
+    return (
+      <Routes>
+        <Route path="/hediye/:siteKodu" element={<AliciSayfasi />} />
+        <Route path="/hediye" element={<AliciSayfasi />} />
       </Routes>
     );
   }

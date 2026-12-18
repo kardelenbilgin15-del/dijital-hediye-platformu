@@ -1,0 +1,77 @@
+.sablon-slot-yertutucu {
+  width: 100%;
+  min-height: 110px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  text-align: center;
+  border-radius: 3px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.sablon-slot-yertutucu.zorunlu-eksik {
+  border: 1.5px dashed rgba(155, 59, 46, 0.55);
+  background-color: rgba(155, 59, 46, 0.05);
+  color: #6b241b;
+}
+
+.sablon-slot-yertutucu.opsiyonel-bos {
+  border: 1px dashed rgba(120, 114, 106, 0.4);
+  background-color: rgba(120, 114, 106, 0.04);
+  color: #5b554e;
+}
+
+.sablon-slot-yertutucu.tiklanabilir {
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.sablon-slot-yertutucu.tiklanabilir:hover {
+  background-color: rgba(155, 59, 46, 0.09);
+}
+
+.sablon-slot-durum-rozet {
+  display: inline-block;
+  padding: 0.14rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.sablon-slot-eksik-baslik {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.sablon-slot-meta {
+  font-size: 0.74rem;
+  opacity: 0.78;
+}
+
+.sablon-metin-yertutucu {
+  min-height: 76px;
+}
+
+.sablon-medya-kapsam {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.sablon-foto-gorsel {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.sablon-metin-deger.satir-korumali {
+  white-space: pre-line;
+}

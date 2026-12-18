@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
 import test from 'node:test';
 
 import { metinler } from '../src/ceviriler/metinler.js';
@@ -11,6 +13,7 @@ import {
   MAKS_FOTOGRAF_BOYUTU,
   MAKS_TOPLAM_MEDYA_BOYUTU,
   MAKS_VIDEO_BOYUTU,
+  supabaseSunucuYapilandirmasiAl,
 } from '../supabase/functions/_shared/guvenlik.ts';
 import { siteErisimIstegiIsle } from '../supabase/functions/site-erisim/isleyici.ts';
 import { siteYayinlaIstegiIsle } from '../supabase/functions/site-yayinla/isleyici.ts';
@@ -868,4 +871,296 @@ test('6. TR/EN hata anahtarlari ve CORS basliklari tutarli', () => {
   });
   const cors = corsBasliklariGetir(ornekIstek);
   assert.equal(cors['Access-Control-Allow-Origin'], undefined);
+});
+
+test('7. site-yayinla: ;codecs=... iceren MIME turleri baslat ve tamamla asamalarinda ayni sekilde normalize edilir', async () => {
+  const { supabase, tablolar, storageDosyalari } = sahteSupabaseOlustur();
+
+  const baslatRes = await siteYayinlaIstegiIsle(
+    jsonIstek(
+      gecerliBaslatGovdesi({
+        medyaListesi: [
+          {
+            tur: 'video',
+            dosyaAdi: 'ani.webm',
+            mimeTuru: 'video/webm;codecs=vp8',
+            boyut: 4096,
+            sira: 0,
+          },
+        ],
+      }),
+      { 'cf-connecting-ip': '203.0.113.99' }
+    ),
+    { supabase }
+  );
+  assert.equal(baslatRes.status, 201);
+  const baslatGovde = await baslatRes.json();
+
+  const site = tablolar.hediye_siteleri.find(
+    (s) => s.site_kodu === baslatGovde.siteKodu
+  );
+  const medyaKaydi = tablolar.hediye_medyalari.find((m) => m.site_id === site.id);
+  assert.equal(medyaKaydi.mime_turu, 'video/webm');
+
+  storageDosyalari.set(`hediye-medyalari/siteler/${site.id}`, [
+    {
+      name: baslatGovde.yuklemeler[0].dosyaYolu.split('/').pop(),
+      metadata: { size: 4096, mimetype: 'video/webm;codecs=vp8' },
+    },
+  ]);
+
+  const tamamlaRes = await siteYayinlaIstegiIsle(
+    jsonIstek({
+      islem: 'tamamla',
+      siteKodu: baslatGovde.siteKodu,
+      yayinlamaAnahtari: baslatGovde.yayinlamaAnahtari,
+    }),
+    { supabase }
+  );
+  assert.equal(tamamlaRes.status, 200);
+  const tamamlaGovde = await tamamlaRes.json();
+  assert.equal(tamamlaGovde.durum, 'yayinda');
+});
+
+test('8. SQL dosyalari RLS, service_role tablo CRUD yetkileri ve SECURITY DEFINER RPC izolasyonunu icerir', () => {
+  const sqlDosyalari = [
+    'supabase/schema.sql',
+    'supabase/migrations/202612170001_guvenlik_ve_rate_limit.sql',
+  ];
+
+  for (const goreliYol of sqlDosyalari) {
+    const icerik = fs
+      .readFileSync(path.resolve(process.cwd(), goreliYol), 'utf8')
+      .toLowerCase();
+
+    for (const tablo of [
+      'public.hediye_siteleri',
+      'public.hediye_medyalari',
+      'public.erisim_denemeleri',
+      'public.yayinlama_denemeleri',
+    ]) {
+      assert.ok(
+        icerik.includes(`alter table ${tablo} enable row level security`),
+        `${goreliYol}: ${tablo} RLS eksik`
+      );
+      assert.ok(
+        icerik.includes(`revoke all on table ${tablo} from public, anon, authenticated`),
+        `${goreliYol}: ${tablo} revoke eksik`
+      );
+      assert.ok(
+        icerik.includes(tablo) &&
+          icerik.includes('grant select, insert, update, delete on table') &&
+          icerik.includes('to service_role'),
+        `${goreliYol}: ${tablo} service_role CRUD grant eksik`
+      );
+    }
+
+    assert.ok(icerik.includes('security definer'), `${goreliYol}: security definer eksik`);
+    assert.ok(
+      icerik.includes('set search_path = public, pg_temp'),
+      `${goreliYol}: search_path eksik`
+    );
+    assert.ok(
+      icerik.includes('grant execute on function public.yayinlama_hiz_siniri_kontrol'),
+      `${goreliYol}: yayinlama_hiz_siniri_kontrol grant eksik`
+    );
+    assert.ok(
+      icerik.includes('grant execute on function public.erisim_denemesi_rezerve_et'),
+      `${goreliYol}: erisim_denemesi_rezerve_et grant eksik`
+    );
+  }
+});
+
+test('9. Edge Function sunucu yapilandirmasi SUPABASE_SECRET_KEYS.default onceligi, legacy fallback ve guvenli hata yonetimi uygular', () => {
+  const ortamdan = (degerler) => (anahtar) => degerler[anahtar];
+
+  // a) Hem SUPABASE_SECRET_KEYS.default hem legacy anahtar varsa daima yeni anahtar secilir
+  assert.deepEqual(
+    supabaseSunucuYapilandirmasiAl(
+      ortamdan({
+        SUPABASE_URL: 'https://ornek.supabase.co',
+        SUPABASE_SECRET_KEYS: JSON.stringify({ default: 'sb_secret_ornek_yeni' }),
+        SUPABASE_SERVICE_ROLE_KEY: 'legacy-jwt-ornek',
+      })
+    ),
+    {
+      url: 'https://ornek.supabase.co',
+      key: 'sb_secret_ornek_yeni',
+    }
+  );
+
+  // b) Yalnizca SUPABASE_SECRET_KEYS.default tanimliysa calisir
+  assert.deepEqual(
+    supabaseSunucuYapilandirmasiAl(
+      ortamdan({
+        SUPABASE_URL: 'https://ornek.supabase.co',
+        SUPABASE_SECRET_KEYS: JSON.stringify({ default: '  sb_secret_tekil  ' }),
+      })
+    ),
+    {
+      url: 'https://ornek.supabase.co',
+      key: 'sb_secret_tekil',
+    }
+  );
+
+  // c) Yalnizca SUPABASE_SECRET_KEYS hic tanimli degilse legacy fallback calisir
+  assert.deepEqual(
+    supabaseSunucuYapilandirmasiAl(
+      ortamdan({
+        SUPABASE_URL: 'https://ornek.supabase.co',
+        SUPABASE_SERVICE_ROLE_KEY: 'legacy-jwt-ornek',
+      })
+    ),
+    {
+      url: 'https://ornek.supabase.co',
+      key: 'legacy-jwt-ornek',
+    }
+  );
+
+  // d) SUPABASE_SECRET_KEYS tanimliysa bos/eksik/gecersiz default veya bozuk JSON durumunda fallback yapilmaz (null doner)
+  for (const gecersizSecretKeys of [
+    '',
+    '   ',
+    '{}',
+    JSON.stringify({ ozel: 'sb_secret_baska' }),
+    JSON.stringify({ default: '' }),
+    JSON.stringify({ default: '   ' }),
+    JSON.stringify({ default: 123 }),
+    '{gecersiz-json',
+    'null',
+    '[]',
+    '"metin"',
+    '123',
+  ]) {
+    assert.equal(
+      supabaseSunucuYapilandirmasiAl(
+        ortamdan({
+          SUPABASE_URL: 'https://ornek.supabase.co',
+          SUPABASE_SECRET_KEYS: gecersizSecretKeys,
+          SUPABASE_SERVICE_ROLE_KEY: 'legacy-jwt-ornek',
+        })
+      ),
+      null
+    );
+  }
+
+  // e) SUPABASE_URL veya her iki anahtar da eksikse null doner
+  assert.equal(
+    supabaseSunucuYapilandirmasiAl(
+      ortamdan({
+        SUPABASE_SECRET_KEYS: JSON.stringify({ default: 'sb_secret_ornek' }),
+      })
+    ),
+    null
+  );
+  assert.equal(
+    supabaseSunucuYapilandirmasiAl(
+      ortamdan({
+        SUPABASE_URL: 'https://ornek.supabase.co',
+      })
+    ),
+    null
+  );
+
+  // f) Her iki Edge Function giris noktasi ortak yardimciyi kullanir, secret loglamaz ve verify_jwt = false korunur
+  for (const dosya of [
+    'supabase/functions/site-yayinla/index.ts',
+    'supabase/functions/site-erisim/index.ts',
+  ]) {
+    const icerik = fs.readFileSync(path.resolve(process.cwd(), dosya), 'utf8');
+    assert.ok(icerik.includes('supabaseSunucuYapilandirmasiAl()'), `${dosya}: yardimci eksik`);
+    assert.ok(icerik.includes('SUNUCU_YAPILANDIRMA_HATASI'), `${dosya}: hata kodu eksik`);
+    assert.equal(icerik.includes('SUPABASE_SERVICE_ROLE_KEY'), false, `${dosya}: dogrudan legacy okuma kalmamali`);
+    assert.equal(icerik.includes('console.'), false, `${dosya}: console log icermemeli`);
+  }
+
+  const configIcerik = fs.readFileSync(
+    path.resolve(process.cwd(), 'supabase/config.toml'),
+    'utf8'
+  );
+  assert.match(configIcerik, /\[functions\.site-yayinla\]\s+verify_jwt\s*=\s*false/);
+  assert.match(configIcerik, /\[functions\.site-erisim\]\s+verify_jwt\s*=\s*false/);
+});
+
+test('10. site-yayinla ve site-erisim fotograf kadraj bilgisini temizleyip kalici olarak korur', async () => {
+  const { supabase, tablolar, storageDosyalari } = sahteSupabaseOlustur();
+
+  const baslatRes = await siteYayinlaIstegiIsle(
+    jsonIstek(
+      gecerliBaslatGovdesi({
+        medyaListesi: [
+          {
+            tur: 'fotograf',
+            dosyaAdi: 'kadraj.jpg',
+            mimeTuru: 'image/jpeg',
+            boyut: 2048,
+            sira: 0,
+            kadraj: {
+              odakX: 120,
+              odakY: 30,
+              yakinlastirma: 1.75,
+              oran: '4/5',
+              zararliAlan: '<script>',
+            },
+          },
+          {
+            tur: 'fotograf',
+            dosyaAdi: 'varsayilan.jpg',
+            mimeTuru: 'image/jpeg',
+            boyut: 2048,
+            sira: 1,
+            kadraj: {
+              odakX: 50,
+              odakY: 50,
+              yakinlastirma: 1,
+              oran: 'otomatik',
+            },
+          },
+        ],
+      }),
+      { 'cf-connecting-ip': '203.0.113.55' }
+    ),
+    { supabase }
+  );
+  assert.equal(baslatRes.status, 201);
+  const baslatGovde = await baslatRes.json();
+
+  const site = tablolar.hediye_siteleri.find(
+    (s) => s.site_kodu === baslatGovde.siteKodu
+  );
+  storageDosyalari.set(
+    `hediye-medyalari/siteler/${site.id}`,
+    baslatGovde.yuklemeler.map((u) => ({
+      name: u.dosyaYolu.split('/').pop(),
+      metadata: { size: 2048, mimetype: 'image/jpeg' },
+    }))
+  );
+
+  const tamamlaRes = await siteYayinlaIstegiIsle(
+    jsonIstek({
+      islem: 'tamamla',
+      siteKodu: baslatGovde.siteKodu,
+      yayinlamaAnahtari: baslatGovde.yayinlamaAnahtari,
+    }),
+    { supabase }
+  );
+  assert.equal(tamamlaRes.status, 200);
+
+  const erisimRes = await siteErisimIstegiIsle(
+    jsonIstek(
+      { siteKodu: baslatGovde.siteKodu, sifre: 'gizli-parola-123' },
+      { 'cf-connecting-ip': '203.0.113.55' }
+    ),
+    { supabase }
+  );
+  assert.equal(erisimRes.status, 200);
+  const erisimGovde = await erisimRes.json();
+
+  assert.deepEqual(erisimGovde.fotograflar[0].kadraj, {
+    odakX: 100,
+    odakY: 30,
+    yakinlastirma: 1.75,
+    oran: '4/5',
+  });
+  assert.equal(erisimGovde.fotograflar[1].kadraj, null);
 });

@@ -53,6 +53,12 @@ export function toplamMedyaBoyutuHesapla(fotograflar = [], videolar = []) {
   return fotoToplam + videoToplam;
 }
 
+export function mimeTuruNormalizeEt(deger) {
+  return typeof deger === 'string'
+    ? deger.split(';')[0].trim().toLowerCase()
+    : '';
+}
+
 /**
  * Seçilen fotoğraf veya video dosyalarını tür, tekil boyut, adet ve
  * toplam 120 MB medya sınırı açısından mevcut dosyalarla birlikte doğrular.
@@ -79,8 +85,9 @@ export function medyaDosyalariniDogrula({
   let eklenenBoyut = 0;
 
   for (const dosya of dosyalar) {
-    const mimeTuru = (dosya.type || '').toLowerCase();
-    const uzantiGecerliMi = !mimeTuru && uzantiDeseni.test(dosya.name || '');
+    const hamMime = typeof dosya.type === 'string' ? dosya.type.trim() : '';
+    const mimeTuru = mimeTuruNormalizeEt(hamMime);
+    const uzantiGecerliMi = !hamMime && uzantiDeseni.test(dosya.name || '');
 
     if (!izinliMimeler.includes(mimeTuru) && !uzantiGecerliMi) {
       hataKodlari.add('DESTEKLENMEYEN_DOSYA');

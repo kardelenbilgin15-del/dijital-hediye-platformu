@@ -15,14 +15,21 @@ import {
   MAKS_TOPLAM_MEDYA_BOYUTU,
   MAKS_VIDEO_BOYUTU,
   MAKS_VIDEO_SAYISI,
+  medyaKadrajTemizle,
   MIN_SIFRE_UZUNLUGU,
   rastgeleAnahtarUret,
   sha256Hex,
   sifreOzetle,
   siteKoduNormalizeEt,
   siteKoduUret,
+  slotIdTemizle,
   zamanSabitEsitMi,
 } from '../_shared/guvenlik.ts';
+import {
+  sunucuSablonDogrula,
+  sunucuSlotMedyalariDogrula,
+  sunucuSlotMetinleriDogrula,
+} from '../_shared/sablonDogrulama.ts';
 
 export const BUCKET_ADI = 'hediye-medyalari';
 export const YAYINLAMA_MAKS_ISTEK = 10;
@@ -34,6 +41,13 @@ interface MedyaGirdisi {
   mimeTuru: string;
   boyut: number;
   sira: number;
+  slotId: string | null;
+  kadraj: {
+    odakX: number;
+    odakY: number;
+    yakinlastirma: number;
+    oran: string;
+  } | null;
 }
 
 interface DepoDosyasiBilgisi {
@@ -66,6 +80,12 @@ export interface SiteYayinlaBagimliliklari {
   };
 }
 
+function mimeTuruNormalizeEt(deger: unknown): string {
+  return typeof deger === 'string'
+    ? deger.split(';')[0].trim().toLowerCase()
+    : '';
+}
+
 function medyaListesiniDogrula(
   ham: unknown
 ): { gecerli: true; ogeler: MedyaGirdisi[] } | { gecerli: false; hataKodu: string } {
@@ -88,8 +108,7 @@ function medyaListesiniDogrula(
       typeof kayit.dosyaAdi === 'string'
         ? kayit.dosyaAdi.trim().slice(0, 140)
         : `medya-${i + 1}`;
-    const mimeTuru =
-      typeof kayit.mimeTuru === 'string' ? kayit.mimeTuru.trim().toLowerCase() : '';
+    const mimeTuru = mimeTuruNormalizeEt(kayit.mimeTuru);
     const boyut = typeof kayit.boyut === 'number' ? Math.floor(kayit.boyut) : 0;
     const sira = typeof kayit.sira === 'number' ? Math.floor(kayit.sira) : i;
 
@@ -130,7 +149,15 @@ function medyaListesiniDogrula(
       return { gecerli: false, hataKodu: 'TOPLAM_BOYUT_ASIMI' };
     }
 
-    ogeler.push({ tur, dosyaAdi, mimeTuru, boyut, sira });
+    const hamSlotId = kayit.slotId;
+    const slotId = slotIdTemizle(hamSlotId);
+    if (hamSlotId !== undefined && hamSlotId !== null && !slotId) {
+      return { gecerli: false, hataKodu: 'GECERSIZ_SLOT_MEDYASI' };
+    }
+
+    const kadraj = medyaKadrajTemizle(kayit.kadraj);
+
+    ogeler.push({ tur, dosyaAdi, mimeTuru, boyut, sira, slotId, kadraj });
   }
 
   return { gecerli: true, ogeler };
@@ -178,11 +205,7 @@ function depoMedyalariniDogrula(
       return { gecerli: false, hataKodu: 'MEDYA_METADATA_DOGRULANAMADI' };
     }
 
-    const hamMime = metadata.mimetype;
-    const gercekMime =
-      typeof hamMime === 'string'
-        ? hamMime.split(';')[0].trim().toLowerCase()
-        : '';
+    const gercekMime = mimeTuruNormalizeEt(metadata.mimetype);
     if (!gercekMime) {
       return { gecerli: false, hataKodu: 'MEDYA_METADATA_DOGRULANAMADI' };
     }
@@ -213,8 +236,7 @@ function depoMedyalariniDogrula(
       return { gecerli: false, hataKodu: 'DESTEKLENMEYEN_DOSYA' };
     }
 
-    const beklenenMime =
-      typeof m.mime_turu === 'string' ? m.mime_turu.trim().toLowerCase() : '';
+    const beklenenMime = mimeTuruNormalizeEt(m.mime_turu);
     const beklenenBoyut = Number(m.boyut);
     if (gercekMime !== beklenenMime || gercekBoyut !== beklenenBoyut) {
       return { gecerli: false, hataKodu: 'MEDYA_TUTARSIZLIGI' };
@@ -306,8 +328,56 @@ export async function siteYayinlaIstegiIsle(
       return jsonYanit({ hataKodu: medyaKontrol.hataKodu }, 400, istek);
     }
 
+    const sablonKimligiVerildiMi =
+      govde.sablonId !== undefined && govde.sablonId !== null;
+    const slotMetniVerildiMi =
+      govde.slotMetinleri !== undefined && govde.slotMetinleri !== null;
+    const slotMedyaVerildiMi = medyaKontrol.ogeler.some((o) => o.slotId !== null);
+
+    if (!sablonKimligiVerildiMi && (slotMetniVerildiMi || slotMedyaVerildiMi)) {
+      return jsonYanit({ hataKodu: 'GECERSIZ_SABLON' }, 400, istek);
+    }
+
+    let dogrulanmisSablonId: string | null = null;
+    let dogrulanmisSablonSurumu: number | null = null;
+    let dogrulanmisSlotMetinleri: Record<string, string> | null = null;
+
+    if (sablonKimligiVerildiMi) {
+      const sablonSonuc = sunucuSablonDogrula({
+        sablonId: govde.sablonId,
+        sablonSurumu: govde.sablonSurumu,
+        ozelGun,
+        tasarimTemasi,
+      });
+      if (!sablonSonuc.gecerli) {
+        return jsonYanit({ hataKodu: sablonSonuc.hataKodu }, 400, istek);
+      }
+
+      const slotMetinSonuc = sunucuSlotMetinleriDogrula(
+        sablonSonuc.sablon,
+        govde.slotMetinleri
+      );
+      if (!slotMetinSonuc.gecerli) {
+        return jsonYanit({ hataKodu: slotMetinSonuc.hataKodu }, 400, istek);
+      }
+
+      const slotMedyaSonuc = sunucuSlotMedyalariDogrula(
+        sablonSonuc.sablon,
+        medyaKontrol.ogeler
+      );
+      if (!slotMedyaSonuc.gecerli) {
+        return jsonYanit({ hataKodu: slotMedyaSonuc.hataKodu }, 400, istek);
+      }
+
+      dogrulanmisSablonId = sablonSonuc.sablon.sablonId;
+      dogrulanmisSablonSurumu = sablonSonuc.sablon.surum;
+      dogrulanmisSlotMetinleri = slotMetinSonuc.slotMetinleri;
+    }
+
     const kisiselBilgiler = kisiselBilgileriTemizle(govde.kisiselBilgiler);
-    const ekBolumler = ekBolumleriTemizle(govde.ekBolumler);
+    const ekBolumler = sablonKimligiVerildiMi
+      ? []
+      : ekBolumleriTemizle(govde.ekBolumler);
 
     const { ozetHex: sifreOzeti, tuzHex: sifreTuzu } = await sifreOzetle(sifre);
     const medyasizMi = medyaKontrol.ogeler.length === 0;
@@ -327,6 +397,9 @@ export async function siteYayinlaIstegiIsle(
           tasarim_temasi: tasarimTemasi,
           kisisel_bilgiler: kisiselBilgiler,
           ek_bolumler: ekBolumler,
+          sablon_id: dogrulanmisSablonId,
+          sablon_surumu: dogrulanmisSablonSurumu,
+          slot_metinleri: dogrulanmisSlotMetinleri,
           sifre_ozeti: sifreOzeti,
           sifre_tuzu: sifreTuzu,
           yayinlama_anahtari_ozeti: yayinlamaAnahtariOzeti,
@@ -370,6 +443,8 @@ export async function siteYayinlaIstegiIsle(
           mime_turu: oge.mimeTuru,
           boyut: oge.boyut,
           sira: oge.sira,
+          kadraj: oge.kadraj,
+          slot_id: oge.slotId,
         };
       });
 

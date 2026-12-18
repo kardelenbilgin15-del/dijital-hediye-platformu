@@ -28,6 +28,13 @@ revoke all on table public.hediye_medyalari from public, anon, authenticated;
 revoke all on table public.erisim_denemeleri from public, anon, authenticated;
 revoke all on table public.yayinlama_denemeleri from public, anon, authenticated;
 
+grant select, insert, update, delete on table
+  public.hediye_siteleri,
+  public.hediye_medyalari,
+  public.erisim_denemeleri,
+  public.yayinlama_denemeleri
+  to service_role;
+
 -- 2. site-yayinla için atomik IP bazlı hız sınırı kontrolü (varsayılan: 15 dk / 10 istek)
 create or replace function public.yayinlama_hiz_siniri_kontrol(
   p_anahtar text,

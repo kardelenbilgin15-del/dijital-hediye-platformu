@@ -121,6 +121,39 @@
   color: var(--renk-antrasit);
 }
 
+.fotograf-kadraj-rozet {
+  position: absolute;
+  bottom: 0.4rem;
+  right: 0.4rem;
+  padding: 0.14rem 0.42rem;
+  background-color: rgba(34, 32, 30, 0.82);
+  border-radius: 2px;
+  font-size: 0.64rem;
+  font-weight: 500;
+  color: var(--renk-fildisi);
+}
+
+.kadraj-dugme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 1.75rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--renk-sinir);
+  border-radius: 2px;
+  background-color: var(--renk-fildisi);
+  color: var(--renk-antrasit);
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--gecis-yumusak), background-color var(--gecis-yumusak);
+}
+
+.kadraj-dugme:hover {
+  border-color: var(--renk-antrasit);
+  background-color: var(--renk-krem);
+}
+
 .fotograf-dosya-adi {
   margin: 0;
   font-size: 0.76rem;

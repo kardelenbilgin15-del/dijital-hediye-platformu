@@ -1,0 +1,671 @@
+.min-ed-sayfa {
+  min-height: calc(100vh - 3.5rem);
+  background-color: #ffffff;
+  color: #111111;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  padding: 0 0 clamp(4rem, 7vw, 6.5rem);
+}
+
+/* A. Minimalist Header */
+.min-ed-header {
+  border-bottom: 1px solid #111111;
+  background-color: #ffffff;
+}
+
+.min-ed-header-ic {
+  width: min(100%, 1180px);
+  margin-inline: auto;
+  padding: 1.25rem clamp(1.25rem, 4vw, 3rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.min-ed-header-ad {
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #111111;
+  overflow-wrap: anywhere;
+}
+
+.min-ed-hamburger {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.min-ed-hamburger-cizgi {
+  display: block;
+  width: 26px;
+  height: 1px;
+  background-color: #111111;
+  transition: transform 0.2s ease, width 0.2s ease;
+}
+
+.min-ed-hamburger-cizgi:last-child {
+  width: 18px;
+}
+
+.min-ed-hamburger.acik .min-ed-hamburger-cizgi:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.min-ed-hamburger.acik .min-ed-hamburger-cizgi:last-child {
+  width: 26px;
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+.min-ed-menu-cekmecesi {
+  border-top: 1px solid #111111;
+  background-color: #fafafa;
+}
+
+.min-ed-menu-liste {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+  padding: 0.75rem clamp(1.25rem, 4vw, 3rem) 1.5rem;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.25rem 2rem;
+}
+
+.min-ed-menu-baglanti {
+  width: 100%;
+  padding: 0.85rem 0;
+  border: 0;
+  border-bottom: 1px solid #e2e2e2;
+  background: transparent;
+  color: #111111;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.min-ed-menu-baglanti:hover {
+  border-bottom-color: #111111;
+}
+
+.min-ed-menu-no {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: #555555;
+}
+
+.min-ed-menu-metin {
+  flex: 1;
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.min-ed-menu-ok {
+  font-size: 0.85rem;
+  color: #555555;
+}
+
+/* Ana Konteyner */
+.min-ed-konteyner {
+  width: min(100%, 1180px);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4rem, 7vw, 6.5rem);
+}
+
+.min-ed-etiket {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #555555;
+}
+
+/* B. Hero — İki sütunlu asimetrik düzen + El çizimi SVG oval */
+.min-ed-hero {
+  padding-top: clamp(3.5rem, 7vw, 6rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.75fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: end;
+}
+
+.min-ed-hero-sol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.min-ed-hero-baslik {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 200;
+  font-size: clamp(2.5rem, 6.2vw, 5.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: #111111;
+  overflow-wrap: anywhere;
+}
+
+.min-ed-hero-satir {
+  display: block;
+}
+
+.min-ed-hero-satir + .min-ed-hero-satir {
+  margin-top: 0.14em;
+}
+
+.min-ed-oval-kapsam {
+  position: relative;
+  display: inline-block;
+  padding: 0.08em 0.34em 0.12em 0.26em;
+  margin-left: -0.18em;
+}
+
+.min-ed-oval-kelime {
+  position: relative;
+  z-index: 1;
+}
+
+.min-ed-oval-svg {
+  position: absolute;
+  inset: -0.08em -0.08em -0.06em -0.08em;
+  width: calc(100% + 0.16em);
+  height: calc(100% + 0.14em);
+  pointer-events: none;
+  overflow: visible;
+}
+
+.min-ed-hero-sag {
+  border-top: 1px solid #111111;
+  padding-top: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.min-ed-hero-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.min-ed-hero-tarih {
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #555555;
+}
+
+.min-ed-hero-alici,
+.min-ed-hero-hazirlayan {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #555555;
+}
+
+.min-ed-hero-alici strong {
+  color: #111111;
+  font-weight: 500;
+}
+
+.min-ed-hero-eylemler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.min-ed-aksiyon-dugme {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 1.05rem;
+  border: 1px solid #111111;
+  background-color: transparent;
+  color: #111111;
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.min-ed-aksiyon-dugme:hover {
+  background-color: #111111;
+  color: #ffffff;
+}
+
+/* C. Geniş Banner */
+.min-ed-genis-banner {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.min-ed-banner-gorsel-kutu {
+  overflow: hidden;
+  border: 1px solid #111111;
+  background-color: #fafafa;
+}
+
+.min-ed-foto-img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.1);
+}
+
+.min-ed-banner-img {
+  aspect-ratio: 21 / 9;
+}
+
+.min-ed-banner-alt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #555555;
+}
+
+.min-ed-banner-tipografik {
+  padding: clamp(1.75rem, 3.5vw, 2.75rem) clamp(1.25rem, 3vw, 2.5rem);
+  background-color: #fafafa;
+  border-top: 1px solid #111111;
+  border-bottom: 1px solid #111111;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.min-ed-banner-tipografik-etiket {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #555555;
+}
+
+.min-ed-banner-tipografik-baslik {
+  font-weight: 200;
+  font-size: clamp(1.1rem, 2.1vw, 1.65rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #111111;
+  overflow-wrap: anywhere;
+}
+
+/* D. Bilgi Şeridi */
+.min-ed-bilgi-seridi {
+  border-top: 1px solid #111111;
+  border-bottom: 1px solid #111111;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+
+.min-ed-bilgi-hucre {
+  padding: 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  border-right: 1px solid #e5e5e5;
+}
+
+.min-ed-bilgi-hucre:last-child {
+  border-right: 0;
+}
+
+.min-ed-bilgi-etiket {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #555555;
+}
+
+.min-ed-bilgi-deger {
+  font-size: 0.92rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: #111111;
+  overflow-wrap: anywhere;
+}
+
+/* Ortak Bölüm Başlık Şeridi */
+.min-ed-bolum-ust {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.95rem;
+  border-bottom: 1px solid #111111;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.min-ed-bolum-baslik {
+  margin: 0;
+  font-weight: 300;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #111111;
+}
+
+.min-ed-bolum-sayac {
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  color: #555555;
+}
+
+/* E. Hikâye & Mektup */
+.min-ed-hikaye {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.min-ed-hikaye-sol {
+  border-top: 1px solid #111111;
+  padding-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.min-ed-bolum-no {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  color: #555555;
+}
+
+.min-ed-hikaye-yazar {
+  margin: 0.5rem 0 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #555555;
+}
+
+.min-ed-hikaye-sag {
+  background-color: #fafafa;
+  border-left: 1px solid #111111;
+  padding: clamp(1.75rem, 3.8vw, 3rem);
+}
+
+.min-ed-hikaye-metin {
+  margin: 0;
+  font-weight: 300;
+  font-size: clamp(1.05rem, 1.55vw, 1.24rem);
+  line-height: 1.9;
+  color: #111111;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* F. Alıntı */
+.min-ed-alinti {
+  border-top: 1px solid #111111;
+  border-bottom: 1px solid #111111;
+  padding: clamp(2.5rem, 5vw, 4.25rem) clamp(1rem, 4vw, 3rem);
+  background-color: #fafafa;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.min-ed-alinti-metin {
+  margin: 0;
+  max-width: 34ch;
+  font-weight: 200;
+  font-size: clamp(1.5rem, 3.2vw, 2.5rem);
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  color: #111111;
+  overflow-wrap: anywhere;
+}
+
+.min-ed-alinti-imza {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #555555;
+}
+
+/* G. Fotoğraf Galerisi */
+.min-ed-galeri-izgara {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: start;
+}
+
+.min-ed-galeri-izgara.tek-foto {
+  grid-template-columns: 1fr;
+}
+
+.min-ed-foto-kart {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.min-ed-foto-kart.one-cikan {
+  grid-column: 1 / -1;
+}
+
+.min-ed-foto-kutu {
+  overflow: hidden;
+  background-color: #fafafa;
+  border: 1px solid #111111;
+}
+
+.min-ed-foto-kart .min-ed-foto-img {
+  aspect-ratio: 4 / 5;
+}
+
+.min-ed-foto-kart.one-cikan .min-ed-foto-img,
+.min-ed-galeri-izgara.tek-foto .min-ed-foto-img {
+  aspect-ratio: 16 / 9;
+}
+
+.min-ed-foto-no {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #555555;
+}
+
+/* H. Videolar */
+.min-ed-video-izgara {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.min-ed-video-izgara.tek-video {
+  grid-template-columns: 1fr;
+}
+
+.min-ed-video-kart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.85rem;
+  background-color: #fafafa;
+  border: 1px solid #111111;
+}
+
+.min-ed-video-oynatici {
+  border-radius: 0;
+  background-color: #111111;
+}
+
+.min-ed-video-no {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: #555555;
+}
+
+/* I. Ek Bölümler / Notlar */
+.min-ed-bolum-izgara {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.min-ed-bolum-kart {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  background-color: #fafafa;
+  border-top: 1px solid #111111;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.min-ed-bolum-kart-no {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: #555555;
+}
+
+.min-ed-bolum-kart-baslik {
+  margin: 0;
+  font-weight: 300;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  color: #111111;
+  overflow-wrap: anywhere;
+}
+
+.min-ed-bolum-kart-icerik {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: #555555;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* J. Alt İmza */
+.min-ed-footer {
+  padding-top: 1.5rem;
+  border-top: 1px solid #111111;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #555555;
+}
+
+.min-ed-footer-tema {
+  color: #111111;
+}
+
+/* Boş İçerik Durumu */
+.min-ed-bos-durum {
+  margin-top: clamp(3rem, 6vw, 5rem);
+  padding: clamp(2.5rem, 5vw, 4rem);
+  background-color: #fafafa;
+  border: 1px solid #111111;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.min-ed-bos-baslik {
+  margin: 0;
+  font-weight: 300;
+  font-size: 1.65rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.min-ed-bos-aciklama {
+  margin: 0;
+  max-width: 34rem;
+  color: #555555;
+  line-height: 1.7;
+}
+
+.min-ed-bos-dugme {
+  margin-top: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.75rem 1.4rem;
+  border: 1px solid #111111;
+  background-color: #ffffff;
+  color: #111111;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Tablet & Mobil Duyarlı Düzen */
+@media (max-width: 900px) {
+  .min-ed-hero,
+  .min-ed-hikaye {
+    grid-template-columns: 1fr;
+  }
+
+  .min-ed-banner-img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 680px) {
+  .min-ed-galeri-izgara,
+  .min-ed-video-izgara,
+  .min-ed-bolum-izgara {
+    grid-template-columns: 1fr;
+  }
+
+  .min-ed-foto-kart .min-ed-foto-img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .min-ed-bilgi-hucre {
+    border-right: 0;
+    border-bottom: 1px solid #e5e5e5;
+  }
+
+  .min-ed-bilgi-hucre:last-child {
+    border-bottom: 0;
+  }
+}

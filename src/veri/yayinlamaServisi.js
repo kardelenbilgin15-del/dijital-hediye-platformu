@@ -1,5 +1,7 @@
-import { medyaDosyasiGetir } from './medyaDeposu';
-import { MAKS_TOPLAM_MEDYA_BOYUTU } from './icerikLimitleri';
+import { medyaDosyasiGetir } from './medyaDeposu.js';
+import { fotografKadrajNormalizeEt } from './fotografKadraj.js';
+import { MAKS_TOPLAM_MEDYA_BOYUTU } from './icerikLimitleri.js';
+import { SLOT_TURLERI } from './sablonTanimlari.js';
 
 export const MIN_SIFRE_UZUNLUGU = 6;
 export const MAKS_SIFRE_UZUNLUGU = 128;
@@ -10,10 +12,11 @@ export { MAKS_TOPLAM_MEDYA_BOYUTU };
  * service_role anahtarı kesinlikle frontend'de kullanılmaz.
  */
 export function supabaseYapilandirmasiAl() {
-  const url = (import.meta.env.VITE_SUPABASE_URL || '').trim().replace(/\/+$/, '');
+  const env = import.meta.env || {};
+  const url = (env.VITE_SUPABASE_URL || '').trim().replace(/\/+$/, '');
   const publishableKey = (
-    import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
-    import.meta.env.VITE_SUPABASE_ANON_KEY ||
+    env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+    env.VITE_SUPABASE_ANON_KEY ||
     ''
   ).trim();
 
@@ -114,8 +117,74 @@ async function edgeFonksiyonuCagir(fonksiyonAdi, govde) {
   return veri;
 }
 
+export function yayinlamaMedyaOgeleriniHazirla({
+  sablon = null,
+  slotMedyalari = null,
+  fotograflar = [],
+  videolar = [],
+} = {}) {
+  if (sablon && Array.isArray(sablon.slotlar)) {
+    const harita =
+      slotMedyalari && typeof slotMedyalari === 'object' ? slotMedyalari : {};
+    const ogeler = [];
+    let sira = 0;
+
+    for (const slot of sablon.slotlar) {
+      if (slot.tur !== SLOT_TURLERI.FOTOGRAF && slot.tur !== SLOT_TURLERI.VIDEO) {
+        continue;
+      }
+      const medya = harita[slot.slotId];
+      if (!medya) continue;
+      ogeler.push({
+        ...medya,
+        tur: slot.tur,
+        slotId: slot.slotId,
+        sira,
+      });
+      sira += 1;
+    }
+
+    return ogeler;
+  }
+
+  return [
+    ...(fotograflar || []).map((f, indeks) => ({
+      ...f,
+      tur: 'fotograf',
+      slotId: null,
+      sira: indeks,
+    })),
+    ...(videolar || []).map((v, indeks) => ({
+      ...v,
+      tur: 'video',
+      slotId: null,
+      sira: indeks,
+    })),
+  ];
+}
+
+export function yayinlamaSlotMetinleriniSuz(sablon = null, slotMetinleri = null) {
+  if (!sablon || !Array.isArray(sablon.slotlar)) {
+    return null;
+  }
+  const kaynak =
+    slotMetinleri && typeof slotMetinleri === 'object' ? slotMetinleri : {};
+  const suzulmus = {};
+  for (const slot of sablon.slotlar) {
+    if (slot.tur === SLOT_TURLERI.FOTOGRAF || slot.tur === SLOT_TURLERI.VIDEO) {
+      continue;
+    }
+    const deger = kaynak[slot.slotId];
+    if (typeof deger === 'string' && deger.trim()) {
+      suzulmus[slot.slotId] = deger.trim();
+    }
+  }
+  return suzulmus;
+}
+
 /**
  * Kişisel web sitesini Supabase Edge Function (site-yayinla) ve Private Storage üzerinden yayınlar.
+ * Şablon modu aktifse sablonId, sablonSurumu, slotMetinleri ve slotId + foto/video kadraj bilgilerini gönderir.
  * Backend hazır değilse sahte başarı üretmez, yapılandırılmış hata fırlatır.
  */
 export async function siteYayinla({
@@ -125,13 +194,19 @@ export async function siteYayinla({
   ekBolumler,
   fotograflar,
   videolar,
+  sablon = null,
+  slotMetinleri = null,
+  slotMedyalari = null,
   sifre,
   onIlerleme,
 }) {
-  const tumMedyalar = [
-    ...fotograflar.map((f, indeks) => ({ ...f, tur: 'fotograf', sira: indeks })),
-    ...videolar.map((v, indeks) => ({ ...v, tur: 'video', sira: indeks })),
-  ];
+  const sablonModuMu = Boolean(sablon && sablon.sablonId && !sablon.yedekMi);
+  const tumMedyalar = yayinlamaMedyaOgeleriniHazirla({
+    sablon: sablonModuMu ? sablon : null,
+    slotMedyalari,
+    fotograflar,
+    videolar,
+  });
 
   const toplamBoyut = tumMedyalar.reduce((acc, m) => acc + (m.boyut || 0), 0);
   if (toplamBoyut > MAKS_TOPLAM_MEDYA_BOYUTU) {
@@ -153,16 +228,29 @@ export async function siteYayinla({
       mimeTuru,
       boyut: blob.size || m.boyut,
       sira: m.sira,
+      ...(m.slotId ? { slotId: m.slotId } : {}),
+      kadraj: fotografKadrajNormalizeEt(m.kadraj),
     });
     blobHaritasi.push({ blob, mimeTuru });
   }
+
+  const suzulmusSlotMetinleri = sablonModuMu
+    ? yayinlamaSlotMetinleriniSuz(sablon, slotMetinleri)
+    : null;
 
   const baslatYaniti = await edgeFonksiyonuCagir('site-yayinla', {
     islem: 'baslat',
     ozelGun,
     tasarimTemasi,
     kisiselBilgiler,
-    ekBolumler,
+    ekBolumler: sablonModuMu ? [] : ekBolumler,
+    ...(sablonModuMu
+      ? {
+          sablonId: sablon.sablonId,
+          sablonSurumu: sablon.surum,
+          slotMetinleri: suzulmusSlotMetinleri,
+        }
+      : {}),
     sifre,
     medyaListesi,
   });

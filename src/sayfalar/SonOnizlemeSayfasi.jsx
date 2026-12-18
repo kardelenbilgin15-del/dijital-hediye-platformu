@@ -3,6 +3,7 @@ import { Link, Navigate } from 'react-router-dom';
 import { useDil } from '../baglam/DilBaglami';
 import { useOlusturma } from '../baglam/OlusturmaBaglami';
 import { KisiselWebSitesi } from '../bilesenler/onizleme/KisiselWebSitesi';
+import { slotEksikEtiketiAl } from '../veri/slotGosterimYardimcilari';
 import './SonOnizlemeSayfasi.css';
 
 /**
@@ -14,27 +15,40 @@ export function SonOnizlemeSayfasi() {
   const {
     ozelGun,
     tasarimTemasi,
+    aktifSablon,
+    sablonEksikleri,
+    slotMetinleri,
+    slotMedyalari,
     kisiselBilgiler,
     fotograflar,
     videolar,
     ekBolumler,
     medyaYukleniyorMu,
+    yayinlananSite,
   } = useOlusturma();
 
   const metin = ceviri.sonOnizleme;
+  const sablonFormMetni = ceviri.icerikAkisi.sablonFormu;
 
   useEffect(() => {
-    const ozelBaslik = kisiselBilgiler.siteBasligi.trim();
+    const ozelBaslik =
+      (slotMetinleri?.recipient_name || '').trim() ||
+      kisiselBilgiler.siteBasligi.trim();
     document.title = ozelBaslik || metin.sayfaBasligi;
     window.scrollTo(0, 0);
-  }, [kisiselBilgiler.siteBasligi, metin.sayfaBasligi]);
+  }, [slotMetinleri, kisiselBilgiler.siteBasligi, metin.sayfaBasligi]);
 
-  if (!ozelGun || !tasarimTemasi) {
+  if (yayinlananSite) {
+    return <Navigate to="/olustur/yayinla" replace />;
+  }
+
+  if (!ozelGun || !tasarimTemasi || !aktifSablon) {
     return <Navigate to="/olustur" replace />;
   }
 
   const temaMetni = ceviri.tasarimTemalari.ogeler[tasarimTemasi];
   const gunMetni = ceviri.olusturAkisi.ozelGunAdimi.kategoriler[ozelGun];
+  const eksikVarMi = !sablonEksikleri.tamamMi;
 
   return (
     <div className="son-onizleme-sayfa">
@@ -52,30 +66,59 @@ export function SonOnizlemeSayfasi() {
             </span>
           </div>
 
-          <div
-            className="dil-degistirici"
-            role="group"
-            aria-label={ceviri.navigasyon.dilSecimiAria}
-          >
-            <button
-              type="button"
-              className={`dil-secenek ${dil === 'tr' ? 'aktif' : ''}`}
-              aria-pressed={dil === 'tr'}
-              onClick={() => diliDegistir('tr')}
+          <div className="son-onizleme-sag">
+            <div
+              className="dil-degistirici"
+              role="group"
+              aria-label={ceviri.navigasyon.dilSecimiAria}
             >
-              TR
-            </button>
-            <span className="dil-ayrac" aria-hidden="true">/</span>
-            <button
-              type="button"
-              className={`dil-secenek ${dil === 'en' ? 'aktif' : ''}`}
-              aria-pressed={dil === 'en'}
-              onClick={() => diliDegistir('en')}
-            >
-              EN
-            </button>
+              <button
+                type="button"
+                className={`dil-secenek ${dil === 'tr' ? 'aktif' : ''}`}
+                aria-pressed={dil === 'tr'}
+                onClick={() => diliDegistir('tr')}
+              >
+                TR
+              </button>
+              <span className="dil-ayrac" aria-hidden="true">/</span>
+              <button
+                type="button"
+                className={`dil-secenek ${dil === 'en' ? 'aktif' : ''}`}
+                aria-pressed={dil === 'en'}
+                onClick={() => diliDegistir('en')}
+              >
+                EN
+              </button>
+            </div>
+
+            {eksikVarMi ? (
+              <Link
+                to="/olustur/icerik"
+                className="son-onizleme-devam engelli"
+                aria-disabled="true"
+              >
+                <span>{metin.yayinlamayaGec}</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            ) : (
+              <Link to="/olustur/guvenlik" className="son-onizleme-devam">
+                <span>{metin.yayinlamayaGec}</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            )}
           </div>
         </div>
+
+        {eksikVarMi && (
+          <div className="son-onizleme-eksik-serit" role="status">
+            <strong>{sablonFormMetni.eksikZorunluOzetBaslik}</strong>{' '}
+            <span>
+              {sablonEksikleri.eksikZorunluSlotlar
+                .map((eksik) => slotEksikEtiketiAl(eksik, dil))
+                .join(' · ')}
+            </span>
+          </div>
+        )}
       </header>
 
       <main className="son-onizleme-ana">
@@ -89,6 +132,10 @@ export function SonOnizlemeSayfasi() {
             fotograflar={fotograflar}
             videolar={videolar}
             ekBolumler={ekBolumler}
+            sablon={aktifSablon}
+            slotMetinleri={slotMetinleri}
+            slotMedyalari={slotMedyalari}
+            eksikSlotlariGoster
           />
         )}
       </main>

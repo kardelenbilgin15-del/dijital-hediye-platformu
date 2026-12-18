@@ -13,6 +13,9 @@ create table if not exists public.hediye_siteleri (
   tasarim_temasi text not null,
   kisisel_bilgiler jsonb not null default '{}'::jsonb,
   ek_bolumler jsonb not null default '[]'::jsonb,
+  sablon_id text check (sablon_id is null or length(trim(sablon_id)) between 3 and 80),
+  sablon_surumu integer check (sablon_surumu is null or sablon_surumu >= 1),
+  slot_metinleri jsonb check (slot_metinleri is null or jsonb_typeof(slot_metinleri) = 'object'),
   sifre_ozeti text not null,
   sifre_tuzu text not null,
   yayinlama_anahtari_ozeti text,
@@ -35,11 +38,17 @@ create table if not exists public.hediye_medyalari (
   mime_turu text not null,
   boyut bigint not null check (boyut > 0 and boyut <= 52428800),
   sira integer not null default 0,
+  kadraj jsonb check (kadraj is null or jsonb_typeof(kadraj) = 'object'),
+  slot_id text check (slot_id is null or slot_id ~ '^[a-z0-9_]{2,48}$'),
   olusturulma_tarihi timestamptz not null default now()
 );
 
 create index if not exists idx_hediye_medyalari_site_sira
   on public.hediye_medyalari (site_id, sira);
+
+create unique index if not exists idx_hediye_medyalari_site_slot_id
+  on public.hediye_medyalari (site_id, slot_id)
+  where slot_id is not null;
 
 -- 3. Hatalı şifre denemelerine karşı kalıcı hız sınırlama tablosu
 create table if not exists public.erisim_denemeleri (
@@ -80,6 +89,13 @@ revoke all on table public.hediye_siteleri from public, anon, authenticated;
 revoke all on table public.hediye_medyalari from public, anon, authenticated;
 revoke all on table public.erisim_denemeleri from public, anon, authenticated;
 revoke all on table public.yayinlama_denemeleri from public, anon, authenticated;
+
+grant select, insert, update, delete on table
+  public.hediye_siteleri,
+  public.hediye_medyalari,
+  public.erisim_denemeleri,
+  public.yayinlama_denemeleri
+  to service_role;
 
 -- ============================================================================
 -- Atomik Hız Sınırı RPC Fonksiyonları (Yalnızca service_role)

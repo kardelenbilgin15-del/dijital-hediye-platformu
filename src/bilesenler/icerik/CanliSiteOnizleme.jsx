@@ -1,23 +1,12 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useDil } from '../../baglam/DilBaglami';
+import { fotografKadrajStiliAl } from '../../veri/fotografKadraj';
+import { eskiTarihiBicimle } from '../../veri/tarihBicimleme';
 import { tasarimTemalariVerisi } from '../../veri/tasarimTemalariVerisi';
+import { KisiselWebSitesi } from '../onizleme/KisiselWebSitesi';
+import { OtomatikVideoOynatici } from '../onizleme/OtomatikVideoOynatici';
 import './CanliSiteOnizleme.css';
-
-function tarihiBicimle(tarihStr, dil) {
-  if (!tarihStr) return '';
-  try {
-    const [yil, ay, gun] = tarihStr.split('-').map(Number);
-    if (!yil || !ay || !gun) return tarihStr;
-    const tarih = new Date(yil, ay - 1, gun);
-    return new Intl.DateTimeFormat(dil === 'en' ? 'en-US' : 'tr-TR', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-    }).format(tarih);
-  } catch {
-    return tarihStr;
-  }
-}
 
 /**
  * Aşama 3 - Canlı Web Sitesi Ön İzlemesi
@@ -30,9 +19,16 @@ export function CanliSiteOnizleme({
   fotograflar,
   videolar,
   ekBolumler,
+  sablon = null,
+  slotMetinleri = null,
+  slotMedyalari = null,
+  eksikSlotlariGoster = true,
+  onSlotSec,
 }) {
   const { dil, ceviri } = useDil();
   const metin = ceviri.icerikAkisi.canliOnizleme;
+  const videoMetin = ceviri.sonOnizleme;
+  const [hataliVideolar, setHataliVideolar] = useState({});
 
   const tema =
     tasarimTemalariVerisi.find((t) => t.anahtar === tasarimTemasi) ||
@@ -51,13 +47,54 @@ export function CanliSiteOnizleme({
   const gorunenKisaAciklama =
     kisiselBilgiler.kisaAciklama.trim() || metin.varsayilanKisaAciklama;
   const gorunenMesaj = kisiselBilgiler.mesaj.trim() || metin.varsayilanMesaj;
-  const bicimliTarih = tarihiBicimle(kisiselBilgiler.ozelTarih, dil);
+  const bicimliTarih = eskiTarihiBicimle(kisiselBilgiler.ozelTarih, dil);
 
   const doluEkBolumler = ekBolumler.filter(
     (b) => b.baslik.trim() || b.icerik.trim()
   );
 
-  const siteIcerigi = (
+  const siteIcerigi = sablon ? (
+    <div
+      className="canli-site-tuval canli-gercek-sablon-kapsam"
+      style={{ borderColor: tema.cerceveRengi }}
+    >
+      <div
+        className="canli-ust-cubuk"
+        style={{
+          backgroundColor: tema.zeminRengi,
+          borderBottomColor: tema.cerceveRengi,
+        }}
+      >
+        <div className="maket-noktalar" aria-hidden="true">
+          <span style={{ backgroundColor: tema.cerceveRengi }} />
+          <span style={{ backgroundColor: tema.cerceveRengi }} />
+          <span style={{ backgroundColor: tema.cerceveRengi }} />
+        </div>
+        <span
+          className="canli-site-etiket"
+          style={{ color: tema.ikincilMetinRengi }}
+        >
+          {gunMetni.ad} · {temaMetni.ad}
+        </span>
+      </div>
+
+      <div className="canli-gercek-onizleme-govde">
+        <KisiselWebSitesi
+          ozelGun={ozelGun}
+          tasarimTemasi={tasarimTemasi}
+          kisiselBilgiler={kisiselBilgiler}
+          fotograflar={fotograflar}
+          videolar={videolar}
+          ekBolumler={ekBolumler}
+          sablon={sablon}
+          slotMetinleri={slotMetinleri}
+          slotMedyalari={slotMedyalari}
+          eksikSlotlariGoster={eksikSlotlariGoster}
+          onSlotSec={onSlotSec}
+        />
+      </div>
+    </div>
+  ) : (
     <div
       className={`canli-site-tuval canli-tema-${tema.anahtar}`}
       style={{
@@ -153,24 +190,31 @@ export function CanliSiteOnizleme({
                 fotograflar.length === 1 ? 'tekli' : ''
               }`}
             >
-              {fotograflar.map((foto, indeks) => (
-                <figure
-                  key={foto.id}
-                  className={`canli-foto-cerceve ${
-                    indeks === 0 ? 'ilk-foto' : ''
-                  }`}
-                  style={{
-                    backgroundColor: tema.ikincilZemin,
-                    borderColor: tema.cerceveRengi,
-                  }}
-                >
-                  <img
-                    src={foto.onizlemeUrl}
-                    alt={foto.ad}
-                    className="canli-foto-img"
-                  />
-                </figure>
-              ))}
+              {fotograflar.map((foto, indeks) => {
+                const { kutuStili, gorselStili } = fotografKadrajStiliAl(
+                  foto.kadraj
+                );
+                return (
+                  <figure
+                    key={foto.id}
+                    className={`canli-foto-cerceve ${
+                      indeks === 0 ? 'ilk-foto' : ''
+                    }`}
+                    style={{
+                      backgroundColor: tema.ikincilZemin,
+                      borderColor: tema.cerceveRengi,
+                      ...kutuStili,
+                    }}
+                  >
+                    <img
+                      src={foto.onizlemeUrl}
+                      alt={foto.ad}
+                      className="canli-foto-img"
+                      style={gorselStili}
+                    />
+                  </figure>
+                );
+              })}
             </div>
           ) : (
             <div
@@ -220,23 +264,40 @@ export function CanliSiteOnizleme({
               {metin.videolarBaslik}
             </span>
             <div className="canli-video-izgara">
-              {videolar.map((video) => (
-                <div
-                  key={video.id}
-                  className="canli-video-cerceve"
-                  style={{
-                    backgroundColor: tema.ikincilZemin,
-                    borderColor: tema.cerceveRengi,
-                  }}
-                >
-                  <video
-                    className="canli-video-oynatici"
-                    controls
-                    preload="metadata"
-                    src={video.onizlemeUrl}
-                  />
-                </div>
-              ))}
+              {videolar.map((video, indeks) => {
+                const videoAnahtar = video.id || `canli-video-${indeks}`;
+                return (
+                  <div
+                    key={videoAnahtar}
+                    className="canli-video-cerceve"
+                    style={{
+                      backgroundColor: tema.ikincilZemin,
+                      borderColor: tema.cerceveRengi,
+                    }}
+                  >
+                    {hataliVideolar[videoAnahtar] ? (
+                      <div className="kws-video-hata" role="alert">
+                        <p className="kws-video-hata-metin">
+                          {videoMetin.videoYuklenemedi}
+                        </p>
+                      </div>
+                    ) : (
+                      <OtomatikVideoOynatici
+                        className="canli-video-oynatici"
+                        src={video.onizlemeUrl}
+                        kadraj={video.kadraj}
+                        metin={videoMetin}
+                        onYuklemeHatasi={() =>
+                          setHataliVideolar((onceki) => ({
+                            ...onceki,
+                            [videoAnahtar]: true,
+                          }))
+                        }
+                      />
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </section>
         )}

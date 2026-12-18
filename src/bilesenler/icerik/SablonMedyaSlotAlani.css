@@ -1,0 +1,208 @@
+.sablon-gecici-not {
+  margin: 0.45rem 0 0;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--renk-sinir);
+  border-radius: 3px;
+  background-color: var(--renk-krem);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--renk-antrasit-soluk);
+}
+
+.slot-etiket-baslik-grubu {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.slot-zorunluluk-rozet {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid var(--renk-sinir-guclu);
+  color: var(--renk-antrasit-soluk);
+}
+
+.slot-zorunluluk-rozet.zorunlu {
+  border-color: rgba(155, 59, 46, 0.45);
+  color: #7c2d23;
+  background-color: rgba(155, 59, 46, 0.06);
+}
+
+.slot-alan-eksik .alan-girdi {
+  border-color: rgba(155, 59, 46, 0.6);
+}
+
+.slot-siir-girdi {
+  font-family: var(--yazi-serif);
+  line-height: 1.65;
+}
+
+.sablon-toplu-kutu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.9rem 1rem;
+  border: 1px dashed var(--renk-sinir-guclu);
+  border-radius: 3px;
+  background-color: var(--renk-krem);
+}
+
+.sablon-toplu-metin {
+  min-width: 0;
+  flex: 1;
+}
+
+.sablon-toplu-baslik {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--renk-antrasit);
+}
+
+.sablon-toplu-aciklama {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--renk-antrasit-soluk);
+}
+
+.sablon-bilgi-mesaji {
+  margin: 0;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--renk-sinir-guclu);
+  border-radius: 3px;
+  background-color: var(--renk-kirik-beyaz);
+  font-size: 0.82rem;
+  color: var(--renk-antrasit);
+}
+
+.sablon-medya-izgara {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.sablon-medya-kart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.8rem;
+  border: 1px solid var(--renk-sinir);
+  border-radius: 3px;
+  background-color: var(--renk-kirik-beyaz);
+}
+
+.sablon-medya-kart.eksik-zorunlu {
+  border-color: rgba(155, 59, 46, 0.55);
+  background-color: rgba(155, 59, 46, 0.03);
+}
+
+.sablon-medya-kart-ust {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.sablon-medya-baslik-grubu {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.sablon-medya-baslik {
+  font-size: 0.85rem;
+  color: var(--renk-antrasit);
+}
+
+.sablon-medya-oran-etiket {
+  font-size: 0.72rem;
+  color: var(--renk-antrasit-soluk);
+}
+
+.sablon-medya-onizleme-kutu {
+  position: relative;
+  width: 100%;
+  max-height: 240px;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: #161412;
+}
+
+.sablon-medya-onizleme-oge {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.sablon-kadraj-rozet {
+  position: absolute;
+  top: 0.45rem;
+  left: 0.45rem;
+  padding: 0.16rem 0.45rem;
+  border-radius: 2px;
+  background-color: rgba(24, 22, 20, 0.78);
+  color: var(--renk-fildisi);
+  font-size: 0.68rem;
+  pointer-events: none;
+}
+
+.sablon-medya-dosya-adi {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--renk-antrasit-soluk);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sablon-yon-uyari {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: #7c5616;
+}
+
+.sablon-medya-eylemler {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.sablon-medya-bos-kutu {
+  flex: 1;
+  min-height: 140px;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  text-align: center;
+  border: 1px dashed var(--renk-sinir-guclu);
+  border-radius: 2px;
+  background-color: var(--renk-krem);
+}
+
+.sablon-medya-kisit {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--renk-antrasit-soluk);
+}
+
+@media (max-width: 640px) {
+  .sablon-medya-izgara {
+    grid-template-columns: 1fr;
+  }
+}

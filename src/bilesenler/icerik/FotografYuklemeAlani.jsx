@@ -8,6 +8,8 @@ import {
   medyaDosyalariniDogrula,
   toplamMedyaBoyutuHesapla,
 } from '../../veri/icerikLimitleri';
+import { fotografKadrajStiliAl } from '../../veri/fotografKadraj';
+import { FotografKadrajModal } from './FotografKadrajModal';
 import './FotografYuklemeAlani.css';
 
 const HATA_KODU_METIN_ANAHTARI = {
@@ -27,6 +29,7 @@ export function FotografYuklemeAlani({
   onFotografEkle,
   onFotografSil,
   onFotografSirala,
+  onFotografKadrajGuncelle,
 }) {
   const { ceviri } = useDil();
   const metin = ceviri.icerikAkisi.fotografYukleme;
@@ -35,6 +38,10 @@ export function FotografYuklemeAlani({
 
   const [surukleniyorMu, setSurukleniyorMu] = useState(false);
   const [hataKodlari, setHataKodlari] = useState([]);
+  const [duzenlenenFotoId, setDuzenlenenFotoId] = useState(null);
+
+  const duzenlenenFotograf =
+    fotograflar.find((f) => f.id === duzenlenenFotoId) || null;
 
   const guncelToplamBoyut =
     typeof toplamMedyaBoyutu === 'number'
@@ -151,56 +158,88 @@ export function FotografYuklemeAlani({
 
       {fotograflar.length > 0 && (
         <div className="fotograf-izgara">
-          {fotograflar.map((foto, indeks) => (
-            <article key={foto.id} className="fotograf-kucuk-kart">
-              <div className="fotograf-kucuk-cerceve">
-                <img
-                  src={foto.onizlemeUrl}
-                  alt={foto.ad}
-                  className="fotograf-kucuk-gorsel"
-                />
-                <span className="fotograf-sira-rozet">
-                  {metin.siraEtiketi} {indeks + 1}
-                </span>
-              </div>
-
-              <p className="fotograf-dosya-adi" title={foto.ad}>
-                {foto.ad}
-              </p>
-
-              <div className="fotograf-kart-eylemler">
-                <div className="sira-dugmeleri">
-                  <button
-                    type="button"
-                    className="sira-dugme"
-                    aria-label={metin.solaTasiAria}
-                    disabled={indeks === 0}
-                    onClick={() => onFotografSirala(foto.id, 'geri')}
-                  >
-                    ←
-                  </button>
-                  <button
-                    type="button"
-                    className="sira-dugme"
-                    aria-label={metin.sagaTasiAria}
-                    disabled={indeks === fotograflar.length - 1}
-                    onClick={() => onFotografSirala(foto.id, 'ileri')}
-                  >
-                    →
-                  </button>
+          {fotograflar.map((foto, indeks) => {
+            const { ozelKadrajMi, kutuStili, gorselStili } =
+              fotografKadrajStiliAl(foto.kadraj);
+            return (
+              <article key={foto.id} className="fotograf-kucuk-kart">
+                <div className="fotograf-kucuk-cerceve" style={kutuStili}>
+                  <img
+                    src={foto.onizlemeUrl}
+                    alt={foto.ad}
+                    className="fotograf-kucuk-gorsel"
+                    style={gorselStili}
+                  />
+                  <span className="fotograf-sira-rozet">
+                    {metin.siraEtiketi} {indeks + 1}
+                  </span>
+                  {ozelKadrajMi && (
+                    <span className="fotograf-kadraj-rozet">
+                      {metin.kadrajDuzenlendi}
+                    </span>
+                  )}
                 </div>
 
-                <button
-                  type="button"
-                  className="medya-sil-dugme"
-                  onClick={() => silmeIsle(foto.id)}
-                >
-                  {metin.silButonu}
-                </button>
-              </div>
-            </article>
-          ))}
+                <p className="fotograf-dosya-adi" title={foto.ad}>
+                  {foto.ad}
+                </p>
+
+                <div className="fotograf-kart-eylemler">
+                  <div className="sira-dugmeleri">
+                    <button
+                      type="button"
+                      className="sira-dugme"
+                      aria-label={metin.solaTasiAria}
+                      disabled={indeks === 0}
+                      onClick={() => onFotografSirala(foto.id, 'geri')}
+                    >
+                      ←
+                    </button>
+                    <button
+                      type="button"
+                      className="sira-dugme"
+                      aria-label={metin.sagaTasiAria}
+                      disabled={indeks === fotograflar.length - 1}
+                      onClick={() => onFotografSirala(foto.id, 'ileri')}
+                    >
+                      →
+                    </button>
+                    {typeof onFotografKadrajGuncelle === 'function' && (
+                      <button
+                        type="button"
+                        className="kadraj-dugme"
+                        aria-label={`${metin.kadrajDuzenleAria}: ${foto.ad}`}
+                        onClick={() => setDuzenlenenFotoId(foto.id)}
+                      >
+                        {metin.kadrajButonu}
+                      </button>
+                    )}
+                  </div>
+
+                  <button
+                    type="button"
+                    className="medya-sil-dugme"
+                    onClick={() => silmeIsle(foto.id)}
+                  >
+                    {metin.silButonu}
+                  </button>
+                </div>
+              </article>
+            );
+          })}
         </div>
+      )}
+
+      {duzenlenenFotograf && (
+        <FotografKadrajModal
+          fotograf={duzenlenenFotograf}
+          metin={metin.kadrajModal}
+          onKapat={() => setDuzenlenenFotoId(null)}
+          onKaydet={(yeniKadraj) => {
+            onFotografKadrajGuncelle?.(duzenlenenFotograf.id, yeniKadraj);
+            setDuzenlenenFotoId(null);
+          }}
+        />
       )}
     </section>
   );

@@ -14,12 +14,41 @@
   border-radius: 3px;
 }
 
-.video-oynatici {
+.video-onizleme-cerceve {
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
   background-color: var(--renk-antrasit);
   border-radius: 2px;
+  overflow: hidden;
+}
+
+.video-oynatici {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background-color: var(--renk-antrasit);
   object-fit: cover;
+}
+
+.video-kadraj-rozet {
+  position: absolute;
+  top: 0.45rem;
+  left: 0.45rem;
+  padding: 0.16rem 0.45rem;
+  border-radius: 2px;
+  background-color: rgba(24, 22, 20, 0.78);
+  color: var(--renk-fildisi);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+.video-kart-eylemler {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
 }
 
 .video-kart-alt {

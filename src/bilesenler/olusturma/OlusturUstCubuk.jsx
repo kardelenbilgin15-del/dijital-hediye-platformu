@@ -12,6 +12,10 @@ export function OlusturUstCubuk({
   onAdimaGit,
   ozelGunSecildiMi,
   temaSecildiMi,
+  icerikTamamMi = true,
+  sifreGecerliMi = false,
+  yayinlandiMi = false,
+  adimlarKilitliMi = false,
 }) {
   const { dil, diliDegistir, ceviri } = useDil();
   const akisMetni = ceviri.olusturAkisi;
@@ -33,17 +37,28 @@ export function OlusturUstCubuk({
           <ol className="ilerleme-adimlari">
             {akisMetni.adimlar.map((adim, indeks) => {
               const adimNo = indeks + 1;
-              const aktifMi = aktifAdim === adimNo;
-              const tamamlandiMi = aktifAdim > adimNo;
+              const aktifMi = !yayinlandiMi && aktifAdim === adimNo;
+              const tamamlandiMi = yayinlandiMi || aktifAdim > adimNo;
               const tiklanabilirMi =
-                adimNo === 1 ||
-                (adimNo === 2 && ozelGunSecildiMi) ||
-                (adimNo === 3 && ozelGunSecildiMi && temaSecildiMi);
+                !adimlarKilitliMi &&
+                !yayinlandiMi &&
+                (adimNo === 1 ||
+                  (adimNo === 2 && ozelGunSecildiMi) ||
+                  (adimNo === 3 && ozelGunSecildiMi && temaSecildiMi) ||
+                  (adimNo === 4 &&
+                    ozelGunSecildiMi &&
+                    temaSecildiMi &&
+                    icerikTamamMi) ||
+                  (adimNo === 5 &&
+                    ozelGunSecildiMi &&
+                    temaSecildiMi &&
+                    icerikTamamMi &&
+                    sifreGecerliMi));
 
               return (
                 <li
                   key={adim.numara}
-                  className={`ilerleme-adim ${aktifMi ? 'aktif' : ''} ${tamamlandiMi ? 'tamamlandi' : ''} ${adimNo > 3 ? 'yakinda' : ''}`}
+                  className={`ilerleme-adim ${aktifMi ? 'aktif' : ''} ${tamamlandiMi ? 'tamamlandi' : ''}`}
                 >
                   <button
                     type="button"

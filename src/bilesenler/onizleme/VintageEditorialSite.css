@@ -1,0 +1,791 @@
+/* =====================================================================
+   VINTAGE — Editoryal Dergi & Nostaljik Fotoğraf Arşivi Teması
+   Yalnızca vintage teması için bağımsız stil katmanı.
+   ===================================================================== */
+
+.kws-sayfa.vin-sayfa {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  background-color: var(--vin-zemin, #F4F1EA);
+  color: var(--vin-metin, #1F1D1A);
+  font-family: var(--vin-govde-font, 'Lora', Georgia, serif);
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+.vin-kagit-doku {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
+
+.vin-header,
+.vin-konteyner {
+  position: relative;
+  z-index: 1;
+}
+
+.vin-konteyner {
+  width: min(100%, 74rem);
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 4.5rem) clamp(1.15rem, 4vw, 3rem) clamp(3rem, 6vw, 5.5rem);
+}
+
+/* Fotoğraf ortak kuralları — kadrajı korur ve nostaljik ton uygular */
+.vin-foto-kutu {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--vin-ikincil-zemin, #EFECE4);
+  border: 1px solid var(--vin-cizgi, #C9C2B6);
+}
+
+.vin-foto-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) sepia(18%) contrast(1.08) brightness(0.96);
+}
+
+/* Tipografi yardımcıları */
+.vin-kucuk-etiket {
+  display: inline-block;
+  font-family: var(--vin-govde-font, 'Lora', Georgia, serif);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--vin-ikincil-metin, #6B655D);
+}
+
+.vin-script-vurgu {
+  font-family: 'Pinyon Script', 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 1.24em;
+  line-height: 0.96;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  display: inline-block;
+  padding-inline: 0.08em;
+}
+
+.vin-bolum-baslik {
+  margin: 0.45rem 0 0;
+  font-family: var(--vin-baslik-font, 'Cormorant Garamond', Georgia, serif);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.6vw, 2.95rem);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--vin-metin, #1F1D1A);
+}
+
+.vin-alt-baslik {
+  margin: 0 0 0.65rem;
+  font-family: var(--vin-baslik-font, 'Cormorant Garamond', Georgia, serif);
+  font-weight: 500;
+  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  line-height: 1.2;
+  color: var(--vin-metin, #1F1D1A);
+}
+
+.vin-govde-metin {
+  margin: 0 0 1.05rem;
+  font-family: var(--vin-govde-font, 'Lora', Georgia, serif);
+  font-size: clamp(0.96rem, 1.15vw, 1.04rem);
+  line-height: 1.82;
+  color: var(--vin-metin, #1F1D1A);
+  white-space: pre-line;
+  overflow-wrap: break-word;
+}
+
+.vin-govde-metin:last-child {
+  margin-bottom: 0;
+}
+
+.vin-ilk-harf::first-letter {
+  float: left;
+  padding: 0.1rem 0.65rem 0 0;
+  font-family: var(--vin-baslik-font, 'Cormorant Garamond', Georgia, serif);
+  font-size: 3.4rem;
+  line-height: 0.85;
+  font-weight: 500;
+  color: var(--vin-metin, #1F1D1A);
+}
+
+.vin-bolum {
+  padding-top: clamp(3rem, 6vw, 5.5rem);
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+  border-top: 1px solid var(--vin-cizgi, #C9C2B6);
+}
+
+/* =====================================================================
+   A. HEADER — İnce çizgilerle ayrılmış 3 navigasyon bağlantısı
+   ===================================================================== */
+.vin-header {
+  width: 100%;
+  border-bottom: 1px solid var(--vin-cizgi, #C9C2B6);
+  background-color: var(--vin-zemin, #F4F1EA);
+}
+
+.vin-nav {
+  width: min(100%, 74rem);
+  margin: 0 auto;
+  padding: 0.75rem clamp(1.15rem, 4vw, 3rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.vin-nav-dugme {
+  position: relative;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.65rem;
+  background: transparent;
+  border: 0;
+  color: var(--vin-ikincil-metin, #6B655D);
+  font-family: var(--vin-govde-font, 'Lora', Georgia, serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.vin-nav-dugme:hover,
+.vin-nav-dugme:focus-visible {
+  color: var(--vin-metin, #1F1D1A);
+}
+
+.vin-nav-dugme:focus-visible {
+  outline: 1px solid var(--vin-metin, #1F1D1A);
+  outline-offset: 2px;
+}
+
+/* =====================================================================
+   B. HERO — Editoryal Dergi Kapağı
+   ===================================================================== */
+.vin-hero {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.5vw, 1.85rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.vin-hero-satir-1 {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  flex-wrap: wrap;
+}
+
+.vin-hero-ad {
+  margin: 0;
+  font-family: var(--vin-baslik-font, 'Cormorant Garamond', Georgia, serif);
+  font-weight: 400;
+  font-size: clamp(2.85rem, 8.2vw, 6.6rem);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: var(--vin-metin, #1F1D1A);
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+.vin-hero-uc-foto {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.65rem;
+  margin-left: auto;
+}
+
+.vin-hero-pul {
+  margin: 0;
+  width: clamp(4.2rem, 7.2vw, 5.75rem);
+}
+
+.vin-hero-satir-2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  padding-left: clamp(0rem, 4vw, 3.5rem);
+}
+
+.vin-hero-detay {
+  margin: 0;
+  width: clamp(5.2rem, 11vw, 8.5rem);
+  flex-shrink: 0;
+}
+
+.vin-hero-hitap {
+  margin: 0 0 0 auto;
+  font-family: 'Pinyon Script', 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.35rem, 6.2vw, 4.9rem);
+  line-height: 1.02;
+  color: var(--vin-metin, #1F1D1A);
+  text-align: right;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+.vin-hero-satir-3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  padding-bottom: clamp(1rem, 2.4vw, 1.85rem);
+  border-bottom: 1px solid var(--vin-cizgi, #C9C2B6);
+}
+
+.vin-hero-soyad {
+  margin: 0;
+  font-family: var(--vin-baslik-font, 'Cormorant Garamond', Georgia, serif);
+  font-weight: 400;
+  font-size: clamp(2.65rem, 7.5vw, 5.9rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--vin-metin, #1F1D1A);
+  overflow-wrap: break-word;
+}
+
+.vin-hero-sayi-etiketi {
+  display: inline-block;
+  margin-left: auto;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--vin-cizgi, #C9C2B6);
+  background-color: var(--vin-ikincil-zemin, #EFECE4);
+  font-family: var(--vin-govde-font, 'Lora', Georgia, serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--vin-ikincil-metin, #6B655D);
+}
+
+.vin-hero-giris {
+  margin: clamp(0.75rem, 2vw, 1.5rem) auto 0;
+  max-width: 34rem;
+  text-align: center;
+  font-family: var(--vin-govde-font, 'Lora', Georgia, serif);
+  font-style: italic;
+  font-size: clamp(1rem, 1.5vw, 1.22rem);
+  line-height: 1.75;
+  color: var(--vin-ikincil-metin, #6B655D);
+}
+
+/* =====================================================================
+   C. İLK VURGU SÖZÜ VE 21:9 BANNER
+   ===================================================================== */
+.vin-vurgu-bolumu {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.vin-buyuk-alinti {
+  margin: 0 auto;
+  max-width: 56rem;
+  text-align: center;
+  font-family: var(--vin-baslik-font, 'Cormorant Garamond', Georgia, serif);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 4.1vw, 3.35rem);
+  line-height: 1.2;
+  color: var(--vin-metin, #1F1D1A);
+  overflow-wrap: break-word;
+}
+
+.vin-banner-21-9,
+.vin-banner-16-9 {
+  margin: 0;
+  width: 100%;
+}
+
+/* =====================================================================
+   D. BÖLÜM 1 — ZAMAN TÜNELİ (Asimetrik 4:5 foto + sağda/altta metin)
+   ===================================================================== */
+.vin-zaman-ust-izgara {
+  display: grid;
+  grid-template-columns: minmax(11rem, 1.1fr) minmax(0, 1.8fr) minmax(0, 2.1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+}
+
+.vin-zaman-sol-baslik {
+  position: sticky;
+  top: 2rem;
+}
+
+.vin-zaman-tarih-not {
+  margin: 0.9rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--vin-cizgi, #C9C2B6);
+  font-size: 0.84rem;
+  font-style: italic;
+  color: var(--vin-ikincil-metin, #6B655D);
+}
+
+.vin-zaman-foto {
+  margin: 0;
+}
+
+.vin-zaman-ani-metni {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  padding-top: 0.25rem;
+}
+
+.vin-iki-sutun-duzen {
+  margin-top: clamp(2.25rem, 4.5vw, 3.75rem);
+  padding-top: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-top: 1px solid var(--vin-cizgi, #C9C2B6);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.vin-iki-sutun-duzen.tek-sutun {
+  grid-template-columns: minmax(0, 44rem);
+}
+
+.vin-alt-baslik-kart {
+  padding-left: 1.15rem;
+  border-left: 1px solid var(--vin-cizgi, #C9C2B6);
+}
+
+/* =====================================================================
+   E. İKİNCİ VURGU SÖZÜ, 16:9 BANNER VE İKİ KISA SÜTUN
+   ===================================================================== */
+.vin-ikinci-vurgu {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.vin-ikinci-alinti {
+  margin: 0;
+  max-width: 52rem;
+  font-family: var(--vin-baslik-font, 'Cormorant Garamond', Georgia, serif);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 3.7vw, 3rem);
+  line-height: 1.18;
+  color: var(--vin-metin, #1F1D1A);
+}
+
+.vin-kisa-iki-sutun {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3.5vw, 3rem);
+  padding-top: 0.75rem;
+}
+
+.vin-kisa-sutun-ogesi {
+  padding-top: 1rem;
+  border-top: 1px solid var(--vin-cizgi, #C9C2B6);
+}
+
+/* =====================================================================
+   F. FOTOĞRAF VE METİN KOMPOZİSYONU (Asimetrik Kare + Detay)
+   ===================================================================== */
+.vin-kompozisyon-izgara {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(0, 1.5fr) minmax(0, 1.15fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: center;
+}
+
+.vin-kompozisyon-sol {
+  margin: 0;
+}
+
+.vin-kompozisyon-orta {
+  padding: 1.35rem;
+  background-color: var(--vin-ikincil-zemin, #EFECE4);
+  border: 1px solid var(--vin-cizgi, #C9C2B6);
+}
+
+.vin-kompozisyon-sag-detay {
+  margin: 0;
+  align-self: end;
+}
+
+/* =====================================================================
+   G. TİPOGRAFİK POSTER
+   ===================================================================== */
+.vin-poster {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
+}
+
+.vin-poster-foto {
+  margin: 0;
+  max-width: 11rem;
+}
+
+.vin-poster-foto-sol {
+  justify-self: start;
+  align-self: start;
+}
+
+.vin-poster-foto-sag {
+  justify-self: end;
+  align-self: end;
+}
+
+.vin-poster-merkez {
+  text-align: center;
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(0.75rem, 2vw, 1.5rem);
+  border-top: 1px solid var(--vin-cizgi, #C9C2B6);
+  border-bottom: 1px solid var(--vin-cizgi, #C9C2B6);
+}
+
+.vin-poster-liste {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.vin-poster-satir {
+  font-family: var(--vin-baslik-font, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.45rem, 3vw, 2.35rem);
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--vin-metin, #1F1D1A);
+  overflow-wrap: break-word;
+}
+
+/* =====================================================================
+   H. ANI KARTLARI ARŞİVİ VE HAREKETLİ ARŞİV (VİDEO)
+   ===================================================================== */
+.vin-arsiv-ust {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.vin-arsiv-tarih {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--vin-ikincil-metin, #6B655D);
+  white-space: nowrap;
+}
+
+.vin-ani-kartlar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 2.6vw, 2rem);
+}
+
+.vin-ani-karti {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--vin-ikincil-zemin, #EFECE4);
+  border: 1px solid var(--vin-cizgi, #C9C2B6);
+  padding: 0.85rem;
+}
+
+.vin-ani-kart-foto {
+  margin: 0;
+}
+
+.vin-ani-kart-icerik {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-top: 0.85rem;
+}
+
+.vin-ani-kart-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.vin-ani-kart-tarih {
+  font-size: 0.74rem;
+  font-style: italic;
+  color: var(--vin-ikincil-metin, #6B655D);
+}
+
+.vin-ani-kart-baslik {
+  margin: 0.15rem 0 0;
+  font-family: var(--vin-baslik-font, 'Cormorant Garamond', Georgia, serif);
+  font-weight: 500;
+  font-size: 1.32rem;
+  line-height: 1.2;
+  color: var(--vin-metin, #1F1D1A);
+}
+
+.vin-ani-kart-not {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--vin-ikincil-metin, #6B655D);
+  white-space: pre-line;
+}
+
+/* Video arşivi */
+.vin-video-izgara {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.vin-video-izgara.tek-video {
+  grid-template-columns: minmax(0, 48rem);
+}
+
+.vin-video-kart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0.85rem;
+  background-color: var(--vin-ikincil-zemin, #EFECE4);
+  border: 1px solid var(--vin-cizgi, #C9C2B6);
+}
+
+.vin-video-kart .kws-video-cerceve {
+  border: 1px solid var(--vin-cizgi, #C9C2B6);
+  background-color: #1F1D1A;
+}
+
+.vin-video-kart .kws-video-ses-dugme {
+  background: rgba(244, 241, 234, 0.92);
+  color: #1F1D1A;
+  border-color: #C9C2B6;
+  font-family: var(--vin-govde-font, 'Lora', Georgia, serif);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.vin-video-kart .kws-video-ses-dugme:hover,
+.vin-video-kart .kws-video-ses-dugme:focus-visible {
+  background: #F4F1EA;
+  border-color: #1F1D1A;
+}
+
+/* =====================================================================
+   I. FOOTER — Dergi Kapanışı
+   ===================================================================== */
+.vin-footer {
+  margin-top: clamp(3.25rem, 6vw, 5.5rem);
+  padding-top: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-top: 1px solid var(--vin-cizgi, #C9C2B6);
+}
+
+.vin-footer-ic {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.75rem;
+  flex-wrap: wrap;
+}
+
+.vin-footer-sol {
+  max-width: 32rem;
+}
+
+.vin-footer-not {
+  margin: 0.55rem 0 0;
+  font-family: var(--vin-baslik-font, 'Cormorant Garamond', Georgia, serif);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.3vw, 1.65rem);
+  line-height: 1.4;
+  color: var(--vin-metin, #1F1D1A);
+}
+
+.vin-footer-sag {
+  text-align: right;
+  margin-left: auto;
+}
+
+.vin-footer-imza {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+  color: var(--vin-metin, #1F1D1A);
+}
+
+.vin-footer-imza .vin-script-vurgu {
+  font-size: 1.9rem;
+}
+
+.vin-footer-kunye {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--vin-ikincil-metin, #6B655D);
+}
+
+/* Boş durum */
+.vin-bos-durum {
+  padding: clamp(3rem, 7vw, 5rem) 1.5rem;
+  text-align: center;
+  border: 1px solid var(--vin-cizgi, #C9C2B6);
+  background-color: var(--vin-ikincil-zemin, #EFECE4);
+}
+
+.vin-bos-baslik {
+  margin: 0 0 0.75rem;
+  font-family: var(--vin-baslik-font, 'Cormorant Garamond', Georgia, serif);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 400;
+}
+
+.vin-bos-aciklama {
+  margin: 0 auto 1.5rem;
+  max-width: 30rem;
+  color: var(--vin-ikincil-metin, #6B655D);
+  line-height: 1.7;
+}
+
+.vin-bos-dugme {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.4rem;
+  border: 1px solid var(--vin-metin, #1F1D1A);
+  color: var(--vin-metin, #1F1D1A);
+  text-decoration: none;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* =====================================================================
+   TABLET RESPONSIVE (<= 960px)
+   ===================================================================== */
+@media (max-width: 960px) {
+  .vin-zaman-ust-izgara {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+
+  .vin-zaman-sol-baslik {
+    position: static;
+    grid-column: 1 / -1;
+  }
+
+  .vin-kompozisyon-izgara {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+
+  .vin-kompozisyon-sag-detay {
+    max-width: 15rem;
+  }
+
+  .vin-poster {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .vin-poster-foto-sol,
+  .vin-poster-foto-sag {
+    justify-self: center;
+    max-width: 13rem;
+  }
+
+  .vin-ani-kartlar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =====================================================================
+   MOBİL RESPONSIVE (<= 680px)
+   ===================================================================== */
+@media (max-width: 680px) {
+  .vin-nav {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.9rem;
+    padding-block: 0.55rem;
+  }
+
+  .vin-nav-dugme {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    padding: 0.4rem 0.5rem;
+  }
+
+  .vin-hero-ad {
+    font-size: clamp(2.25rem, 11vw, 3.25rem);
+  }
+
+  .vin-hero-soyad {
+    font-size: clamp(2.05rem, 9.5vw, 2.95rem);
+  }
+
+  .vin-hero-satir-2 {
+    padding-left: 0;
+    flex-wrap: wrap;
+  }
+
+  .vin-hero-uc-foto {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .vin-hero-pul {
+    flex: 1 1 0;
+    max-width: 6rem;
+  }
+
+  .vin-hero-hitap {
+    text-align: left;
+    margin-left: 0;
+    font-size: clamp(2rem, 9vw, 2.9rem);
+  }
+
+  .vin-zaman-ust-izgara,
+  .vin-iki-sutun-duzen,
+  .vin-kisa-iki-sutun,
+  .vin-kompozisyon-izgara {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vin-kompozisyon-sag-detay {
+    max-width: 12.5rem;
+    justify-self: end;
+  }
+
+  /* Mobilde dokunmatik yatay kaydırılabilir snap kartlar (sayfada 0 taşma) */
+  .vin-ani-kartlar {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: minmax(76%, 18.5rem);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.75rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .vin-ani-karti {
+    scroll-snap-align: start;
+  }
+
+  .vin-footer-sag {
+    text-align: left;
+    margin-left: 0;
+  }
+}

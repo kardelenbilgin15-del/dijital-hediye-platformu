@@ -7,6 +7,8 @@ import {
   medyaDosyalariniDogrula,
   toplamMedyaBoyutuHesapla,
 } from '../../veri/icerikLimitleri';
+import { medyaKadrajStiliAl } from '../../veri/fotografKadraj';
+import { FotografKadrajModal } from './FotografKadrajModal';
 import './VideoYuklemeAlani.css';
 
 const HATA_KODU_METIN_ANAHTARI = {
@@ -25,6 +27,7 @@ export function VideoYuklemeAlani({
   toplamMedyaBoyutu,
   onVideoEkle,
   onVideoSil,
+  onVideoKadrajGuncelle,
 }) {
   const { ceviri } = useDil();
   const metin = ceviri.icerikAkisi.videoYukleme;
@@ -33,6 +36,10 @@ export function VideoYuklemeAlani({
 
   const [surukleniyorMu, setSurukleniyorMu] = useState(false);
   const [hataKodlari, setHataKodlari] = useState([]);
+  const [duzenlenenVideoId, setDuzenlenenVideoId] = useState(null);
+
+  const duzenlenenVideo =
+    videolar.find((v) => v.id === duzenlenenVideoId) || null;
 
   const guncelToplamBoyut =
     typeof toplamMedyaBoyutu === 'number'
@@ -143,34 +150,74 @@ export function VideoYuklemeAlani({
 
       {videolar.length > 0 && (
         <div className="video-listesi">
-          {videolar.map((video) => (
-            <article key={video.id} className="video-onizleme-kart">
-              <video
-                className="video-oynatici"
-                controls
-                preload="metadata"
-                src={video.onizlemeUrl}
-              />
-
-              <div className="video-kart-alt">
-                <div className="video-meta">
-                  <p className="video-dosya-adi" title={video.ad}>
-                    {video.ad}
-                  </p>
-                  <span className="video-boyut">{boyutMbBicimle(video.boyut)}</span>
+          {videolar.map((video) => {
+            const { ozelKadrajMi, kutuStili, gorselStili } =
+              medyaKadrajStiliAl(video.kadraj);
+            return (
+              <article key={video.id} className="video-onizleme-kart">
+                <div className="video-onizleme-cerceve" style={kutuStili}>
+                  <video
+                    className="video-oynatici"
+                    style={gorselStili}
+                    controls
+                    preload="metadata"
+                    src={video.onizlemeUrl}
+                  />
+                  {ozelKadrajMi && (
+                    <span className="video-kadraj-rozet">
+                      {metin.kadrajDuzenlendi}
+                    </span>
+                  )}
                 </div>
 
-                <button
-                  type="button"
-                  className="medya-sil-dugme"
-                  onClick={() => silmeIsle(video.id)}
-                >
-                  {metin.silButonu}
-                </button>
-              </div>
-            </article>
-          ))}
+                <div className="video-kart-alt">
+                  <div className="video-meta">
+                    <p className="video-dosya-adi" title={video.ad}>
+                      {video.ad}
+                    </p>
+                    <span className="video-boyut">
+                      {boyutMbBicimle(video.boyut)}
+                    </span>
+                  </div>
+
+                  <div className="video-kart-eylemler">
+                    {typeof onVideoKadrajGuncelle === 'function' && (
+                      <button
+                        type="button"
+                        className="kadraj-dugme"
+                        aria-label={`${metin.kadrajDuzenleAria}: ${video.ad}`}
+                        onClick={() => setDuzenlenenVideoId(video.id)}
+                      >
+                        {metin.kadrajButonu}
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      className="medya-sil-dugme"
+                      onClick={() => silmeIsle(video.id)}
+                    >
+                      {metin.silButonu}
+                    </button>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
+      )}
+
+      {duzenlenenVideo && (
+        <FotografKadrajModal
+          medya={duzenlenenVideo}
+          tur="video"
+          metin={metin.kadrajModal}
+          onKapat={() => setDuzenlenenVideoId(null)}
+          onKaydet={(yeniKadraj) => {
+            onVideoKadrajGuncelle?.(duzenlenenVideo.id, yeniKadraj);
+            setDuzenlenenVideoId(null);
+          }}
+        />
       )}
     </section>
   );

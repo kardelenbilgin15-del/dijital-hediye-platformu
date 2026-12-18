@@ -1,5 +1,8 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-import { jsonYanit } from '../_shared/guvenlik.ts';
+import {
+  jsonYanit,
+  supabaseSunucuYapilandirmasiAl,
+} from '../_shared/guvenlik.ts';
 import { siteYayinlaIstegiIsle } from './isleyici.ts';
 
 Deno.serve(async (istek) => {
@@ -9,13 +12,12 @@ Deno.serve(async (istek) => {
     });
   }
 
-  const supabaseUrl = Deno.env.get('SUPABASE_URL');
-  const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
-  if (!supabaseUrl || !serviceRoleKey) {
+  const yapilandirma = supabaseSunucuYapilandirmasiAl();
+  if (!yapilandirma) {
     return jsonYanit({ hataKodu: 'SUNUCU_YAPILANDIRMA_HATASI' }, 500, istek);
   }
 
-  const supabase = createClient(supabaseUrl, serviceRoleKey, {
+  const supabase = createClient(yapilandirma.url, yapilandirma.key, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
