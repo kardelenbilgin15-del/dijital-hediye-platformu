@@ -8,6 +8,7 @@ import {
   SLOT_TURLERI,
   sablonEksikleriniBul,
   sablonGetir,
+  sablonIdIleGetir,
   sablonIcerikUyumluluguAnalizEt,
   sablonMatrisiRaporla,
   slotDosyaKabulKontrolu,
@@ -49,7 +50,8 @@ test('1. Acikca desteklenen tum ozel gun ve tema kombinasyonlari deterministik c
 
     assert.equal(birinci, ikinci);
     assert.equal(birinci.sablonId, beklenen.sablonId);
-    assert.equal(birinci.surum, 1);
+    assert.equal(birinci.surum, beklenen.surum);
+    assert.ok(Number.isInteger(birinci.surum) && birinci.surum >= 1);
     assert.equal(birinci.durum, SABLON_DURUMLARI.TASARLANDI);
     assert.equal(birinci.tasarlandiMi, true);
     assert.equal(birinci.geciciMi, false);
@@ -77,8 +79,8 @@ test('2. Desteklenmeyen/gecersiz ve henuz ozel tasarlanmamis kombinasyonlar acik
   assert.equal(eksikSecim.neden, 'EKSIK_SECIM');
 
   // Gecerli ancak henuz ozel tasarlanmamis kombinasyon -> kendi gecici sablonu (baska gunun sablonunu almaz)
-  const gecici = sablonGetir('babalarGunu', 'vintage');
-  assert.equal(gecici.sablonId, 'gecici-babalarGunu-vintage-v1');
+  const gecici = sablonGetir('babalarGunu', 'editorial');
+  assert.equal(gecici.sablonId, 'gecici-babalarGunu-editorial-v1');
   assert.equal(gecici.durum, SABLON_DURUMLARI.GECICI);
   assert.equal(gecici.geciciMi, true);
   assert.equal(gecici.tasarlandiMi, false);
@@ -95,9 +97,14 @@ test('2. Desteklenmeyen/gecersiz ve henuz ozel tasarlanmamis kombinasyonlar acik
 });
 
 test('3. Farkli sablonlar farkli slot gereksinimlerine, yonlere ve turlere sahiptir', () => {
-  const yildonumuVintage = sablonGetir('yildonumu', 'vintage');
-  const dogumEglenceli = sablonGetir('dogumGunu', 'eglenceli');
-  const sevgililerRomantik = sablonGetir('sevgililerGunu', 'romantik');
+  const yildonumuVintage = sablonIdIleGetir('yildonumu-vintage-arsiv-v1', 1, 'yildonumu', 'vintage');
+  const dogumEglenceli = sablonIdIleGetir(
+    'dogumgunu-eglenceli-kutlama-v1',
+    1,
+    'dogumGunu',
+    'eglenceli'
+  );
+  const sevgililerRomantik = sablonIdIleGetir('sevgililer-romantik-mektup-v1', 1, 'sevgililerGunu', 'romantik');
 
   const vintageSlotIds = yildonumuVintage.slotlar.map((s) => s.slotId);
   const eglenceliSlotIds = dogumEglenceli.slotlar.map((s) => s.slotId);
@@ -146,7 +153,7 @@ test('3. Farkli sablonlar farkli slot gereksinimlerine, yonlere ve turlere sahip
 });
 
 test('4-7. Zorunlu ve opsiyonel foto/video/metin slotlari tekil olarak dogrulanir', () => {
-  const sablon = sablonGetir('yildonumu', 'vintage');
+  const sablon = sablonIdIleGetir('yildonumu-vintage-arsiv-v1', 1, 'yildonumu', 'vintage');
 
   // Tum zorunlulari doldur, yalnizca photo_5 ve personal_paragraph bos kalsin; opsiyoneller bos
   const metinler = {
@@ -200,7 +207,7 @@ test('4-7. Zorunlu ve opsiyonel foto/video/metin slotlari tekil olarak dogrulani
   assert.equal(tamamSonuc.eksikOpsiyonelSlotlar.length, 5);
 
   // Zorunlu video veya zorunlu siir olan senaryolar tekil yakalanir
-  const romantik = sablonGetir('sevgililerGunu', 'romantik');
+  const romantik = sablonIdIleGetir('sevgililer-romantik-mektup-v1', 1, 'sevgililerGunu', 'romantik');
   const romantikEksikler = sablonEksikleriniBul(
     romantik,
     {
@@ -253,7 +260,12 @@ test('4-7. Zorunlu ve opsiyonel foto/video/metin slotlari tekil olarak dogrulani
 });
 
 test('8-9. Sirali fotograf atamasi siradaki bos slota yerlestirir ve dolu slotlari asla ezmez', () => {
-  const sablon = sablonGetir('dogumGunu', 'eglenceli'); // 5 foto slotu (photo_1..photo_5)
+  const sablon = sablonIdIleGetir(
+    'dogumgunu-eglenceli-kutlama-v1',
+    1,
+    'dogumGunu',
+    'eglenceli'
+  ); // 5 foto slotu (photo_1..photo_5)
 
   const baslangicMedyalari = {
     photo_1: sahteFotograf('mevcut-1'),
@@ -305,9 +317,14 @@ test('8-9. Sirali fotograf atamasi siradaki bos slota yerlestirir ve dolu slotla
 });
 
 test('10-11. Ortak semantik slotlar temalar arasi korunur, iliskisiz metin slotlari birbirine eslenmez', () => {
-  const vintage = sablonGetir('yildonumu', 'vintage');
+  const vintage = sablonIdIleGetir('yildonumu-vintage-arsiv-v1', 1, 'yildonumu', 'vintage');
   const minimalist = sablonGetir('yildonumu', 'minimalist');
-  const eglenceli = sablonGetir('dogumGunu', 'eglenceli');
+  const eglenceli = sablonIdIleGetir(
+    'dogumgunu-eglenceli-kutlama-v1',
+    1,
+    'dogumGunu',
+    'eglenceli'
+  );
 
   const kullaniciMetinleri = {
     recipient_name: 'Selin',
@@ -323,8 +340,9 @@ test('10-11. Ortak semantik slotlar temalar arasi korunur, iliskisiz metin slotl
     horizontal_video_1: sahteVideo('hv1'),
   };
 
-  // Vintage -> Minimalist gecisi: photo_1..3, horizontal_video_1, recipient_name, sender_name, personal_paragraph dogrudan kullanilir;
-  // photo_7 ve poem Minimalist'te olmamasina ragmen silinmeden korunanKullanilmayan listesinde kalir.
+  // Vintage -> Minimalist gecisi: ortak slotlar (sender_name, personal_paragraph, poem, photo_1..3, photo_7)
+  // dogrudan korunur; recipient_name ve horizontal_video_1 silinmeden korunanKullanilmayan listesinde kalir
+  // ve asla vertical_video_1 veya baska turlere zorla donusturulmez.
   const minRapor = sablonIcerikUyumluluguAnalizEt({
     hedefSablon: minimalist,
     slotMetinleri: kullaniciMetinleri,
@@ -332,19 +350,27 @@ test('10-11. Ortak semantik slotlar temalar arasi korunur, iliskisiz metin slotl
   });
 
   assert.deepEqual(minRapor.kullanilanMetinSlotlari, [
-    'recipient_name',
     'sender_name',
     'personal_paragraph',
+    'poem',
   ]);
-  assert.deepEqual(minRapor.korunanKullanilmayanMetinler, ['poem']);
+  assert.deepEqual(minRapor.korunanKullanilmayanMetinler, ['recipient_name']);
   assert.deepEqual(minRapor.kullanilanMedyaSlotlari, [
     'photo_1',
     'photo_2',
     'photo_3',
-    'horizontal_video_1',
+    'photo_7',
   ]);
-  assert.deepEqual(minRapor.korunanKullanilmayanMedyalar, ['photo_7']);
-  assert.equal(minRapor.eksikler.tamamMi, true);
+  assert.deepEqual(minRapor.korunanKullanilmayanMedyalar, ['horizontal_video_1']);
+  assert.equal(minRapor.eksikler.tamamMi, false);
+  assert.deepEqual(
+    minRapor.eksikler.eksikZorunluMetinler.map((e) => e.slotId),
+    ['personal_paragraph_2']
+  );
+  assert.deepEqual(
+    minRapor.eksikler.eksikZorunluFotograflar.map((e) => e.slotId),
+    ['photo_4', 'photo_5', 'photo_6']
+  );
 
   // Vintage -> Eglenceli gecisi: poem veya personal_paragraph kesinlikle short_message slotuna zorla eslenmez!
   // horizontal_video_1 de vertical_video_1 slotuna zorla eslenmez!

@@ -115,6 +115,26 @@ export function SablonIcerikFormu({
               )}
             </div>
 
+            {sablon?.duzen === 'minimalist_kanva' &&
+              metin.minimalistIpuclari?.[slot.slotId] && (
+                <p className="alan-aciklama-not">{metin.minimalistIpuclari[slot.slotId]}</p>
+              )}
+
+            {sablon?.duzen === 'vintage_barok' &&
+              metin.vintageIpuclari?.[slot.slotId] && (
+                <p className="alan-aciklama-not">{metin.vintageIpuclari[slot.slotId]}</p>
+              )}
+
+            {sablon?.duzen === 'romantik_mektup' &&
+              metin.romantikIpuclari?.[slot.slotId] && (
+                <p className="alan-aciklama-not">{metin.romantikIpuclari[slot.slotId]}</p>
+              )}
+
+            {sablon?.duzen === 'enerjik_editoryal' &&
+              metin.enerjikIpuclari?.[slot.slotId] && (
+                <p className="alan-aciklama-not">{metin.enerjikIpuclari[slot.slotId]}</p>
+              )}
+
             {slot.tur === SLOT_TURLERI.TARIH ? (
               <input
                 id={inputId}
@@ -123,7 +143,8 @@ export function SablonIcerikFormu({
                 value={deger}
                 onChange={(olay) => degerGuncelle(slot, olay.target.value)}
               />
-            ) : slot.tur === SLOT_TURLERI.KISA_METIN ? (
+            ) : slot.tur === SLOT_TURLERI.KISA_METIN &&
+              !slot.gorunumKurallari?.cokluSatir ? (
               <input
                 id={inputId}
                 type="text"
@@ -135,7 +156,13 @@ export function SablonIcerikFormu({
             ) : (
               <textarea
                 id={inputId}
-                rows={slot.tur === SLOT_TURLERI.SIIR ? 5 : 4}
+                rows={
+                  slot.tur === SLOT_TURLERI.SIIR
+                    ? 5
+                    : slot.gorunumKurallari?.cokluSatir
+                      ? 2
+                      : 4
+                }
                 className={`alan-girdi alan-coklu-satir ${
                   slot.tur === SLOT_TURLERI.SIIR ? 'slot-siir-girdi' : ''
                 }`}

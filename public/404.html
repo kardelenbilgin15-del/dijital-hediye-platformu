@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kutla — Yönlendiriliyor...</title>
+    <script>
+      (function (l) {
+        if (l.search && l.search.indexOf('?/') === 0) {
+          return;
+        }
+        var pathSegmentsToKeep = 1;
+        var parcalar = l.pathname.split('/');
+        if (parcalar.length <= 1 + pathSegmentsToKeep) {
+          return;
+        }
+        var taban = parcalar.slice(0, 1 + pathSegmentsToKeep).join('/');
+        var rota = parcalar.slice(1 + pathSegmentsToKeep).join('/').replace(/&/g, '~and~');
+        var sorgu = l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '';
+        l.replace(
+          l.protocol +
+            '//' +
+            l.hostname +
+            (l.port ? ':' + l.port : '') +
+            taban +
+            '/?/' +
+            rota +
+            sorgu +
+            l.hash
+        );
+      })(window.location);
+    </script>
+  </head>
+  <body></body>
+</html>

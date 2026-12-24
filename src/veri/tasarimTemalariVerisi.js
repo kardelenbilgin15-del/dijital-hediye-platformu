@@ -1,7 +1,15 @@
 /**
- * Dijital hediye sayfaları için sunulan altı özgün tasarım teması.
- * Her tema kendi ön izleme yüzeyi, tipografi karakteri ve renk paletiyle tanımlanır.
+ * Dijital hediye sayfaları için tanımlanan tüm tasarım temaları.
+ * Arşivlenen temalar yeni oluşturma akışında gizlenir; mevcut yayınlanmış
+ * hediyelerin geriye dönük görüntülenmesi için bu dizide korunmaya devam eder.
  */
+export const ARSIVLENMIS_TEMA_ANAHTARLARI = Object.freeze([
+  'glamour',
+  'editorial',
+]);
+
+const ARSIVLENMIS_TEMA_SETI = new Set(ARSIVLENMIS_TEMA_ANAHTARLARI);
+
 export const tasarimTemalariVerisi = [
   {
     anahtar: 'minimalist',
@@ -82,3 +90,22 @@ export const tasarimTemalariVerisi = [
     palet: ['#FAF5EC', '#F1DEC9', '#C48478'],
   },
 ];
+
+/**
+ * Yeni hediye oluşturma ve tema seçim ekranlarında kullanıcıya sunulan 4 aktif tema.
+ */
+export const aktifTasarimTemalari = Object.freeze(
+  tasarimTemalariVerisi.filter(
+    (tema) => !ARSIVLENMIS_TEMA_SETI.has(tema.anahtar)
+  )
+);
+
+/**
+ * Verilen tema anahtarının yeni hediye oluşturma için seçilebilir aktif bir tema olup olmadığını döner.
+ */
+export function aktifSecilebilirTemaMi(temaAnahtari) {
+  return (
+    typeof temaAnahtari === 'string' &&
+    aktifTasarimTemalari.some((tema) => tema.anahtar === temaAnahtari)
+  );
+}

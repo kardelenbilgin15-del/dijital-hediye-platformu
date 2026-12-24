@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useDil } from '../../baglam/DilBaglami';
-import { tasarimTemalariVerisi } from '../../veri/tasarimTemalariVerisi';
+import { aktifTasarimTemalari } from '../../veri/tasarimTemalariVerisi';
 import { TemaOnizlemeMaketi } from './TemaOnizlemeMaketi';
 import './TemaSecimAdimi.css';
 
@@ -35,9 +35,9 @@ export function TemaSecimAdimi({
   }, [modalTemaAnahtari]);
 
   const aktifTemaVerisi =
-    tasarimTemalariVerisi.find((t) => t.anahtar === seciliTema) || null;
+    aktifTasarimTemalari.find((t) => t.anahtar === seciliTema) || null;
   const modalTemaVerisi =
-    tasarimTemalariVerisi.find((t) => t.anahtar === modalTemaAnahtari) || null;
+    aktifTasarimTemalari.find((t) => t.anahtar === modalTemaAnahtari) || null;
 
   const modalAc = (temaAnahtari) => {
     onTemaSec(temaAnahtari);
@@ -69,7 +69,7 @@ export function TemaSecimAdimi({
           role="radiogroup"
           aria-label={metin.baslik}
         >
-          {tasarimTemalariVerisi.map((tema) => {
+          {aktifTasarimTemalari.map((tema) => {
             const temaMetni = ceviri.tasarimTemalari.ogeler[tema.anahtar];
             const seciliMi = seciliTema === tema.anahtar;
 

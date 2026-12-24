@@ -3,7 +3,7 @@ import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-route
 import { useDil } from '../baglam/DilBaglami';
 import { useOlusturma } from '../baglam/OlusturmaBaglami';
 import { olusturmaOzelGunleri } from '../veri/olusturmaVerisi';
-import { tasarimTemalariVerisi } from '../veri/tasarimTemalariVerisi';
+import { aktifSecilebilirTemaMi } from '../veri/tasarimTemalariVerisi';
 import { OlusturUstCubuk } from '../bilesenler/olusturma/OlusturUstCubuk';
 import { sifreKurallariniKontrolEt } from '../veri/sifreDogrulama';
 import { OzelGunSecimAdimi } from '../bilesenler/olusturma/OzelGunSecimAdimi';
@@ -40,10 +40,7 @@ export function OlusturSayfasi() {
       setOzelGun(baslangicGun);
       parametreIslendi = true;
     }
-    if (
-      baslangicTema &&
-      tasarimTemalariVerisi.some((t) => t.anahtar === baslangicTema)
-    ) {
+    if (baslangicTema && aktifSecilebilirTemaMi(baslangicTema)) {
       setTasarimTemasi(baslangicTema);
       parametreIslendi = true;
     }

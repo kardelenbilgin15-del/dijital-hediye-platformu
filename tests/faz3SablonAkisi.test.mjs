@@ -10,6 +10,7 @@ import {
   SLOT_TURLERI,
   sablonEksikleriniBul,
   sablonGetir,
+  sablonIdIleGetir,
   topluFotograflariSlotlaraAta,
 } from '../src/veri/sablonTanimlari.js';
 import {
@@ -116,8 +117,13 @@ test('Faz 3: Eski taslak verileri zarar vermeden slot yapisina eslenir ve kisise
 });
 
 test('Faz 3: Slotted ve eski slotta-olmayan medyalar tema gecislerinde kaybolmaz, sira korunur', () => {
-  const vintage = sablonGetir('yildonumu', 'vintage');
-  const eglenceli = sablonGetir('dogumGunu', 'eglenceli');
+  const vintage = sablonIdIleGetir('yildonumu-vintage-arsiv-v1', 1, 'yildonumu', 'vintage');
+  const eglenceli = sablonIdIleGetir(
+    'dogumgunu-eglenceli-kutlama-v1',
+    1,
+    'dogumGunu',
+    'eglenceli'
+  );
 
   // Eski taslaktan gelen slotId'siz foto ve video, aktif sablonun bos slotlarina baglanir
   const eskiFotolar = [
@@ -177,7 +183,7 @@ test('Faz 3: Slotted ve eski slotta-olmayan medyalar tema gecislerinde kaybolmaz
 
 test('Faz 3: Zorunlu ve opsiyonel slot dogrulamasi + gercek onizleme entegrasyonu + mevcut yayin uyumlulugu', () => {
   // 1. Zorunlu eksik varken tamamMi=false; opsiyonel eksiklerle tamamMi=true
-  const romantik = sablonGetir('sevgililerGunu', 'romantik');
+  const romantik = sablonIdIleGetir('sevgililer-romantik-mektup-v1', 1, 'sevgililerGunu', 'romantik');
   const eksik = sablonEksikleriniBul(
     romantik,
     { recipient_name: 'Aylin', sender_name: 'Can', personal_paragraph: 'Mektup' },

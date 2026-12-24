@@ -637,7 +637,367 @@
   text-transform: uppercase;
 }
 
-/* Tablet & Mobil Duyarlı Düzen */
+/* ==========================================================================
+   Canva Master Minimalist Düzeni (Tüm 10 Özel Gün)
+   ========================================================================== */
+.min-ed-sayfa.min-ed-kanva {
+  min-height: calc(100svh - 3.5rem);
+  background-color: #ffffff;
+  color: #111111;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  padding: 0;
+}
+
+.min-ed-kanva-konteyner {
+  width: min(100%, 1180px);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.min-ed-kanva-ekran {
+  box-sizing: border-box;
+  min-height: calc(100svh - 3.5rem);
+  padding-block: clamp(2rem, 5vh, 3.75rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.canli-gercek-onizleme-govde .min-ed-kanva-ekran {
+  min-height: 68vh;
+  padding-block: 1.5rem;
+}
+
+.min-ed-kanva-cizgi {
+  display: block;
+  flex: 1;
+  min-width: 2rem;
+  height: 1px;
+  background-color: #111111;
+}
+
+.min-ed-kanva-medya-cerceve {
+  border-radius: 0;
+  background-color: #fafafa;
+}
+
+.min-ed-kanva-foto-img,
+.min-ed-kanva .kws-video-oynatici {
+  filter: grayscale(100%) contrast(1.08);
+}
+
+.min-ed-kanva-foto-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.min-ed-kanva .sablon-slot-yertutucu {
+  min-height: 72px;
+  padding: 0.65rem;
+  border-radius: 0;
+  background-color: #fafafa;
+  border-color: #111111;
+  color: #111111;
+}
+
+.min-ed-kanva .sablon-slot-yertutucu.zorunlu-eksik {
+  border: 1px dashed #111111;
+  background-color: #fafafa;
+  color: #111111;
+}
+
+.min-ed-kanva .sablon-slot-yertutucu.opsiyonel-bos {
+  border: 1px dashed #888888;
+  background-color: #fafafa;
+  color: #555555;
+}
+
+/* BÖLÜM A (Ekran 1) — Üst İmza Satırı & Açılış Hero */
+.min-ed-kanva-acilis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: clamp(1.35rem, 3.2vh, 2.5rem) clamp(1.5rem, 3.6vh, 2.75rem);
+  gap: clamp(1.5rem, 4vh, 3rem);
+}
+
+.min-ed-kanva-ust {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.min-ed-kanva-ust-yazar {
+  flex-shrink: 0;
+  font-size: clamp(0.8rem, 1.1vw, 0.92rem);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #111111;
+  max-width: 60%;
+  overflow-wrap: anywhere;
+}
+
+.min-ed-kanva-hero-izgara {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(1.75rem, 4.5vw, 4rem);
+  align-items: end;
+}
+
+.min-ed-kanva-hero-sol {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: clamp(0.25rem, 1vw, 0.75rem);
+}
+
+.min-ed-kanva-ana-baslik {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 300;
+  font-size: clamp(2.1rem, 4.8vw, 4.2rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #111111;
+  overflow-wrap: break-word;
+}
+
+.min-ed-kanva-hero-sag {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.min-ed-kanva-kapak-ikili {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.85rem, 1.8vw, 1.5rem);
+  align-items: start;
+}
+
+.min-ed-kanva-kapak-kart {
+  margin: 0;
+}
+
+.min-ed-kanva-kaydir {
+  margin: 0;
+  text-align: right;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #555555;
+}
+
+/* BÖLÜM B (Ekran 2) — SEN BENİM İÇİN: Kişisel Giriş */
+.min-ed-kanva-tanitim {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(1.75rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+.min-ed-kanva-paragraf,
+.min-ed-kanva-panoramik-metin {
+  margin: 0;
+  font-weight: 300;
+  font-size: clamp(1rem, 1.35vw, 1.14rem);
+  line-height: 1.85;
+  color: #111111;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* BÖLÜM C (Ekran 3) — GÜNÜN ANLAMI: Panoramik Fotoğraf 4 + Altındaki Metin */
+.min-ed-kanva-panoramik {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.min-ed-kanva-panoramik-metin {
+  margin-top: clamp(1.5rem, 3vw, 2.35rem);
+  max-width: 68ch;
+  color: #111111;
+}
+
+/* Ortak Sabit Bölüm Başlık Satırı (SEN BENİM İÇİN, GÜNÜN ANLAMI, ANILARIMIZ, İYİ Kİ VARSIN) */
+.min-ed-kanva-baslik-satir {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.35rem);
+}
+
+.min-ed-kanva-bolum-baslik {
+  margin: 0;
+  flex-shrink: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+  font-size: clamp(0.85rem, 1.25vw, 1rem);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #111111;
+}
+
+/* BÖLÜM D (Ekran 4) — ANILARIMIZ (Video 1, Video 2, Fotoğraf 5) */
+.min-ed-kanva-anilar-serit {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(0.85rem, 1.8vw, 1.5rem);
+}
+
+.min-ed-kanva-anilar-video {
+  flex: 3 1 0%;
+  min-width: 0;
+}
+
+.min-ed-kanva-anilar-foto {
+  flex: 6 1 0%;
+  min-width: 0;
+}
+
+/* BÖLÜM E (Ekran 5) — Tek Kıtalık Şiir ve Fotoğraf 6 */
+.min-ed-kanva-siir {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.75rem, 4.5vw, 4rem);
+  align-content: center;
+  align-items: center;
+}
+
+.min-ed-kanva-siir-sol {
+  display: flex;
+  align-items: center;
+}
+
+.min-ed-kanva-siir-metin {
+  margin: 0;
+  font-weight: 300;
+  font-size: clamp(1.08rem, 1.55vw, 1.28rem);
+  line-height: 2;
+  letter-spacing: 0.01em;
+  color: #111111;
+  overflow-wrap: anywhere;
+}
+
+/* BÖLÜM F + G (Ekran 6) — İYİ Kİ VARSIN ve Alt İmza */
+.min-ed-kanva-kapanis-ekran {
+  justify-content: space-between;
+  gap: clamp(1.75rem, 4vh, 2.75rem);
+  padding-block: clamp(2rem, 4.5vh, 3.25rem) clamp(1.5rem, 3.5vh, 2.5rem);
+}
+
+.min-ed-kanva-kapanis-serit {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+}
+
+.min-ed-kanva-kapanis-video {
+  flex: 4.5 1 0%;
+  max-width: 430px;
+  min-width: 0;
+}
+
+.min-ed-kanva-kapanis-foto {
+  flex: 3 1 0%;
+  max-width: 320px;
+  min-width: 0;
+}
+
+.min-ed-kanva-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 0.28rem;
+}
+
+.min-ed-kanva-seni-seven {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #111111;
+}
+
+.min-ed-kanva-footer-yazar {
+  font-size: 0.92rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: #111111;
+  overflow-wrap: anywhere;
+}
+
+/* Tablet ve Mobil Duyarlı Düzen */
+@media (max-width: 860px) {
+  .min-ed-kanva-hero-izgara {
+    flex: 0 0 auto;
+    margin-block: auto;
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: clamp(1.5rem, 4vh, 2.5rem);
+  }
+
+  .min-ed-kanva-tanitim,
+  .min-ed-kanva-siir {
+    grid-template-columns: 1fr;
+    align-content: center;
+    align-items: start;
+    gap: clamp(1.25rem, 3.5vw, 2rem);
+  }
+
+  .min-ed-kanva-anilar-serit {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .min-ed-kanva-anilar-foto {
+    grid-column: 1 / -1;
+  }
+
+  .min-ed-kanva-kapanis-serit {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .min-ed-kanva-kapanis-video,
+  .min-ed-kanva-kapanis-foto {
+    max-width: none;
+  }
+}
+
+@media (max-width: 580px) {
+  .min-ed-kanva-ekran {
+    min-height: calc(100svh - 3.5rem);
+    padding-block: 1.5rem;
+  }
+
+  .min-ed-kanva-kapak-ikili {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .min-ed-kanva-kapanis-serit {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 0.85rem;
+    align-items: end;
+  }
+
+  .min-ed-kanva-ust-yazar {
+    max-width: 72%;
+  }
+}
 @media (max-width: 900px) {
   .min-ed-hero,
   .min-ed-hikaye {

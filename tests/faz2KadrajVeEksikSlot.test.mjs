@@ -11,7 +11,7 @@ import {
   medyaKadrajStiliAl,
   suruklemedenOdakHesapla,
 } from '../src/veri/fotografKadraj.js';
-import { sablonGetir, SLOT_TURLERI } from '../src/veri/sablonTanimlari.js';
+import { sablonGetir, sablonIdIleGetir, SLOT_TURLERI } from '../src/veri/sablonTanimlari.js';
 import {
   SLOT_GORUNUM_DURUMLARI,
   sablonSlotGorunumleriniHazirla,
@@ -121,7 +121,7 @@ test('Faz 2: Video kadraj destegi tum oynaticilar, modal, baglam ve cevirilerde 
 });
 
 test('Faz 2: Zorunlu bos slotlar konum ve oraniyla gorunur kalir, opsiyoneller hata uretmez ve dolu icerik yer tutucuyu degistirir', () => {
-  const sablon = sablonGetir('yildonumu', 'vintage');
+  const sablon = sablonIdIleGetir('yildonumu-vintage-arsiv-v1', 1, 'yildonumu', 'vintage');
 
   const slotMetinleri = {
     recipient_name: 'Selin',
@@ -245,7 +245,12 @@ test('Faz 2: Zorunlu bos slotlar konum ve oraniyla gorunur kalir, opsiyoneller h
   assert.equal(guncelCozum.eksikZorunluSayisi, 0);
 
   // Semantik izolasyon: dogumGunu/eglenceli icinde poem veya personal_paragraph short_message'a kaymaz
-  const dogum = sablonGetir('dogumGunu', 'eglenceli');
+  const dogum = sablonIdIleGetir(
+    'dogumgunu-eglenceli-kutlama-v1',
+    1,
+    'dogumGunu',
+    'eglenceli'
+  );
   const dogumCozum = sablonSlotGorunumleriniHazirla({
     sablon: dogum,
     slotMetinleri: {

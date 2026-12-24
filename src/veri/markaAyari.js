@@ -1,16 +1,15 @@
+import { publicVarlikYolu } from './varlikYolu.js';
+
 /**
- * Merkezi Marka Yapılandırması
- * Marka adı, logo ve kurumsal kimlik belirlendiğinde yalnızca bu dosya
- * ve MarkaAlani bileşeni güncellenerek tüm platformda kolayca değiştirilebilir.
+ * Merkezi Marka Yapılandırması — Kutla
+ * Tüm platform üst çubuk, oluşturma akışı ve alt bilgi bileşenleri bu yapılandırmayı okur.
  */
 export const markaAyari = {
-  /** Logo görseli belirlendiğinde buraya görsel yolu/bileşeni eklenebilir */
-  logoGorseli: null,
-  /** Geçici metin alanı kullanılıyor; marka adı uydurulmamıştır */
-  geciciMod: true,
-  /** İleride gerçek marka adı belirlendiğinde her iki dil için buraya yazılabilir */
+  logoGorseli: publicVarlikYolu('images/brand/kutla-logo.png'),
+  geciciMod: false,
+  slogan: 'Bir kutlama, iki tıklama.',
   ozelMarkaAdi: {
-    tr: '',
-    en: '',
+    tr: 'Kutla',
+    en: 'Kutla',
   },
 };

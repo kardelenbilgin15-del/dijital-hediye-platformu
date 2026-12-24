@@ -2,7 +2,7 @@
  * Sunucudan dönen geçerli site kodunu kullanarak paylaşılabilir alıcı bağlantısı üretir.
  * İstemcide kod üretmez; siteKodu yoksa boş string döner.
  */
-export function paylasimBaglantisiOlustur(siteKodu, origin = '') {
+export function paylasimBaglantisiOlustur(siteKodu, origin = '', baseUrl = '/') {
   if (typeof siteKodu !== 'string' || !siteKodu.trim()) {
     return '';
   }
@@ -11,7 +11,12 @@ export function paylasimBaglantisiOlustur(siteKodu, origin = '') {
     typeof origin === 'string' && origin.trim()
       ? origin.trim().replace(/\/+$/, '')
       : '';
-  return `${temelOrigin}/hediye/${temizKod}`;
+  const temizBase =
+    typeof baseUrl === 'string' && baseUrl.trim()
+      ? `/${baseUrl.trim().replace(/^\/+|\/+$/g, '')}`
+      : '/';
+  const tabanOnEki = temizBase === '/' ? '' : temizBase;
+  return `${temelOrigin}${tabanOnEki}/hediye/${temizKod}`;
 }
 
 /**

@@ -6,7 +6,9 @@ import { SLOT_TURLERI } from '../../veri/sablonTanimlari';
 import { sablonSlotGorunumleriniHazirla } from '../../veri/slotGosterimYardimcilari';
 import { eskiTarihiBicimle } from '../../veri/tarihBicimleme';
 import { tasarimTemalariVerisi } from '../../veri/tasarimTemalariVerisi';
+import { EnerjikEditorialSite } from './EnerjikEditorialSite';
 import { MinimalistEditorialSite } from './MinimalistEditorialSite';
+import { RomanticEditorialSite } from './RomanticEditorialSite';
 import { VintageEditorialSite } from './VintageEditorialSite';
 import { OtomatikVideoOynatici } from './OtomatikVideoOynatici';
 import { SablonMedyaSlotu, SablonMetinSlotu } from './SablonSlotAlanlari';
@@ -94,9 +96,31 @@ export function KisiselWebSitesi({
     setHataliVideolar((onceki) => ({ ...onceki, [videoId]: true }));
   };
 
+  if (tema.anahtar === 'eglenceli' && sablon?.duzen === 'enerjik_editoryal') {
+    return (
+      <EnerjikEditorialSite
+        ozelGun={ozelGun}
+        tema={tema}
+        temaMetni={temaMetni}
+        gunMetni={gunMetni}
+        metin={metin}
+        hataliVideolar={hataliVideolar}
+        onGorselHatasi={gorselHatasiIsaretle}
+        onVideoHatasi={videoHatasiIsaretle}
+        sablon={sablon}
+        slotMetinleri={slotMetinleri}
+        slotMedyalari={slotMedyalari}
+        eksikSlotlariGoster={eksikSlotlariGoster}
+        onSlotSec={onSlotSec}
+        dil={dil}
+      />
+    );
+  }
+
   if (tema.anahtar === 'minimalist') {
     return (
       <MinimalistEditorialSite
+        ozelGun={ozelGun}
         tema={tema}
         temaMetni={temaMetni}
         gunMetni={gunMetni}
@@ -128,6 +152,7 @@ export function KisiselWebSitesi({
   if (tema.anahtar === 'vintage') {
     return (
       <VintageEditorialSite
+        ozelGun={ozelGun}
         tema={tema}
         temaMetni={temaMetni}
         gunMetni={gunMetni}
@@ -147,6 +172,25 @@ export function KisiselWebSitesi({
         onVideoHatasi={videoHatasiIsaretle}
         hicIcerikYokMu={hicIcerikYokMu}
         aliciGorunumu={aliciGorunumu}
+        sablon={sablon}
+        slotMetinleri={slotMetinleri}
+        slotMedyalari={slotMedyalari}
+        eksikSlotlariGoster={eksikSlotlariGoster}
+        onSlotSec={onSlotSec}
+        dil={dil}
+      />
+    );
+  }
+
+  if (tema.anahtar === 'romantik' && sablon?.duzen === 'romantik_mektup') {
+    return (
+      <RomanticEditorialSite
+        ozelGun={ozelGun}
+        gunMetni={gunMetni}
+        metin={metin}
+        hataliVideolar={hataliVideolar}
+        onGorselHatasi={gorselHatasiIsaretle}
+        onVideoHatasi={videoHatasiIsaretle}
         sablon={sablon}
         slotMetinleri={slotMetinleri}
         slotMedyalari={slotMedyalari}

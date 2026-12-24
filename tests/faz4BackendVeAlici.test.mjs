@@ -255,7 +255,7 @@ test('Faz 4: SQL migration ve schema yeni nullable sablon ve slot sutunlarini ic
 
 test('Faz 4: Uctan uca sablon yayinlama ve alici erisimi video kadraj dahil tum verileri korur', async () => {
   const { supabase, tablolar, storageDosyalari } = sahteSupabaseOlustur();
-  const sablon = sablonGetir('yildonumu', 'vintage');
+  const sablon = sablonIdIleGetir('yildonumu-vintage-arsiv-v1', 1, 'yildonumu', 'vintage');
 
   // Kullanici baska temadan kalan fazladan slot iceriklerine sahip olsa bile yayinlamaya yalnizca aktif sablon slotlari gider
   const tumMetinler = {
@@ -582,13 +582,13 @@ test('Faz 4: Eski sablon metadatasi olmayan hediyeler exact legacy yolunu korur 
   assert.equal(legacyCozum.sablon, null);
   assert.equal(normalizeLegacy.ekBolumler.length, 1);
 
-  // 2. Gecici sablon (babalarGunu + vintage)
-  const geciciSablon = sablonGetir('babalarGunu', 'vintage');
+  // 2. Gecici sablon (babalarGunu + editorial)
+  const geciciSablon = sablonGetir('babalarGunu', 'editorial');
   const geciciBaslat = await siteYayinlaIstegiIsle(
     postIstek({
       islem: 'baslat',
       ozelGun: 'babalarGunu',
-      tasarimTemasi: 'vintage',
+      tasarimTemasi: 'editorial',
       sablonId: geciciSablon.sablonId,
       sablonSurumu: geciciSablon.surum,
       slotMetinleri: {
@@ -651,7 +651,7 @@ test('Faz 4: Eski sablon metadatasi olmayan hediyeler exact legacy yolunu korur 
       geciciAlici.ozelGun,
       geciciAlici.tasarimTemasi
     )?.sablonId,
-    'gecici-babalarGunu-vintage-v1'
+    'gecici-babalarGunu-editorial-v1'
   );
   assert.equal(sablonIdIleGetir('yedek-evrensel-v1', 1), null);
 });

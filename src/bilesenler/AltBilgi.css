@@ -12,6 +12,10 @@
   border-bottom: 1px solid var(--renk-sinir);
 }
 
+.alt-bilgi-marka .marka-logo {
+  height: clamp(3.75rem, 5.2vw, 4.65rem);
+}
+
 .alt-bilgi-aciklama {
   margin: 1.15rem 0 0;
   max-width: 24rem;

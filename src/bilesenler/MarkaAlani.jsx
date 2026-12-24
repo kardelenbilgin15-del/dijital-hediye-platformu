@@ -4,17 +4,24 @@ import { markaAyari } from '../veri/markaAyari';
 import './MarkaAlani.css';
 
 /**
- * Geçici Marka Alanı Bileşeni
- * Kurumsal kimlik belirlendiğinde yalnızca markaAyari.js veya bu bileşen güncellenir.
+ * Merkezi Marka Alanı Bileşeni — Kutla logosunu oranlarını bozmadan sunar.
  */
 export function MarkaAlani({ altAciklamaGoster = false, baglantiOlarak = true, onTikla }) {
   const { dil, ceviri } = useDil();
-  const ozelAd = markaAyari.ozelMarkaAdi?.[dil];
+  const ozelAd = markaAyari.ozelMarkaAdi?.[dil] || 'Kutla';
+  const slogan = markaAyari.slogan || '';
+  const logoAlt = slogan ? `${ozelAd} — ${slogan}` : ozelAd;
 
   const icerik = (
     <span className="marka-kapsam">
       {markaAyari.logoGorseli ? (
-        <img src={markaAyari.logoGorseli} alt={ozelAd || ceviri.marka.geciciEtiket} className="marka-logo" />
+        <img
+          src={markaAyari.logoGorseli}
+          alt={logoAlt}
+          className="marka-logo"
+          draggable={false}
+          decoding="async"
+        />
       ) : (
         <span className="marka-gecici-cerceve">
           <span className="marka-gecici-metin">

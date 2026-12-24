@@ -1,12 +1,16 @@
 import {
   ACIK_SABLON_HARITASI,
+  GECMIS_SURUM_SABLONLAR,
   SLOT_TURLERI,
   sablonGetir,
   uygunBosFotografSlotunuBul,
 } from './sablonTanimlari.js';
 
 const BILINEN_MEDYA_SLOT_TURLERI = new Map();
-for (const sablon of Object.values(ACIK_SABLON_HARITASI)) {
+for (const sablon of [
+  ...Object.values(ACIK_SABLON_HARITASI),
+  ...GECMIS_SURUM_SABLONLAR,
+]) {
   for (const slot of sablon?.slotlar || []) {
     if (
       slot?.slotId &&

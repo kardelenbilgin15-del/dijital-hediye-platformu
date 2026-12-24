@@ -11,6 +11,7 @@ import {
   yayinBasariVerisiOlustur,
   yayinlamaIlerlemeMetniGetir,
 } from '../veri/yayinlamaYardimcilari';
+import { uygulamaTabanYoluAl } from '../veri/varlikYolu';
 import './YayinlamaSayfasi.css';
 
 async function panoyaKopyala(metin) {
@@ -224,7 +225,8 @@ export function YayinlamaSayfasi() {
   const paylasimBaglantisi = yayinlananSite
     ? paylasimBaglantisiOlustur(
         yayinlananSite.siteKodu,
-        typeof window !== 'undefined' ? window.location.origin : ''
+        typeof window !== 'undefined' ? window.location.origin : '',
+        uygulamaTabanYoluAl()
       )
     : '';
 
@@ -401,14 +403,19 @@ export function YayinlamaSayfasi() {
                         </dd>
                       </div>
                     )}
-                    <div className="yayin-ozet-satir">
-                      <dt>{metin.ozetAliciEtiket}</dt>
-                      <dd>
-                        {(slotMetinleri?.recipient_name || '').trim() ||
-                          kisiselBilgiler.aliciAdi.trim() ||
-                          metin.belirtilmedi}
-                      </dd>
-                    </div>
+                    {(!aktifSablon ||
+                      aktifSablon.slotlar.some(
+                        (s) => s.slotId === 'recipient_name'
+                      )) && (
+                      <div className="yayin-ozet-satir">
+                        <dt>{metin.ozetAliciEtiket}</dt>
+                        <dd>
+                          {(slotMetinleri?.recipient_name || '').trim() ||
+                            kisiselBilgiler.aliciAdi.trim() ||
+                            metin.belirtilmedi}
+                        </dd>
+                      </div>
+                    )}
                     <div className="yayin-ozet-satir">
                       <dt>{metin.ozetMedyaEtiket}</dt>
                       <dd>

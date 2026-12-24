@@ -374,6 +374,10 @@ const IZINLI_KADRAJ_ORANLARI = new Set([
   '16/9',
   '4/5',
   '1/1',
+  '3/4',
+  '3/2',
+  '2/3',
+  '4/1',
 ]);
 
 function kadrajSayisiSinirla(

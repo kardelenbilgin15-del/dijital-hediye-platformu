@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useDil } from '../baglam/DilBaglami';
-import { tasarimTemalariVerisi } from '../veri/tasarimTemalariVerisi';
+import { aktifTasarimTemalari } from '../veri/tasarimTemalariVerisi';
 import './TasarimTemalariBolumu.css';
 
 /**
@@ -25,7 +25,7 @@ export function TasarimTemalariBolumu() {
         </div>
 
         <div className="temalar-izgara">
-          {tasarimTemalariVerisi.map((tema) => {
+          {aktifTasarimTemalari.map((tema) => {
             const temaMetni = ceviri.tasarimTemalari.ogeler[tema.anahtar];
 
             return (

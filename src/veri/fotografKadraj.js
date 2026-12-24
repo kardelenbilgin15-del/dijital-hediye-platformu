@@ -5,12 +5,24 @@ export const VARSAYILAN_KADRAJ = Object.freeze({
   oran: 'otomatik',
 });
 
+export const SERBEST_KADRAJ_ORANLARI = Object.freeze([
+  'otomatik',
+  '4/3',
+  '16/9',
+  '4/5',
+  '1/1',
+]);
+
 export const IZINLI_KADRAJ_ORANLARI = Object.freeze([
   'otomatik',
   '4/3',
   '16/9',
   '4/5',
   '1/1',
+  '3/4',
+  '3/2',
+  '2/3',
+  '4/1',
 ]);
 
 export const MIN_KADRAJ_YAKINLASTIRMA = 1;
@@ -67,6 +79,10 @@ export function kadrajOranCssDegeri(oran) {
     '16/9': '16 / 9',
     '4/5': '4 / 5',
     '1/1': '1 / 1',
+    '3/4': '3 / 4',
+    '3/2': '3 / 2',
+    '2/3': '2 / 3',
+    '4/1': '4 / 1',
   };
   return harita[oran] || null;
 }

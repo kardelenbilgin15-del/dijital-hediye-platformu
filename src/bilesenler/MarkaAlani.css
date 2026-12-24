@@ -8,7 +8,9 @@
 .marka-kapsam {
   display: inline-flex;
   flex-direction: column;
-  gap: 0.25rem;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding-block: 0.25rem;
 }
 
 .marka-gecici-cerceve {
@@ -43,6 +45,18 @@
 }
 
 .marka-logo {
-  height: 2rem;
+  display: block;
+  height: clamp(2.85rem, 4.4vw, 3.6rem);
   width: auto;
+  max-width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  object-position: left center;
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .marka-logo {
+    height: 2.65rem;
+  }
 }

@@ -259,6 +259,27 @@ export function SablonMedyaSlotAlani({
                 </span>
               </div>
 
+              {sablon?.duzen === 'vintage_barok' &&
+                metin.vintageIpuclari?.[slot.slotId] && (
+                  <p className="alan-aciklama-not sablon-medya-konum-not">
+                    {metin.vintageIpuclari[slot.slotId]}
+                  </p>
+                )}
+
+              {sablon?.duzen === 'romantik_mektup' &&
+                metin.romantikIpuclari?.[slot.slotId] && (
+                  <p className="alan-aciklama-not sablon-medya-konum-not">
+                    {metin.romantikIpuclari[slot.slotId]}
+                  </p>
+                )}
+
+              {sablon?.duzen === 'enerjik_editoryal' &&
+                metin.enerjikIpuclari?.[slot.slotId] && (
+                  <p className="alan-aciklama-not sablon-medya-konum-not">
+                    {metin.enerjikIpuclari[slot.slotId]}
+                  </p>
+                )}
+
               {medya ? (
                 <>
                   <div className="sablon-medya-onizleme-kutu" style={kutuStili}>

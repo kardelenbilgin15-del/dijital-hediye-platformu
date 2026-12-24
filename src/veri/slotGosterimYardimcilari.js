@@ -15,9 +15,31 @@ const EN_SLOT_BASLIKLARI = Object.freeze({
   personal_paragraph: 'Personal Paragraph',
   personal_paragraph_2: 'Second Personal Paragraph',
   short_message: 'Short Message',
+  note_1: 'Note 1',
+  note_2: 'Note 2',
+  note_3: 'Note 3',
+  yazi_1: 'Photo 1 Caption (Note 1)',
+  yazi_2: 'Photo 2 Caption (Note 2)',
+  yazi_3: 'Photo 3 Caption (Note 3)',
+  yazi_4: 'Photo 4 Caption (Note 4)',
+  yazi_5: 'Personal Letter (Note 5)',
+  yazi_6: 'Signature / Name (Note 6)',
+  tarih: 'Date',
+  not_1: 'Gallery Caption 1',
+  not_2: 'Gallery Caption 2',
+  not_3: 'Gallery Caption 3',
+  not_4: 'Special Message 1',
+  not_5: 'Special Message 2',
+  not_6: 'Favorite Caption 1',
+  not_7: 'Favorite Caption 2',
+  not_8: 'Favorite Caption 3',
+  not_9: 'Closing Message',
+  letter_1: 'Personal Letter',
   poem: 'Poem',
   horizontal_video_1: 'Horizontal Video',
   vertical_video_1: 'Vertical Video',
+  vertical_video_2: 'Video 2',
+  vertical_video_3: 'Video 3',
 });
 
 const EN_YON_ETIKETLERI = Object.freeze({
@@ -40,6 +62,9 @@ const TR_YON_ETIKETLERI = Object.freeze({
 export function slotBaslikAl(slot, dil = 'tr') {
   if (!slot) return '';
   if (dil === 'en') {
+    if (typeof slot.baslikEn === 'string' && slot.baslikEn) {
+      return slot.baslikEn;
+    }
     const fotoEslesme = /^photo_(\d+)$/.exec(slot.slotId || '');
     if (fotoEslesme) {
       return `Photo ${fotoEslesme[1]}`;

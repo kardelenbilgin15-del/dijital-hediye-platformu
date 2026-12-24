@@ -5,6 +5,7 @@ import {
   MAKS_KADRAJ_YAKINLASTIRMA,
   medyaKadrajNormalizeEt,
   MIN_KADRAJ_YAKINLASTIRMA,
+  SERBEST_KADRAJ_ORANLARI,
   suruklemedenOdakHesapla,
   VARSAYILAN_KADRAJ,
 } from '../../veri/fotografKadraj';
@@ -320,7 +321,7 @@ export function FotografKadrajModal({
                 role="group"
                 aria-label={metin.oranEtiketi}
               >
-                {IZINLI_KADRAJ_ORANLARI.map((oran) => (
+                {SERBEST_KADRAJ_ORANLARI.map((oran) => (
                   <button
                     key={oran}
                     type="button"

@@ -82,6 +82,13 @@
   color: var(--renk-gul-kurusu-koyu);
 }
 
+.alan-aciklama-not {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--renk-antrasit-soluk);
+}
+
 .alan-girdi {
   width: 100%;
   padding: 0.8rem 0.95rem;

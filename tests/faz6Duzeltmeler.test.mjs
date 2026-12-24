@@ -11,6 +11,7 @@ import {
   SLOT_TURLERI,
   sablonEksikleriniBul,
   sablonGetir,
+  sablonIdIleGetir,
 } from '../src/veri/sablonTanimlari.js';
 import {
   eskiMedyalariSablonaKaliciBagla,
@@ -102,7 +103,12 @@ function sahteIndexedDbOrtamKur(baslangicKayitlari = []) {
 }
 
 test('Faz 6 (1/7): Coklu slotId-siz eski fotograflar kalici slotId alir ve fazla foto tasma yaratmaz', () => {
-  const sablon5 = sablonGetir('dogumGunu', 'eglenceli');
+  const sablon5 = sablonIdIleGetir(
+    'dogumgunu-eglenceli-kutlama-v1',
+    1,
+    'dogumGunu',
+    'eglenceli'
+  );
   const eskiFotolar = Array.from({ length: 6 }, (_, i) => ({
     id: `eski-foto-${i + 1}`,
     ad: `ani-${i + 1}.jpg`,
@@ -191,7 +197,7 @@ test('Faz 6 (2/7): Ilk veya orta eski foto silindiginde kalan fotograflar baska 
 });
 
 test('Faz 6 (3/7): IndexedDB uzerinde eski slotId-siz kayitlara kalici slotId yazilir ve yeniden acilista korunur', async () => {
-  const sablon = sablonGetir('yildonumu', 'vintage');
+  const sablon = sablonIdIleGetir('yildonumu-vintage-arsiv-v1', 1, 'yildonumu', 'vintage');
   const blob1 = { size: 100, type: 'image/jpeg' };
   const blob2 = { size: 200, type: 'image/jpeg' };
   const blob3 = { size: 300, type: 'image/jpeg' };
@@ -254,7 +260,7 @@ test('Faz 6 (3/7): IndexedDB uzerinde eski slotId-siz kayitlara kalici slotId ya
 });
 
 test('Faz 6 (4/7): Eksik, yinelenen, yanlis turlu ve gecersiz slot atamalari guvenle yonetilir ve slotlu degisim bozulmaz', () => {
-  const sablon = sablonGetir('yildonumu', 'vintage');
+  const sablon = sablonIdIleGetir('yildonumu-vintage-arsiv-v1', 1, 'yildonumu', 'vintage');
   const karisikFotolar = [
     { id: 'ilk-p1', ad: 'ilk.jpg', slotId: 'photo_1', onizlemeUrl: 'blob:1' },
     // Yinelenen slotId
@@ -324,8 +330,13 @@ test('Faz 6 (4/7): Eksik, yinelenen, yanlis turlu ve gecersiz slot atamalari guv
 });
 
 test('Faz 6 (5/7): Fazla slotlu sablondan az slotlu sablona geciste ozet medya sayisi yalnizca aktif sablon slotlarini sayar', () => {
-  const sablon8 = sablonGetir('yildonumu', 'vintage');
-  const sablon5 = sablonGetir('dogumGunu', 'eglenceli');
+  const sablon8 = sablonIdIleGetir('yildonumu-vintage-arsiv-v1', 1, 'yildonumu', 'vintage');
+  const sablon5 = sablonIdIleGetir(
+    'dogumgunu-eglenceli-kutlama-v1',
+    1,
+    'dogumGunu',
+    'eglenceli'
+  );
 
   const tumFotolar = Array.from({ length: 8 }, (_, i) => ({
     id: `foto-${i + 1}`,

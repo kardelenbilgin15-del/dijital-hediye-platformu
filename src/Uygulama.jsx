@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { uygulamaTabanYoluAl } from './veri/varlikYolu';
 import { DilSaglayici } from './baglam/DilBaglami';
 import { OlusturmaSaglayici } from './baglam/OlusturmaBaglami';
 import { UstMenu } from './bilesenler/UstMenu';
@@ -70,7 +71,7 @@ export function Uygulama() {
   return (
     <DilSaglayici>
       <OlusturmaSaglayici>
-        <BrowserRouter>
+        <BrowserRouter basename={uygulamaTabanYoluAl()}>
           <UygulamaYerlesimi />
         </BrowserRouter>
       </OlusturmaSaglayici>

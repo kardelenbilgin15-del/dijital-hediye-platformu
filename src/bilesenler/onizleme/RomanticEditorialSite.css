@@ -1,0 +1,682 @@
+/* =====================================================================
+   ROMANTIK MEKTUP TEMASI (.romantik-mektup-kok)
+   5 Bölümlü Canva Mektup Tasarımı (Diğer temalardan tamamen izole)
+   ===================================================================== */
+
+.kws-sayfa.romantik-mektup-kok {
+  padding: 0;
+}
+
+.romantik-mektup-kok {
+  --rom-bordo: #4b0910;
+  --rom-bordo-koyu: #3d0a10;
+  --rom-metin-koyu: #261b19;
+  --rom-krem-zemin: #fbf7f2;
+  --rom-el-yazisi-font: 'Dancing Script', 'Great Vibes', 'Pinyon Script', cursive;
+  --rom-mektup-font: 'Cormorant Garamond', 'Lora', Georgia, serif;
+  width: 100%;
+  background-color: var(--rom-krem-zemin);
+  color: var(--rom-metin-koyu);
+  overflow-x: clip;
+}
+
+.romantik-mektup-kok .sablon-slot-yertutucu {
+  border-radius: 10px;
+}
+
+.romantik-mektup-kok .sablon-slot-yertutucu.zorunlu-eksik {
+  border-color: rgba(91, 17, 26, 0.55);
+  background-color: rgba(251, 247, 242, 0.92);
+  color: var(--rom-bordo);
+}
+
+.romantik-mektup-kok .sablon-slot-yertutucu.zorunlu-eksik .sablon-slot-durum-rozet {
+  border-color: rgba(91, 17, 26, 0.45);
+  background-color: rgba(91, 17, 26, 0.08);
+  color: var(--rom-bordo);
+}
+
+/* =====================================================================
+   BÖLÜM 1–3 KESİNTİSİZ SULUBOYA ARKA PLAN (~%65 SAYDAMLIK)
+   ===================================================================== */
+
+.romantik-ust-akisi {
+  position: relative;
+  width: 100%;
+  background-color: var(--rom-krem-zemin);
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+.romantik-suluboya-arkaplan {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--romantik-arkaplan-url);
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  opacity: 0.65;
+}
+
+.romantik-bolum {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+/* =====================================================================
+   BÖLÜM 1 — ZARF VE KARTPOSTAL VİDEO
+   ===================================================================== */
+
+.romantik-bolum-1 {
+  padding: clamp(2.5rem, 5.5vw, 4.75rem) clamp(1.25rem, 4.5vw, 4.25rem)
+    clamp(2.25rem, 5vw, 4.25rem);
+}
+
+.romantik-hero-izgara {
+  max-width: 78rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 4.25rem);
+}
+
+.romantik-zarf-sutun {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.romantik-zarf-kapsayici {
+  position: relative;
+  width: min(100%, 37rem);
+  container-type: inline-size;
+  filter: drop-shadow(0 18px 34px rgba(58, 22, 26, 0.16));
+}
+
+.romantik-zarf-gorsel {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+}
+
+.romantik-zarf-baslik-alan {
+  position: absolute;
+  left: 17%;
+  top: 20.5%;
+  width: 62%;
+  height: 23.5%;
+  transform: rotate(-7.9deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2% 4%;
+  pointer-events: none;
+}
+
+.romantik-zarf-baslik {
+  margin: 0;
+  font-family: var(--rom-el-yazisi-font);
+  font-weight: 600;
+  font-size: clamp(1.45rem, 6.2cqw, 2.75rem);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--rom-bordo);
+  text-shadow: 0 1px 0 rgba(255, 240, 240, 0.45);
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+.romantik-kartpostal-sutun {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.romantik-kartpostal-kapsayici {
+  position: relative;
+  width: min(100%, 27.5rem);
+  filter: drop-shadow(0 16px 30px rgba(42, 24, 18, 0.2));
+}
+
+.romantik-kartpostal-gorsel {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+}
+
+.romantik-kartpostal-video-alan {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11.5% 12.2%;
+}
+
+.romantik-kartpostal-video-kutu {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 3px;
+  box-shadow: 0 4px 14px rgba(32, 16, 12, 0.16);
+}
+
+.romantik-kartpostal-video-kutu .sablon-slot-medya {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 5;
+}
+
+.romantik-kartpostal-video-kutu .kws-video-oynatici,
+.romantik-kartpostal-video-kutu .kws-video-sarici,
+.romantik-kartpostal-video-kutu .kws-video {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 2px;
+}
+
+.romantik-kartpostal-video-kutu .sablon-slot-yertutucu {
+  width: 100%;
+  height: 100%;
+}
+
+/* =====================================================================
+   BÖLÜM 2 & 3 — POLAROİD ANI ÇİFTLERİ + S-EĞRİSİ SVG
+   ===================================================================== */
+
+.romantik-anilar-akisi {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+}
+
+.romantik-bolum-2,
+.romantik-bolum-3 {
+  position: relative;
+  z-index: 2;
+  padding: clamp(1.75rem, 4vw, 3.25rem) clamp(1.25rem, 5vw, 4.5rem)
+    clamp(2.25rem, 5vw, 4.25rem);
+}
+
+.romantik-polaroid-cift-izgara {
+  max-width: 74rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(4.5rem, 9vw, 8.5rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.5rem, 1.5vw, 1.25rem);
+}
+
+.romantik-polaroid-kolon {
+  display: flex;
+  justify-content: center;
+}
+
+.romantik-polaroid-kolon.sag {
+  padding-top: clamp(3rem, 6vw, 5.5rem);
+}
+
+.romantik-svg-zaman-cizgisi {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  overflow: visible;
+}
+
+.romantik-svg-bosluk {
+  pointer-events: none;
+  user-select: none;
+}
+
+.romantik-polaroid-kapsayici {
+  width: min(100%, 24.5rem);
+  container-type: inline-size;
+  filter: drop-shadow(0 16px 28px rgba(45, 22, 24, 0.2));
+}
+
+.romantik-polaroid-sahne {
+  position: relative;
+  width: 100%;
+}
+
+/* Katman 1: Polaroid PNG çerçeve ve beyaz yazı şeridi */
+.romantik-polaroid-cerceve {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Katman 2 (z-index: 2): Opak siyah açıklığın tam üzerine hizalanmış fotoğraf katmanı */
+.romantik-polaroid-foto-katman {
+  position: absolute;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: 1.4%;
+}
+
+.romantik-polaroid-foto-katman.sol {
+  left: 11.75%;
+  top: 9.95%;
+  width: 76.15%;
+  height: 64.65%;
+  transform: rotate(-6.14deg);
+}
+
+.romantik-polaroid-foto-katman.sag {
+  left: 12.55%;
+  top: 11.9%;
+  width: 76.7%;
+  height: 64.75%;
+  transform: rotate(6.35deg);
+}
+
+.romantik-polaroid-medya-kutu,
+.romantik-polaroid-medya-kutu .sablon-slot-medya {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: none;
+  aspect-ratio: auto !important;
+}
+
+.romantik-polaroid-medya-kutu .romantik-foto-img,
+.romantik-polaroid-medya-kutu img {
+  display: block;
+  width: 100%;
+  height: 100% !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: cover;
+}
+
+.romantik-polaroid-medya-kutu .sablon-slot-yertutucu {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto !important;
+  border-radius: 4px;
+}
+
+/* Katman 3 (z-index: 3): Polaroid alt beyaz şerit yazısı */
+.romantik-polaroid-yazi-alan {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2% 4%;
+  overflow: hidden;
+}
+
+.romantik-polaroid-yazi-alan.sol {
+  left: 12.2%;
+  top: 75.6%;
+  width: 76.5%;
+  height: 17.6%;
+  transform: rotate(-6.14deg);
+}
+
+.romantik-polaroid-yazi-alan.sag {
+  left: 11.4%;
+  top: 77.6%;
+  width: 76.5%;
+  height: 17.6%;
+  transform: rotate(6.35deg);
+}
+
+.romantik-polaroid-yazi {
+  margin: 0;
+  font-family: var(--rom-el-yazisi-font);
+  font-weight: 600;
+  font-size: clamp(0.92rem, 5.2cqw, 1.38rem);
+  line-height: 1.15;
+  color: var(--rom-bordo-koyu);
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+.romantik-polaroid-yazi-alan .sablon-slot-yertutucu {
+  padding: 0.2rem 0.45rem;
+  font-size: 0.72rem;
+}
+
+/* =====================================================================
+   BÖLÜM 4 — DANTEL & BORDO KURDELELİ MEKTUP (#FBF7F2)
+   ===================================================================== */
+
+.romantik-bolum-4 {
+  background-color: var(--rom-krem-zemin);
+  padding: 0 clamp(0.75rem, 3vw, 2.5rem) clamp(3rem, 6vw, 5.25rem);
+}
+
+.romantik-mektup-bolum-ici {
+  max-width: 76rem;
+  margin: 0 auto;
+}
+
+.romantik-mektup-cerceve {
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+  min-height: 57.395cqw;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Üst dantel + fiyonk + dalgalı üst kenar (0%..52% yüksekliği sabit oranlı) */
+.romantik-mektup-katman-ust {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 29.845cqw;
+  background-image: var(--romantik-yazi5-url);
+  background-repeat: no-repeat;
+  background-size: 100cqw auto;
+  background-position: 0 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Uzun metinde yalnızca yan dalgalı kenarlar dikey genişler (52%..82%) */
+.romantik-mektup-katman-orta {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 29.845cqw;
+  bottom: 10.331cqw;
+  background-image: var(--romantik-yazi5-url);
+  background-repeat: no-repeat;
+  background-size: 100% 333.333%;
+  background-position: 0 74.286%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Alt dalgalı kenar (82%..100% yüksekliği sabit oranlı) */
+.romantik-mektup-katman-alt {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 10.331cqw;
+  background-image: var(--romantik-yazi5-url);
+  background-repeat: no-repeat;
+  background-size: 100cqw auto;
+  background-position: 0 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.romantik-mektup-yazi-alan {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(20.5cqw, 4.75rem) max(22cqw, 2.75rem) max(9cqw, 2.5rem)
+    max(23.5cqw, 3.25rem);
+}
+
+.romantik-mektup-yazi {
+  width: 100%;
+  margin: 0;
+  font-family: var(--rom-mektup-font);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.05rem, 1.45vw, 1.32rem);
+  line-height: 1.72;
+  letter-spacing: 0.005em;
+  color: var(--rom-metin-koyu);
+  white-space: pre-line;
+  overflow-wrap: break-word;
+  text-align: left;
+}
+
+/* =====================================================================
+   BÖLÜM 5 — TAM EKRAN KAPANIŞ FOTOĞRAFI VE İMZA
+   ===================================================================== */
+
+.romantik-bolum-5 {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  background-color: #24191b;
+}
+
+.romantik-kapanis-arkaplan {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.romantik-kapanis-eksik-kutu {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 2rem;
+}
+
+.romantik-kapanis-medya-kutu {
+  width: min(22rem, 85%);
+}
+
+/* Yumuşak antrasit/koyu katman + sol orta yazılar için okunaklılık dengesi */
+.romantik-kapanis-ortu {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 56% 52% at 24% 52%,
+      rgba(255, 242, 241, 0.72) 0%,
+      rgba(255, 238, 238, 0.42) 48%,
+      rgba(26, 17, 20, 0.25) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(22, 14, 17, 0.34) 0%,
+      rgba(22, 14, 17, 0.26) 55%,
+      rgba(22, 14, 17, 0.42) 100%
+    );
+}
+
+/* Zarif pembe/beyaz ışık tozu parıltısı */
+.romantik-kapanis-isilti {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.72;
+  background-image:
+    radial-gradient(circle at 14% 26%, rgba(255, 255, 255, 0.52) 0 1.4px, transparent 2.4px),
+    radial-gradient(circle at 28% 72%, rgba(255, 224, 230, 0.55) 0 1.8px, transparent 3px),
+    radial-gradient(circle at 46% 32%, rgba(255, 255, 255, 0.45) 0 1.3px, transparent 2.2px),
+    radial-gradient(circle at 64% 64%, rgba(255, 219, 226, 0.5) 0 1.6px, transparent 2.8px),
+    radial-gradient(circle at 78% 24%, rgba(255, 255, 255, 0.42) 0 1.4px, transparent 2.5px),
+    radial-gradient(circle at 86% 76%, rgba(255, 226, 232, 0.48) 0 1.9px, transparent 3.2px),
+    radial-gradient(circle at 38% 16%, rgba(255, 240, 242, 0.42) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 58% 84%, rgba(255, 255, 255, 0.4) 0 1.5px, transparent 2.6px);
+}
+
+.romantik-kapanis-icerik {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: clamp(3rem, 7vw, 5.5rem) clamp(1.5rem, 6vw, 5rem);
+}
+
+.romantik-imza-blok {
+  max-width: 34rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(0.45rem, 1vw, 0.75rem);
+}
+
+.romantik-kapanis-sabit {
+  margin: 0;
+  font-family: var(--rom-el-yazisi-font);
+  font-weight: 500;
+  font-size: clamp(1.95rem, 3.2vw, 2.85rem);
+  line-height: 1.15;
+  color: var(--rom-bordo);
+  text-shadow: 0 2px 14px rgba(255, 246, 245, 0.78);
+}
+
+.romantik-imza-yazi {
+  margin: 0;
+  font-family: var(--rom-el-yazisi-font);
+  font-weight: 700;
+  font-size: clamp(2.85rem, 5.2vw, 4.75rem);
+  line-height: 1.06;
+  color: var(--rom-bordo);
+  text-shadow: 0 2px 16px rgba(255, 246, 245, 0.82);
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+/* Canlı yan önizleme paneli uyumu */
+.canli-gercek-onizleme-govde .romantik-bolum-5 {
+  min-height: 60vh;
+}
+
+/* =====================================================================
+   MOBİL RESPONSIVE (<= 860px / 390px)
+   ===================================================================== */
+
+@media (max-width: 860px) {
+  .romantik-suluboya-arkaplan {
+    background-image: none;
+    opacity: 1;
+  }
+
+  .romantik-suluboya-arkaplan::after {
+    content: '';
+    position: sticky;
+    top: 0;
+    display: block;
+    width: 100%;
+    height: 100vh;
+    background-image: var(--romantik-arkaplan-url);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    opacity: 0.65;
+  }
+
+  .romantik-bolum-1 {
+    padding: 1.85rem 1rem 1.75rem;
+  }
+
+  .romantik-hero-izgara {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .romantik-zarf-kapsayici {
+    width: min(100%, 23rem);
+  }
+
+  .romantik-kartpostal-kapsayici {
+    width: min(100%, 21.5rem);
+  }
+
+  .romantik-bolum-2,
+  .romantik-bolum-3 {
+    padding: 1.35rem 1rem 1.85rem;
+  }
+
+  .romantik-polaroid-cift-izgara {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.85rem;
+  }
+
+  .romantik-polaroid-kolon.sag {
+    padding-top: 0;
+  }
+
+  .romantik-svg-ayirici,
+  .romantik-svg-bosluk {
+    display: none;
+  }
+
+  .romantik-polaroid-kapsayici {
+    width: min(100%, 20.5rem);
+  }
+
+  .romantik-bolum-4 {
+    padding: 0 0.5rem 2.5rem;
+  }
+
+  .romantik-mektup-yazi-alan {
+    padding: max(24cqw, 4.5rem) max(20cqw, 2.35rem) max(10cqw, 2.25rem)
+      max(23.5cqw, 2.85rem);
+  }
+
+  .romantik-mektup-yazi {
+    font-size: clamp(0.95rem, 3.7vw, 1.08rem);
+    line-height: 1.62;
+  }
+
+  .romantik-kapanis-icerik {
+    padding: 2.5rem 1.35rem;
+  }
+
+  .romantik-kapanis-ortu {
+    background:
+      radial-gradient(
+        ellipse 82% 52% at 38% 50%,
+        rgba(255, 242, 241, 0.76) 0%,
+        rgba(255, 238, 238, 0.44) 52%,
+        rgba(26, 17, 20, 0.34) 100%
+      );
+  }
+
+  .romantik-kapanis-sabit {
+    font-size: clamp(1.75rem, 7.2vw, 2.35rem);
+  }
+
+  .romantik-imza-yazi {
+    font-size: clamp(2.4rem, 11vw, 3.4rem);
+  }
+}

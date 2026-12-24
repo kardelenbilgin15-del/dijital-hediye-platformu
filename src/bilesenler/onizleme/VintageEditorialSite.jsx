@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { publicVarlikYolu } from '../../veri/varlikYolu';
 import { fotografKadrajStiliAl } from '../../veri/fotografKadraj';
 import { SLOT_TURLERI } from '../../veri/sablonTanimlari';
 import { ozelTarihSlotunuBicimle } from '../../veri/tarihBicimleme';
@@ -55,11 +56,76 @@ function VintageFoto({
   );
 }
 
+const VINTAGE_GORSEL_YOLLARI = Object.freeze({
+  damask: publicVarlikYolu('/images/vintage/damask-bg.jpeg'),
+  cerceve1: publicVarlikYolu('/images/vintage/cerceve1.png'),
+  cerceve2: publicVarlikYolu('/images/vintage/cerceve2.png'),
+  cerceve3: publicVarlikYolu('/images/vintage/cerceve3.png'),
+  parsomenSol: publicVarlikYolu('/images/vintage/parsomensol.png'),
+  parsomenSag: publicVarlikYolu('/images/vintage/parsomensag.png'),
+  manzara: publicVarlikYolu('/images/vintage/landspace.jpeg'),
+});
+
+const CERCEVE_AYARLARI = Object.freeze({
+  kare: { src: VINTAGE_GORSEL_YOLLARI.cerceve1, oran: '505 / 505' },
+  yatay: { src: VINTAGE_GORSEL_YOLLARI.cerceve2, oran: '665 / 500' },
+  oval: { src: VINTAGE_GORSEL_YOLLARI.cerceve3, oran: '425 / 612' },
+});
+
+function BarokCerceve({
+  slotVerisi,
+  bicim = 'kare',
+  sinif = '',
+  dil,
+  eksikSlotlariGoster,
+  metin,
+  onGorselHatasi,
+  onSlotSec,
+}) {
+  if (!slotVerisi?.gosterilsinMi) return null;
+  const ayar = CERCEVE_AYARLARI[bicim] || CERCEVE_AYARLARI.kare;
+
+  return (
+    <figure
+      className={`vin-barok-cerceve vin-barok-cerceve-${bicim} ${sinif}`.trim()}
+    >
+      <div
+        className="vin-barok-cerceve-sahne"
+        style={{ aspectRatio: ayar.oran }}
+      >
+        <div className={`vin-barok-foto-ic vin-barok-foto-ic-${bicim}`}>
+          <SablonMedyaSlotu
+            slot={slotVerisi.slot}
+            medya={slotVerisi.medya}
+            dil={dil}
+            eksikSlotlariGoster={eksikSlotlariGoster}
+            metin={metin}
+            className="vin-barok-medya-kutu"
+            gorselSinifi="vin-foto-img vin-barok-dogal-img"
+            onGorselHatasi={(_, m) => m?.id && onGorselHatasi(m.id)}
+            onSlotSec={onSlotSec}
+          />
+        </div>
+
+        <img
+          src={ayar.src}
+          alt=""
+          aria-hidden="true"
+          className="vin-barok-cerceve-kaplama"
+          draggable={false}
+          decoding="async"
+        />
+      </div>
+    </figure>
+  );
+}
+
 /**
  * Vintage Editoryal Dergi & Nostaljik Fotoğraf Arşivi teması düzeni.
  * Yalnızca kullanıcının gerçek verilerini kullanır; fotoğraf tekrarı yapmaz ve boş bölümleri gizler.
  */
 export function VintageEditorialSite({
+  ozelGun = null,
   tema,
   temaMetni,
   gunMetni,
@@ -160,6 +226,322 @@ export function VintageEditorialSite({
       hedef.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
+
+  if (sablon?.duzen === 'vintage_barok') {
+    const { slotHaritasi } = sablonSlotGorunumleriniHazirla({
+      sablon,
+      slotMetinleri: slotMetinleri || {},
+      slotMedyalari: slotMedyalari || {},
+      eksikSlotlariGoster,
+      dil,
+    });
+
+    const barokMetin = vinMetin.barok || {};
+    const aktifOzelGun = sablon.ozelGun || ozelGun || 'sanaOzel';
+    const heroBaslik = barokMetin.ozelGunBasliklari?.[aktifOzelGun] || {
+      satir1: gunMetni?.ad || '',
+      satir2: '',
+    };
+    const kapanisCumlesi =
+      barokMetin.ozelGunKapanislari?.[aktifOzelGun] || gunMetni?.altBaslik || '';
+
+    const tarihSlot = slotHaritasi.special_date || null;
+    const p1 = slotHaritasi.photo_1 || null;
+    const p2 = slotHaritasi.photo_2 || null;
+    const n1 = slotHaritasi.note_1 || null;
+    const n2 = slotHaritasi.note_2 || null;
+    const p3 = slotHaritasi.photo_3 || null;
+    const p4 = slotHaritasi.photo_4 || null;
+    const n3 = slotHaritasi.note_3 || null;
+    const n4 = slotHaritasi.personal_paragraph || null;
+    const video1 = slotHaritasi.vertical_video_1 || null;
+    const p5 = slotHaritasi.photo_5 || null;
+    const p6 = slotHaritasi.photo_6 || null;
+    const p7 = slotHaritasi.photo_7 || null;
+
+    const tamBaslikEtiketi = [heroBaslik.satir1, heroBaslik.satir2]
+      .filter(Boolean)
+      .join(' ');
+
+    return (
+      <article
+        className="kws-sayfa kws-tema-vintage vin-sayfa vin-barok"
+        aria-label={tamBaslikEtiketi || gunMetni.ad}
+        style={{
+          '--vin-damask-url': `url("${VINTAGE_GORSEL_YOLLARI.damask}")`,
+        }}
+      >
+        <div className="vin-barok-damask-katman" aria-hidden="true" />
+
+        {/* BÖLÜM 1 — Karşılama / Hero */}
+        <section
+          className="vin-barok-bolum vin-barok-bolum-1"
+          aria-label={tamBaslikEtiketi}
+        >
+          <div className="vin-barok-ust-serit" aria-hidden="true" />
+          <div className="vin-barok-hero-izgara">
+            <div className="vin-barok-pudra-panel">
+              <div className="vin-barok-pudra-ic">
+                <div className="vin-barok-tarih-satir">
+                  <span className="vin-barok-ucgen sol" aria-hidden="true" />
+                  <div className="vin-barok-tarih-cerceve">
+                    <div className="vin-barok-tarih-arka">
+                      {tarihSlot && (
+                        <SablonMetinSlotu
+                          slot={tarihSlot.slot}
+                          deger={tarihSlot.metinDegeri}
+                          dil={dil}
+                          eksikSlotlariGoster={eksikSlotlariGoster}
+                          className="vin-barok-tarih-metin"
+                          onSlotSec={onSlotSec}
+                        />
+                      )}
+                    </div>
+                    <img
+                      src={VINTAGE_GORSEL_YOLLARI.cerceve2}
+                      alt=""
+                      aria-hidden="true"
+                      className="vin-barok-cerceve-kaplama"
+                      draggable={false}
+                      decoding="async"
+                    />
+                  </div>
+                  <span className="vin-barok-ucgen sag" aria-hidden="true" />
+                </div>
+
+                <h1 className="vin-barok-hero-baslik">
+                  <span className="vin-barok-baslik-satir-1">
+                    {heroBaslik.satir1}
+                  </span>
+                  {heroBaslik.satir2 && (
+                    <span className="vin-barok-baslik-satir-2">
+                      {heroBaslik.satir2}
+                    </span>
+                  )}
+                </h1>
+              </div>
+            </div>
+
+            <div className="vin-barok-hero-gorsel-sutun">
+              {p1?.gosterilsinMi && (
+                <SablonMedyaSlotu
+                  slot={p1.slot}
+                  medya={p1.medya}
+                  dil={dil}
+                  eksikSlotlariGoster={eksikSlotlariGoster}
+                  metin={metin}
+                  className="vin-barok-hero-foto-kutu"
+                  gorselSinifi="vin-foto-img vin-barok-dogal-img"
+                  onGorselHatasi={(_, m) => m?.id && onGorselHatasi(m.id)}
+                  onSlotSec={onSlotSec}
+                />
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* BÖLÜM 2 — İlk Anı ve Not Kolajı */}
+        <section className="vin-barok-bolum vin-barok-bolum-2">
+          <div className="vin-barok-ic-konteyner">
+            <div className="vin-barok-kolaj-izgara">
+              {/* Sol Sütun: Kare Çerçeveli Fotoğraf 2 + Not 1 */}
+              <div className="vin-barok-kolaj-sutun vin-barok-kolaj-sol">
+                <BarokCerceve
+                  slotVerisi={p2}
+                  bicim="kare"
+                  dil={dil}
+                  eksikSlotlariGoster={eksikSlotlariGoster}
+                  metin={metin}
+                  onGorselHatasi={onGorselHatasi}
+                  onSlotSec={onSlotSec}
+                />
+                {n1?.gosterilsinMi && (
+                  <div className="vin-barok-not-kutu">
+                    <SablonMetinSlotu
+                      slot={n1.slot}
+                      deger={n1.metinDegeri}
+                      dil={dil}
+                      eksikSlotlariGoster={eksikSlotlariGoster}
+                      className="vin-barok-kisa-not"
+                      onSlotSec={onSlotSec}
+                    />
+                  </div>
+                )}
+              </div>
+
+              {/* Orta Sütun: Not 2 + Geniş Yatay Çerçeveli Fotoğraf 3 */}
+              <div className="vin-barok-kolaj-sutun vin-barok-kolaj-orta">
+                {n2?.gosterilsinMi && (
+                  <div className="vin-barok-not-kutu vin-barok-not-ust">
+                    <SablonMetinSlotu
+                      slot={n2.slot}
+                      deger={n2.metinDegeri}
+                      dil={dil}
+                      eksikSlotlariGoster={eksikSlotlariGoster}
+                      className="vin-barok-kisa-not"
+                      onSlotSec={onSlotSec}
+                    />
+                  </div>
+                )}
+                <BarokCerceve
+                  slotVerisi={p3}
+                  bicim="yatay"
+                  dil={dil}
+                  eksikSlotlariGoster={eksikSlotlariGoster}
+                  metin={metin}
+                  onGorselHatasi={onGorselHatasi}
+                  onSlotSec={onSlotSec}
+                />
+              </div>
+
+              {/* Sağ Sütun: Dikey Oval Fotoğraf 4 + Not 3 */}
+              <div className="vin-barok-kolaj-sutun vin-barok-kolaj-sag">
+                <BarokCerceve
+                  slotVerisi={p4}
+                  bicim="oval"
+                  dil={dil}
+                  eksikSlotlariGoster={eksikSlotlariGoster}
+                  metin={metin}
+                  onGorselHatasi={onGorselHatasi}
+                  onSlotSec={onSlotSec}
+                />
+                {n3?.gosterilsinMi && (
+                  <div className="vin-barok-not-kutu">
+                    <SablonMetinSlotu
+                      slot={n3.slot}
+                      deger={n3.metinDegeri}
+                      dil={dil}
+                      eksikSlotlariGoster={eksikSlotlariGoster}
+                      className="vin-barok-kisa-not"
+                      onSlotSec={onSlotSec}
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* BÖLÜM 3 — Parşömen Mektup (Not 4) ve Video */}
+        <section className="vin-barok-bolum vin-barok-bolum-3">
+          <div className="vin-barok-ic-konteyner">
+            <div className="vin-barok-mektup-video-izgara">
+              <div className="vin-barok-parsomen-sarici">
+                <div className="vin-barok-parsomen">
+                  <img
+                    src={VINTAGE_GORSEL_YOLLARI.parsomenSol}
+                    alt=""
+                    aria-hidden="true"
+                    className="vin-barok-parsomen-gorsel vin-barok-parsomen-sol-gorsel"
+                    draggable={false}
+                    decoding="async"
+                  />
+                  <div className="vin-barok-parsomen-icerik">
+                    {n4?.gosterilsinMi && (
+                      <SablonMetinSlotu
+                        slot={n4.slot}
+                        deger={n4.metinDegeri}
+                        dil={dil}
+                        eksikSlotlariGoster={eksikSlotlariGoster}
+                        className="vin-barok-parsomen-metin"
+                        onSlotSec={onSlotSec}
+                      />
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              <div className="vin-barok-video-sarici">
+                <div className="vin-barok-video-parsomen">
+                  <img
+                    src={VINTAGE_GORSEL_YOLLARI.parsomenSag}
+                    alt=""
+                    aria-hidden="true"
+                    className="vin-barok-parsomen-gorsel vin-barok-parsomen-sag-gorsel"
+                    draggable={false}
+                    decoding="async"
+                  />
+                  <div className="vin-barok-video-oynatici">
+                    {video1?.gosterilsinMi && (
+                      <SablonMedyaSlotu
+                        slot={video1.slot}
+                        medya={video1.medya}
+                        dil={dil}
+                        eksikSlotlariGoster={eksikSlotlariGoster}
+                        metin={metin}
+                        className="vin-barok-video-slot"
+                        onVideoHatasi={(_, m) => m?.id && onVideoHatasi(m.id)}
+                        onSlotSec={onSlotSec}
+                      />
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* BÖLÜM 4 — İkinci Fotoğraf Galerisi (Yazısız Asimetrik Duvar) */}
+        <section className="vin-barok-bolum vin-barok-bolum-4">
+          <div className="vin-barok-ic-konteyner">
+            <div className="vin-barok-galeri-izgara">
+              <div className="vin-barok-galeri-oge vin-barok-galeri-sol">
+                <BarokCerceve
+                  slotVerisi={p5}
+                  bicim="oval"
+                  dil={dil}
+                  eksikSlotlariGoster={eksikSlotlariGoster}
+                  metin={metin}
+                  onGorselHatasi={onGorselHatasi}
+                  onSlotSec={onSlotSec}
+                />
+              </div>
+
+              <div className="vin-barok-galeri-oge vin-barok-galeri-orta">
+                <BarokCerceve
+                  slotVerisi={p6}
+                  bicim="yatay"
+                  dil={dil}
+                  eksikSlotlariGoster={eksikSlotlariGoster}
+                  metin={metin}
+                  onGorselHatasi={onGorselHatasi}
+                  onSlotSec={onSlotSec}
+                />
+              </div>
+
+              <div className="vin-barok-galeri-oge vin-barok-galeri-sag">
+                <BarokCerceve
+                  slotVerisi={p7}
+                  bicim="kare"
+                  dil={dil}
+                  eksikSlotlariGoster={eksikSlotlariGoster}
+                  metin={metin}
+                  onGorselHatasi={onGorselHatasi}
+                  onSlotSec={onSlotSec}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* BÖLÜM 5 — Kapanış Şeridi */}
+        <footer className="vin-barok-bolum vin-barok-bolum-5">
+          <div className="vin-barok-kapanis-manzara">
+            <img
+              src={VINTAGE_GORSEL_YOLLARI.manzara}
+              alt=""
+              aria-hidden="true"
+              className="vin-barok-manzara-gorsel"
+              draggable={false}
+              decoding="async"
+            />
+            <div className="vin-barok-kapanis-ortu" aria-hidden="true" />
+            <p className="vin-barok-kapanis-cumle">{kapanisCumlesi}</p>
+          </div>
+        </footer>
+      </article>
+    );
+  }
 
   if (sablon) {
     const { siraliSlotlar, slotHaritasi } = sablonSlotGorunumleriniHazirla({

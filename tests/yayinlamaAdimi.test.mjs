@@ -274,11 +274,16 @@ test('Yayinlama basarisinda localStorage ve IndexedDB taslaklari temizlenir, bas
     fs.existsSync(path.resolve(process.cwd(), 'public/favicon.svg')),
     true
   );
+  assert.equal(
+    fs.existsSync(path.resolve(process.cwd(), 'public/favicon-32x32.png')),
+    true
+  );
   const indexHtml = fs.readFileSync(
     path.resolve(process.cwd(), 'index.html'),
     'utf8'
   );
-  assert.ok(indexHtml.includes('href="/favicon.svg"'));
+  assert.ok(indexHtml.includes('favicon-32x32.png'));
+  assert.ok(indexHtml.includes('favicon-16x16.png'));
 });
 
 test('TR ve EN yasalSayfalar ile altBilgi.asamaliNot guncel ve eksiksizdir', () => {

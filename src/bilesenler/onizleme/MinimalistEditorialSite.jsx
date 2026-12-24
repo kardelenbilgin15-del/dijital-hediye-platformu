@@ -43,6 +43,7 @@ function baslikSatirlarinaAyir(hamBaslik) {
  * Yalnızca kullanıcının gerçek verilerini kullanır; boş bölümleri gizler.
  */
 export function MinimalistEditorialSite({
+  ozelGun = null,
   tema,
   temaMetni,
   gunMetni,
@@ -161,6 +162,382 @@ export function MinimalistEditorialSite({
       hedef.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
+
+  if (sablon && sablon.duzen === 'minimalist_kanva') {
+    const { slotHaritasi } = sablonSlotGorunumleriniHazirla({
+      sablon,
+      slotMetinleri: slotMetinleri || {},
+      slotMedyalari: slotMedyalari || {},
+      eksikSlotlariGoster,
+      dil,
+    });
+
+    const kanvaMetin = minMetin.kanva;
+    const aktifOzelGun = sablon.ozelGun || ozelGun || 'sanaOzel';
+    const acilisBasligi =
+      kanvaMetin.ozelGunBasliklari?.[aktifOzelGun] || gunMetni.ad;
+
+    const hazirlayanSlot = slotHaritasi.sender_name || null;
+    const foto1Slot = slotHaritasi.photo_1 || null;
+    const foto2Slot = slotHaritasi.photo_2 || null;
+    const foto3Slot = slotHaritasi.photo_3 || null;
+    const girisParagrafSlot = slotHaritasi.personal_paragraph || null;
+    const foto4Slot = slotHaritasi.photo_4 || null;
+    const bannerAltiMetinSlot = slotHaritasi.personal_paragraph_2 || null;
+    const video1Slot = slotHaritasi.vertical_video_1 || null;
+    const video2Slot = slotHaritasi.vertical_video_2 || null;
+    const foto5Slot = slotHaritasi.photo_5 || null;
+    const siirSlot = slotHaritasi.poem || null;
+    const foto6Slot = slotHaritasi.photo_6 || null;
+    const video3Slot = slotHaritasi.vertical_video_3 || null;
+    const foto7Slot = slotHaritasi.photo_7 || null;
+
+    const anilarBolumuGorunurMu =
+      Boolean(video1Slot?.gosterilsinMi) ||
+      Boolean(video2Slot?.gosterilsinMi) ||
+      Boolean(foto5Slot?.gosterilsinMi);
+
+    const kapanisBolumuGorunurMu =
+      Boolean(video3Slot?.gosterilsinMi) || Boolean(foto7Slot?.gosterilsinMi);
+
+    return (
+      <article
+        className="kws-sayfa kws-tema-minimalist min-ed-sayfa min-ed-kanva"
+        style={{
+          '--kws-zemin': tema.zeminRengi,
+          '--kws-ikincil-zemin': tema.ikincilZemin,
+          '--kws-cerceve': tema.cerceveRengi,
+          '--kws-metin': tema.metinRengi,
+          '--kws-ikincil-metin': tema.ikincilMetinRengi,
+          '--kws-vurgu': tema.vurguRengi,
+          '--kws-baslik-font': tema.baslikYaziTipi,
+          '--kws-govde-font': tema.govdeYaziTipi,
+        }}
+        aria-label={acilisBasligi}
+      >
+        <div className="min-ed-kanva-konteyner">
+          {/* BÖLÜM A (Ekran 1) — Üst İmza Çizgisi ve Açılış Kompozisyonu */}
+          <section
+            className="min-ed-kanva-ekran min-ed-kanva-acilis"
+            aria-label={acilisBasligi}
+          >
+            <header className="min-ed-kanva-ust">
+              {hazirlayanSlot && (
+                <SablonMetinSlotu
+                  slot={hazirlayanSlot.slot}
+                  deger={hazirlayanSlot.metinDegeri}
+                  dil={dil}
+                  eksikSlotlariGoster={eksikSlotlariGoster}
+                  as="span"
+                  className="min-ed-kanva-ust-yazar"
+                  onSlotSec={onSlotSec}
+                />
+              )}
+              <span className="min-ed-kanva-cizgi" aria-hidden="true" />
+            </header>
+
+            <div className="min-ed-kanva-hero-izgara">
+              <div className="min-ed-kanva-hero-sol">
+                <h1 className="min-ed-kanva-ana-baslik">{acilisBasligi}</h1>
+              </div>
+
+              <div className="min-ed-kanva-hero-sag">
+                <div className="min-ed-kanva-kapak-ikili">
+                  {foto1Slot && foto1Slot.gosterilsinMi && (
+                    <figure className="min-ed-kanva-kapak-kart">
+                      <SablonMedyaSlotu
+                        slot={foto1Slot.slot}
+                        medya={foto1Slot.medya}
+                        dil={dil}
+                        eksikSlotlariGoster={eksikSlotlariGoster}
+                        metin={metin}
+                        className="min-ed-kanva-medya-cerceve min-ed-kanva-foto-cerceve"
+                        gorselSinifi="min-ed-kanva-foto-img"
+                        onGorselHatasi={(_, m) => m?.id && onGorselHatasi(m.id)}
+                        onSlotSec={onSlotSec}
+                      />
+                    </figure>
+                  )}
+
+                  {foto2Slot && foto2Slot.gosterilsinMi && (
+                    <figure className="min-ed-kanva-kapak-kart">
+                      <SablonMedyaSlotu
+                        slot={foto2Slot.slot}
+                        medya={foto2Slot.medya}
+                        dil={dil}
+                        eksikSlotlariGoster={eksikSlotlariGoster}
+                        metin={metin}
+                        className="min-ed-kanva-medya-cerceve min-ed-kanva-foto-cerceve"
+                        gorselSinifi="min-ed-kanva-foto-img"
+                        onGorselHatasi={(_, m) => m?.id && onGorselHatasi(m.id)}
+                        onSlotSec={onSlotSec}
+                      />
+                    </figure>
+                  )}
+                </div>
+
+                <p className="min-ed-kanva-kaydir">{kanvaMetin.asagiKaydir}</p>
+              </div>
+            </div>
+          </section>
+
+          {/* BÖLÜM B (Ekran 2) — SEN BENİM İÇİN: Fotoğraf 3 solda, Giriş Paragrafı sağda */}
+          {(foto3Slot?.gosterilsinMi || girisParagrafSlot?.gosterilsinMi) && (
+            <section
+              className="min-ed-kanva-ekran min-ed-kanva-tanitim-bolum"
+              aria-label={kanvaMetin.senBenimIcinBaslik}
+            >
+              <div className="min-ed-kanva-baslik-satir">
+                <h2 className="min-ed-kanva-bolum-baslik">
+                  {kanvaMetin.senBenimIcinBaslik}
+                </h2>
+                <span className="min-ed-kanva-cizgi" aria-hidden="true" />
+              </div>
+
+              <div className="min-ed-kanva-tanitim">
+                <div className="min-ed-kanva-tanitim-sol">
+                  {foto3Slot && foto3Slot.gosterilsinMi && (
+                    <SablonMedyaSlotu
+                      slot={foto3Slot.slot}
+                      medya={foto3Slot.medya}
+                      dil={dil}
+                      eksikSlotlariGoster={eksikSlotlariGoster}
+                      metin={metin}
+                      className="min-ed-kanva-medya-cerceve min-ed-kanva-foto-cerceve"
+                      gorselSinifi="min-ed-kanva-foto-img"
+                      onGorselHatasi={(_, m) => m?.id && onGorselHatasi(m.id)}
+                      onSlotSec={onSlotSec}
+                    />
+                  )}
+                </div>
+
+                <div className="min-ed-kanva-tanitim-sag">
+                  {girisParagrafSlot && girisParagrafSlot.gosterilsinMi && (
+                    <SablonMetinSlotu
+                      slot={girisParagrafSlot.slot}
+                      deger={girisParagrafSlot.metinDegeri}
+                      dil={dil}
+                      eksikSlotlariGoster={eksikSlotlariGoster}
+                      as="p"
+                      className="min-ed-kanva-paragraf"
+                      onSlotSec={onSlotSec}
+                    />
+                  )}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* BÖLÜM C (Ekran 3) — GÜNÜN ANLAMI: Tam Genişlik Fotoğraf 4 ve Altında Kişisel Metin */}
+          {(foto4Slot?.gosterilsinMi || bannerAltiMetinSlot?.gosterilsinMi) && (
+            <section
+              className="min-ed-kanva-ekran min-ed-kanva-panoramik"
+              aria-label={kanvaMetin.gununAnlamiBaslik}
+            >
+              <div className="min-ed-kanva-baslik-satir">
+                <h2 className="min-ed-kanva-bolum-baslik">
+                  {kanvaMetin.gununAnlamiBaslik}
+                </h2>
+                <span className="min-ed-kanva-cizgi" aria-hidden="true" />
+              </div>
+
+              {foto4Slot && foto4Slot.gosterilsinMi && (
+                <SablonMedyaSlotu
+                  slot={foto4Slot.slot}
+                  medya={foto4Slot.medya}
+                  dil={dil}
+                  eksikSlotlariGoster={eksikSlotlariGoster}
+                  metin={metin}
+                  className="min-ed-kanva-medya-cerceve min-ed-kanva-foto-cerceve min-ed-kanva-panoramik-foto"
+                  gorselSinifi="min-ed-kanva-foto-img"
+                  onGorselHatasi={(_, m) => m?.id && onGorselHatasi(m.id)}
+                  onSlotSec={onSlotSec}
+                />
+              )}
+
+              {bannerAltiMetinSlot && bannerAltiMetinSlot.gosterilsinMi && (
+                <SablonMetinSlotu
+                  slot={bannerAltiMetinSlot.slot}
+                  deger={bannerAltiMetinSlot.metinDegeri}
+                  dil={dil}
+                  eksikSlotlariGoster={eksikSlotlariGoster}
+                  as="p"
+                  className="min-ed-kanva-panoramik-metin"
+                  onSlotSec={onSlotSec}
+                />
+              )}
+            </section>
+          )}
+
+          {/* BÖLÜM D (Ekran 4) — ANILARIMIZ (Video 1, Video 2, Fotoğraf 5) */}
+          {anilarBolumuGorunurMu && (
+            <section
+              className="min-ed-kanva-ekran min-ed-kanva-anilar"
+              aria-label={kanvaMetin.anilarimizBaslik}
+            >
+              <div className="min-ed-kanva-baslik-satir">
+                <h2 className="min-ed-kanva-bolum-baslik">
+                  {kanvaMetin.anilarimizBaslik}
+                </h2>
+                <span className="min-ed-kanva-cizgi" aria-hidden="true" />
+              </div>
+
+              <div className="min-ed-kanva-anilar-serit">
+                {video1Slot && video1Slot.gosterilsinMi && (
+                  <div className="min-ed-kanva-anilar-oge min-ed-kanva-anilar-video">
+                    <SablonMedyaSlotu
+                      slot={video1Slot.slot}
+                      medya={video1Slot.medya}
+                      dil={dil}
+                      eksikSlotlariGoster={eksikSlotlariGoster}
+                      metin={metin}
+                      className="min-ed-kanva-medya-cerceve min-ed-kanva-video-cerceve"
+                      onVideoHatasi={(_, m) => m?.id && onVideoHatasi(m.id)}
+                      onSlotSec={onSlotSec}
+                    />
+                  </div>
+                )}
+
+                {video2Slot && video2Slot.gosterilsinMi && (
+                  <div className="min-ed-kanva-anilar-oge min-ed-kanva-anilar-video">
+                    <SablonMedyaSlotu
+                      slot={video2Slot.slot}
+                      medya={video2Slot.medya}
+                      dil={dil}
+                      eksikSlotlariGoster={eksikSlotlariGoster}
+                      metin={metin}
+                      className="min-ed-kanva-medya-cerceve min-ed-kanva-video-cerceve"
+                      onVideoHatasi={(_, m) => m?.id && onVideoHatasi(m.id)}
+                      onSlotSec={onSlotSec}
+                    />
+                  </div>
+                )}
+
+                {foto5Slot && foto5Slot.gosterilsinMi && (
+                  <div className="min-ed-kanva-anilar-oge min-ed-kanva-anilar-foto">
+                    <SablonMedyaSlotu
+                      slot={foto5Slot.slot}
+                      medya={foto5Slot.medya}
+                      dil={dil}
+                      eksikSlotlariGoster={eksikSlotlariGoster}
+                      metin={metin}
+                      className="min-ed-kanva-medya-cerceve min-ed-kanva-foto-cerceve"
+                      gorselSinifi="min-ed-kanva-foto-img"
+                      onGorselHatasi={(_, m) => m?.id && onGorselHatasi(m.id)}
+                      onSlotSec={onSlotSec}
+                    />
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+
+          {/* BÖLÜM E (Ekran 5) — Tek Kıtalık Şiir (solda) ve Fotoğraf 6 (sağda) */}
+          {(siirSlot?.gosterilsinMi || foto6Slot?.gosterilsinMi) && (
+            <section className="min-ed-kanva-ekran min-ed-kanva-siir">
+              <div className="min-ed-kanva-siir-sol">
+                {siirSlot && siirSlot.gosterilsinMi && (
+                  <SablonMetinSlotu
+                    slot={siirSlot.slot}
+                    deger={siirSlot.metinDegeri}
+                    dil={dil}
+                    eksikSlotlariGoster={eksikSlotlariGoster}
+                    as="p"
+                    className="min-ed-kanva-siir-metin"
+                    onSlotSec={onSlotSec}
+                  />
+                )}
+              </div>
+
+              <div className="min-ed-kanva-siir-sag">
+                {foto6Slot && foto6Slot.gosterilsinMi && (
+                  <SablonMedyaSlotu
+                    slot={foto6Slot.slot}
+                    medya={foto6Slot.medya}
+                    dil={dil}
+                    eksikSlotlariGoster={eksikSlotlariGoster}
+                    metin={metin}
+                    className="min-ed-kanva-medya-cerceve min-ed-kanva-foto-cerceve"
+                    gorselSinifi="min-ed-kanva-foto-img"
+                    onGorselHatasi={(_, m) => m?.id && onGorselHatasi(m.id)}
+                    onSlotSec={onSlotSec}
+                  />
+                )}
+              </div>
+            </section>
+          )}
+
+          {/* BÖLÜM F + G (Ekran 6) — İYİ Kİ VARSIN (Video 3 solda, Fotoğraf 7 sağda) ve Alt İmza */}
+          <div className="min-ed-kanva-ekran min-ed-kanva-kapanis-ekran">
+            {kapanisBolumuGorunurMu && (
+              <section
+                className="min-ed-kanva-kapanis"
+                aria-label={kanvaMetin.iyiKiVarsinBaslik}
+              >
+                <div className="min-ed-kanva-baslik-satir">
+                  <h2 className="min-ed-kanva-bolum-baslik">
+                    {kanvaMetin.iyiKiVarsinBaslik}
+                  </h2>
+                  <span className="min-ed-kanva-cizgi" aria-hidden="true" />
+                </div>
+
+                <div className="min-ed-kanva-kapanis-serit">
+                  {video3Slot && video3Slot.gosterilsinMi && (
+                    <div className="min-ed-kanva-kapanis-video">
+                      <SablonMedyaSlotu
+                        slot={video3Slot.slot}
+                        medya={video3Slot.medya}
+                        dil={dil}
+                        eksikSlotlariGoster={eksikSlotlariGoster}
+                        metin={metin}
+                        className="min-ed-kanva-medya-cerceve min-ed-kanva-video-cerceve"
+                        onVideoHatasi={(_, m) => m?.id && onVideoHatasi(m.id)}
+                        onSlotSec={onSlotSec}
+                      />
+                    </div>
+                  )}
+
+                  {foto7Slot && foto7Slot.gosterilsinMi && (
+                    <div className="min-ed-kanva-kapanis-foto">
+                      <SablonMedyaSlotu
+                        slot={foto7Slot.slot}
+                        medya={foto7Slot.medya}
+                        dil={dil}
+                        eksikSlotlariGoster={eksikSlotlariGoster}
+                        metin={metin}
+                        className="min-ed-kanva-medya-cerceve min-ed-kanva-foto-cerceve"
+                        gorselSinifi="min-ed-kanva-foto-img"
+                        onGorselHatasi={(_, m) => m?.id && onGorselHatasi(m.id)}
+                        onSlotSec={onSlotSec}
+                      />
+                    </div>
+                  )}
+                </div>
+              </section>
+            )}
+
+            {/* BÖLÜM G — Alt İmza (SENİ SEVEN + Hazırlayan Adı) */}
+            <footer className="min-ed-kanva-footer">
+              <span className="min-ed-kanva-seni-seven">
+                {kanvaMetin.seniSeven}
+              </span>
+              {hazirlayanSlot && (
+                <SablonMetinSlotu
+                  slot={hazirlayanSlot.slot}
+                  deger={hazirlayanSlot.metinDegeri}
+                  dil={dil}
+                  eksikSlotlariGoster={eksikSlotlariGoster}
+                  as="span"
+                  className="min-ed-kanva-footer-yazar"
+                  onSlotSec={onSlotSec}
+                />
+              )}
+            </footer>
+          </div>
+        </div>
+      </article>
+    );
+  }
 
   if (sablon) {
     const { siraliSlotlar, slotHaritasi } = sablonSlotGorunumleriniHazirla({

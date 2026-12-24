@@ -8,7 +8,7 @@ import {
   useState,
 } from 'react';
 import { olusturmaOzelGunleri } from '../veri/olusturmaVerisi';
-import { tasarimTemalariVerisi } from '../veri/tasarimTemalariVerisi';
+import { aktifSecilebilirTemaMi } from '../veri/tasarimTemalariVerisi';
 import {
   medyaKadrajGuncelle,
   medyaKaydiSil,
@@ -62,9 +62,7 @@ function baslangicDepoVerisiniOku() {
       ? ayristirilan.ozelGun
       : null;
 
-    const gecerliTema = tasarimTemalariVerisi.some(
-      (t) => t.anahtar === ayristirilan?.tasarimTemasi
-    )
+    const gecerliTema = aktifSecilebilirTemaMi(ayristirilan?.tasarimTemasi)
       ? ayristirilan.tasarimTemasi
       : null;
 
@@ -816,13 +814,23 @@ export function OlusturmaSaglayici({ children }) {
     taslakBellekVeDepoyuTemizle();
   }, [taslakBellekVeDepoyuTemizle]);
 
+  const tasarimTemasiSec = useCallback((yeniTema) => {
+    if (!yeniTema) {
+      setTasarimTemasi(null);
+      return;
+    }
+    if (aktifSecilebilirTemaMi(yeniTema)) {
+      setTasarimTemasi(yeniTema);
+    }
+  }, []);
+
   return (
     <OlusturmaBaglami.Provider
       value={{
         ozelGun,
         setOzelGun,
         tasarimTemasi,
-        setTasarimTemasi,
+        setTasarimTemasi: tasarimTemasiSec,
         aktifSablon,
         sablonEksikleri,
         slotMetinleri,
