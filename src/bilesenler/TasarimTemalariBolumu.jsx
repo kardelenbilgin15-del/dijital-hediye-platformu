@@ -1,13 +1,15 @@
 import { Link } from 'react-router-dom';
 import { useDil } from '../baglam/DilBaglami';
 import { aktifTasarimTemalari } from '../veri/tasarimTemalariVerisi';
+import { TemaVitrinMinyatur } from './TemaVitrinMinyatur';
 import './TasarimTemalariBolumu.css';
 
 /**
- * Altı özgün dijital hediye temasını görsel minyatür ön izlemelerle sunan bölüm.
+ * Aktif dört dijital hediye temasını görsel minyatür önizlemelerle sunan bölüm.
  */
 export function TasarimTemalariBolumu() {
   const { ceviri } = useDil();
+  const varsayilanGun = ceviri.olusturAkisi.ozelGunAdimi.kategoriler.dogumGunu;
 
   return (
     <section
@@ -30,43 +32,33 @@ export function TasarimTemalariBolumu() {
 
             return (
               <article key={tema.anahtar} className="tema-karti">
-                <div
-                  className={`tema-vitrin ${tema.yaziTipiSinifi}`}
-                  style={{
-                    backgroundColor: tema.zeminRengi,
-                    borderColor: tema.cerceveRengi,
-                    color: tema.metinRengi,
-                  }}
-                >
-                  <div className="tema-vitrin-ust">
-                    <span
-                      className="tema-vitrin-cizgi"
-                      style={{ backgroundColor: tema.vurguRengi }}
-                    />
-                    <div className="tema-palet-noktalari" aria-hidden="true">
-                      {tema.palet.map((renk) => (
-                        <span
-                          key={renk}
-                          className="tema-palet-nokta"
-                          style={{
-                            backgroundColor: renk,
-                            borderColor: tema.cerceveRengi,
-                          }}
-                        />
-                      ))}
-                    </div>
-                  </div>
-
-                  <p className="tema-vitrin-baslik">{ceviri.tasarimTemalari.ornekBaslik}</p>
-                  <p className="tema-vitrin-alt" style={{ color: tema.vurguRengi }}>
-                    {ceviri.tasarimTemalari.ornekAltMetin}
-                  </p>
+                <div className="tema-vitrin-cerceve">
+                  <TemaVitrinMinyatur
+                    tema={tema}
+                    gunMetni={varsayilanGun}
+                    temaMetni={temaMetni}
+                    boyut="vitrin"
+                  />
                 </div>
 
                 <div className="tema-govde">
                   <div className="tema-baslik-satir">
                     <h3 className="tema-ad">{temaMetni.ad}</h3>
-                    <span className="tema-renk-etiket">{temaMetni.renkEtiketi}</span>
+                    <div className="tema-renk-grubu">
+                      <div className="tema-palet-noktalari" aria-hidden="true">
+                        {tema.palet.map((renk) => (
+                          <span
+                            key={renk}
+                            className="tema-palet-nokta"
+                            style={{
+                              backgroundColor: renk,
+                              borderColor: tema.cerceveRengi,
+                            }}
+                          />
+                        ))}
+                      </div>
+                      <span className="tema-renk-etiket">{temaMetni.renkEtiketi}</span>
+                    </div>
                   </div>
                   <p className="tema-tanim">{temaMetni.tanim}</p>
                   <Link

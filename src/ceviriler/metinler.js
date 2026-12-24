@@ -100,6 +100,21 @@ export const metinler = {
           kisaNot: 'Kahkahaları, yolculukları ve paylaşılan yılları ölümsüzleştirin.',
           ornekMektup: '“Mesafe ne olursa olsun, kaldığımız yerden devam edebildiğimiz için şanslıyım.”',
         },
+        mezuniyet: {
+          ad: 'Mezuniyet',
+          kisaNot: 'Emekle tamamlanan bir dönemi ve yeni başlangıcı ölümsüzleştirin.',
+          ornekMektup: '“Sabırla emek verdiğin her günün ardından, önündeki tüm yolların açık olmasını dilerim.”',
+        },
+        yeniIsBasari: {
+          ad: 'Yeni İş / Başarı',
+          kisaNot: 'Gurur duyduğunuz bir dönüm noktasını zarif bir tebrikle taçlandırın.',
+          ornekMektup: '“Attığın bu yeni adımın sana ilham, huzur ve hak ettiğin tüm güzellikleri getirmesini dilerim.”',
+        },
+        tesekkur: {
+          ad: 'Teşekkür',
+          kisaNot: 'İçten bir minnettarlığı kalıcı ve anlamlı bir hatıraya dönüştürün.',
+          ornekMektup: '“Varlığınla ve inceliğinle hayatıma kattığın her değer için içtenlikle teşekkür ederim.”',
+        },
         sanaOzel: {
           ad: 'Sana Özel',
           kisaNot: 'Hiçbir takvim gününe bağlı olmayan, içten gelen bir teşekkür ya da sürpriz.',
@@ -142,9 +157,9 @@ export const metinler = {
           renkEtiketi: 'Keten & Mürekkep',
         },
         eglenceli: {
-          ad: 'Eğlenceli',
-          tanim: 'Sıcak ritim, samimi not kartları ve içten tebessüm uyandıran denge.',
-          renkEtiketi: 'Sıcak Kum & Yumuşak Mercan',
+          ad: 'Enerjik Editorial',
+          tanim: 'Cesur moda dergisi tipografisi, canlı turuncu ve pembe bloklarla dinamik yüksek kontrast.',
+          renkEtiketi: 'Leylak, Pembe & Parlak Turuncu',
         },
       },
     },
@@ -172,7 +187,7 @@ export const metinler = {
         cokFazlaDeneme:
           'Çok fazla hatalı deneme yapıldı. Güvenlik nedeniyle bir süre sonra tekrar deneyin.',
         backendHazirDegil:
-          'Sunucu doğrulama servisi (Supabase Edge Function: site-erisim) henüz aktif edilmemiş. Kurulum tamamlandığında gerçek şifre doğrulaması çalışacaktır.',
+          'Doğrulama servisine şu anda ulaşılamıyor. Lütfen kısa bir süre sonra tekrar deneyin.',
         agHatasi: 'Bağlantı kurulamadı. Lütfen internet bağlantınızı kontrol edin.',
         GECERSIZ_ERISIM: 'Site kodu veya şifre hatalı.',
         COK_FAZLA_DENEME:
@@ -180,9 +195,9 @@ export const metinler = {
         MEDYA_ERISIM_HATASI:
           'Medya dosyalarına geçici erişim bağlantısı oluşturulurken bir hata oluştu. Lütfen tekrar deneyin.',
         BACKEND_HAZIR_DEGIL:
-          'Sunucu doğrulama servisi (Supabase Edge Function: site-erisim) henüz aktif edilmemiş. Kurulum tamamlandığında gerçek şifre doğrulaması çalışacaktır.',
+          'Doğrulama servisine şu anda ulaşılamıyor. Lütfen kısa bir süre sonra tekrar deneyin.',
         YAPILANDIRMA_EKSIK:
-          'Supabase bağlantı bilgileri (.env.local) eksik. Lütfen yapılandırmayı kontrol edin.',
+          'Servis bağlantısı şu anda kurulamıyor. Lütfen sayfayı yenileyip tekrar deneyin.',
         AG_HATASI: 'Bağlantı kurulamadı. Lütfen internet bağlantınızı kontrol edin.',
         SUNUCU_YAPILANDIRMA_HATASI:
           'Sunucu yapılandırması eksik olduğu için doğrulama tamamlanamadı.',
@@ -331,7 +346,7 @@ export const metinler = {
           romantik: 'Cormorant Garamond · İnce Serif',
           glamour: 'Playfair Display · Kontrastlı Serif',
           editorial: 'Cormorant & Lora · Dergi Mizanpajı',
-          eglenceli: 'Jakarta Sans & Lora · Sıcak Ritim',
+          eglenceli: 'Playfair Display & Jakarta Sans · Pop Editoryal',
         },
       },
       ozetAdimi: {
@@ -352,7 +367,7 @@ export const metinler = {
       etiket: 'Adım 03 · Kişisel İçerik',
       baslik: 'Hediyeni kendi anılarınla doldur.',
       aciklama:
-        'Tüm alanlar isteğe bağlıdır. Yazdığın sözler, eklediğin fotoğraflar ve videolar sağdaki canlı önizlemeye anında yansır.',
+        'Seçtiğin şablonun gerektirdiği tüm metin, fotoğraf ve video alanlarını eksiksiz doldur. Eklediğin içerikler sağdaki canlı önizlemeye anında yansır.',
       seciliGunEtiketi: 'Özel Gün',
       seciliTemaEtiketi: 'Tema',
       mobilSekmeler: {
@@ -1024,7 +1039,7 @@ export const metinler = {
       uyariCokUzun: 'Şifre en fazla 128 karakter uzunluğunda olabilir.',
       uyariEslesmiyor: 'Girdiğin iki şifre birbiriyle eşleşmiyor.',
       hazirBildirimi:
-        'Şifren doğrulandı ve yalnızca bu oturum belleğinde hazırlandı; yayınlama adımı bir sonraki aşamada bağlanacaktır.',
+        'Şifren doğrulandı ve yalnızca bu oturum belleğinde hazırlandı; yayınlama adımına geçebilirsin.',
       oncekiAdim: 'İçerik Düzenlemeye Dön',
       devamEt: 'Yayınlama Ekranına Geç',
     },
@@ -1071,9 +1086,9 @@ export const metinler = {
       },
       hatalar: {
         BACKEND_HAZIR_DEGIL:
-          'Sunucu yayınlama servisi (Supabase Edge Function: site-yayinla) henüz kurulmamış. Supabase SQL ve Edge Function kurulumunu tamamladığında yayınlama aktif olacaktır.',
+          'Yayınlama servisine şu anda ulaşılamıyor. Lütfen kısa bir süre sonra tekrar deneyin.',
         YAPILANDIRMA_EKSIK:
-          'Supabase bağlantı bilgileri (.env.local) eksik. Lütfen yapılandırmayı kontrol edin.',
+          'Servis bağlantısı şu anda kurulamıyor. Lütfen sayfayı yenileyip tekrar deneyin.',
         TOPLAM_BOYUT_ASIMI:
           'Toplam medya boyutu site başına izin verilen 120 MB sınırını aşıyor. Lütfen bazı dosya boyutlarını küçültün.',
         DOSYA_SAYISI_ASIMI:
@@ -1319,6 +1334,21 @@ export const metinler = {
           kisaNot: 'Immortalize shared journeys, inside jokes, and years of closeness.',
           ornekMektup: '“No matter the distance, we are lucky to always pick up right where we left off.”',
         },
+        mezuniyet: {
+          ad: 'Graduation',
+          kisaNot: 'Immortalize a chapter built with dedication and the bright beginning ahead.',
+          ornekMektup: '“After every quiet day of dedication, may every road ahead open brightly before you.”',
+        },
+        yeniIsBasari: {
+          ad: 'New Job / Achievement',
+          kisaNot: 'Crown a proud milestone with a thoughtful, lasting celebration note.',
+          ornekMektup: '“May this new chapter bring you fulfillment, calm confidence, and everything you worked toward.”',
+        },
+        tesekkur: {
+          ad: 'Thank You',
+          kisaNot: 'Turn heartfelt gratitude into an enduring, meaningful keepsake.',
+          ornekMektup: '“For every quiet kindness and every moment you showed up, thank you from the heart.”',
+        },
         sanaOzel: {
           ad: 'Just For You',
           kisaNot: 'No calendar date required—an unprompted gesture of gratitude or affection.',
@@ -1361,9 +1391,9 @@ export const metinler = {
           renkEtiketi: 'Linen & Ink',
         },
         eglenceli: {
-          ad: 'Playful',
-          tanim: 'Warm pacing, candid note cards, and a light-hearted, genuine smile.',
-          renkEtiketi: 'Warm Sand & Soft Coral',
+          ad: 'Energetic Editorial',
+          tanim: 'Bold fashion-magazine typography layered over vibrant lilac, pink, and electric orange.',
+          renkEtiketi: 'Lilac, Pink & Electric Orange',
         },
       },
     },
@@ -1391,7 +1421,7 @@ export const metinler = {
         cokFazlaDeneme:
           'Too many failed attempts. Please wait a little while before trying again.',
         backendHazirDegil:
-          'The verification service (Supabase Edge Function: site-erisim) is not deployed yet. Real passphrase verification will work once backend setup is completed.',
+          'The verification service is temporarily unavailable. Please try again in a moment.',
         agHatasi: 'Network connection failed. Please check your internet connection.',
         GECERSIZ_ERISIM: 'Invalid site code or passphrase.',
         COK_FAZLA_DENEME:
@@ -1399,9 +1429,9 @@ export const metinler = {
         MEDYA_ERISIM_HATASI:
           'An error occurred while preparing temporary access links for media files. Please try again.',
         BACKEND_HAZIR_DEGIL:
-          'The verification service (Supabase Edge Function: site-erisim) is not deployed yet. Real passphrase verification will work once backend setup is completed.',
+          'The verification service is temporarily unavailable. Please try again in a moment.',
         YAPILANDIRMA_EKSIK:
-          'Supabase environment configuration (.env.local) is missing. Please check your setup.',
+          'The service connection is temporarily unavailable. Please refresh the page and try again.',
         AG_HATASI: 'Network connection failed. Please check your internet connection.',
         SUNUCU_YAPILANDIRMA_HATASI:
           'Verification could not be completed due to missing server configuration.',
@@ -1550,7 +1580,7 @@ export const metinler = {
           romantik: 'Cormorant Garamond · Fine Serif',
           glamour: 'Playfair Display · Evening Serif',
           editorial: 'Cormorant & Lora · Print Editorial',
-          eglenceli: 'Jakarta Sans & Lora · Warm Rhythm',
+          eglenceli: 'Playfair Display & Jakarta Sans · Pop Editorial',
         },
       },
       ozetAdimi: {
@@ -1571,7 +1601,7 @@ export const metinler = {
       etiket: 'Step 03 · Personal Content',
       baslik: 'Fill your gift with personal memories.',
       aciklama:
-        'Every field is optional. Your words, photographs, and videos update the live website preview immediately.',
+        'Complete all required text, photo, and video slots for your selected template before continuing. Your entries update the live preview immediately.',
       seciliGunEtiketi: 'Occasion',
       seciliTemaEtiketi: 'Theme',
       mobilSekmeler: {
@@ -2243,7 +2273,7 @@ export const metinler = {
       uyariCokUzun: 'Your passphrase can be at most 128 characters long.',
       uyariEslesmiyor: 'The two passphrases do not match.',
       hazirBildirimi:
-        'Your passphrase is validated and held in memory for this session only; the publish step will connect in the next phase.',
+        'Your passphrase is validated and held in memory for this session only; you can continue to the publish step.',
       oncekiAdim: 'Back to Content Editor',
       devamEt: 'Continue to Publish',
     },
@@ -2290,9 +2320,9 @@ export const metinler = {
       },
       hatalar: {
         BACKEND_HAZIR_DEGIL:
-          'The publishing service (Supabase Edge Function: site-yayinla) is not deployed yet. Publishing will become active once the Supabase SQL & Edge Functions setup is completed.',
+          'The publishing service is temporarily unavailable. Please try again in a moment.',
         YAPILANDIRMA_EKSIK:
-          'Supabase environment configuration (.env.local) is missing. Please check your setup.',
+          'The service connection is temporarily unavailable. Please refresh the page and try again.',
         TOPLAM_BOYUT_ASIMI:
           'Total media size exceeds the 120 MB per-site limit. Please remove or resize some files.',
         DOSYA_SAYISI_ASIMI:

@@ -51,6 +51,18 @@
   border-bottom: 1px solid;
 }
 
+.canli-ust-cubuk .maket-noktalar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.canli-ust-cubuk .maket-noktalar span {
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 999px;
+}
+
 .canli-site-etiket {
   font-size: 0.68rem;
   letter-spacing: 0.1em;

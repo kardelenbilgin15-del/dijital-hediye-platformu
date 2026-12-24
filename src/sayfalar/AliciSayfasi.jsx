@@ -55,15 +55,27 @@ export function AliciSayfasi() {
 
   useEffect(() => {
     if (gecerliAcilanVeri) {
-      const ozelBaslik =
-        (gecerliAcilanVeri.slotMetinleri?.recipient_name || '').trim() ||
-        gecerliAcilanVeri.kisiselBilgiler.siteBasligi.trim();
-      document.title = ozelBaslik || metin.sayfaBasligiAcik;
+      const gunBilgi =
+        ceviri.olusturAkisi.ozelGunAdimi.kategoriler[gecerliAcilanVeri.ozelGun];
+      const temaBilgi =
+        ceviri.tasarimTemalari.ogeler[gecerliAcilanVeri.tasarimTemasi];
+      const ozelBaslik = gecerliAcilanVeri.kisiselBilgiler.siteBasligi.trim();
+      const sablonBasligi =
+        gunBilgi?.ad && temaBilgi?.ad
+          ? `${gunBilgi.ad} · ${temaBilgi.ad}`
+          : gunBilgi?.ad || '';
+      document.title = ozelBaslik || sablonBasligi || metin.sayfaBasligiAcik;
     } else {
       document.title = metin.sayfaBasligi;
     }
     window.scrollTo(0, 0);
-  }, [gecerliAcilanVeri, metin.sayfaBasligi, metin.sayfaBasligiAcik]);
+  }, [
+    gecerliAcilanVeri,
+    ceviri.olusturAkisi.ozelGunAdimi.kategoriler,
+    ceviri.tasarimTemalari.ogeler,
+    metin.sayfaBasligi,
+    metin.sayfaBasligiAcik,
+  ]);
 
   const erisimBasarili = (veri) => {
     geciciAliciVerisiTemizle();

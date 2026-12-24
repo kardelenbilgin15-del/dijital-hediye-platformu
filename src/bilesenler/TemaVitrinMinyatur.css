@@ -1,0 +1,417 @@
+.tv-min {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+.tv-min-vitrin {
+  height: 11.75rem;
+}
+
+.tv-min-kart {
+  height: 10.25rem;
+}
+
+.tv-min-buyuk {
+  height: clamp(14.5rem, 26vw, 18.5rem);
+}
+
+/* ── Minimalist Canva Minyatürü ── */
+.tv-min-minimalist {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.9rem 1rem;
+  background-color: #ffffff;
+  color: #111111;
+  border: 1px solid #d9d6cf;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.tv-min-min-ust {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.tv-min-min-marka {
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: #111111;
+}
+
+.tv-min-min-cizgi {
+  flex: 1;
+  height: 1px;
+  background-color: #111111;
+}
+
+.tv-min-min-govde {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: end;
+  gap: 0.8rem;
+}
+
+.tv-min-min-sol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.tv-min-min-etiket {
+  font-size: 0.54rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #666666;
+}
+
+.tv-min-min-baslik {
+  margin: 0;
+  font-weight: 300;
+  font-size: clamp(0.95rem, 1.5vw, 1.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: #111111;
+}
+
+.tv-min-buyuk .tv-min-min-baslik {
+  font-size: clamp(1.3rem, 2.3vw, 1.85rem);
+}
+
+.tv-min-min-fotolar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.tv-min-min-kare {
+  display: block;
+  aspect-ratio: 3 / 4;
+  background-color: #efefef;
+  border: 1px solid #d7d7d7;
+}
+
+.tv-min-min-kare.ikincil {
+  background-color: #dedede;
+}
+
+/* ── Vintage Barok Minyatürü ── */
+.tv-min-vintage {
+  display: flex;
+  flex-direction: column;
+  background-color: #4b0910;
+  background-image:
+    linear-gradient(180deg, rgba(28, 5, 9, 0.25) 0%, rgba(28, 5, 9, 0.38) 100%),
+    var(--tv-damask-url);
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(196, 158, 86, 0.45);
+}
+
+.tv-min-vin-serit {
+  height: 0.55rem;
+  width: 100%;
+  background-color: #290409;
+  border-bottom: 1px solid rgba(214, 174, 88, 0.35);
+}
+
+.tv-min-vin-izgara {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  min-height: 0;
+}
+
+.tv-min-vin-sol {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.65rem 0.75rem 0.85rem;
+  background-color: rgba(227, 196, 193, 0.92);
+}
+
+.tv-min-vin-tarih-kutu {
+  align-self: center;
+  width: 3.1rem;
+  aspect-ratio: 665 / 440;
+  position: relative;
+}
+
+.tv-min-buyuk .tv-min-vin-tarih-kutu {
+  width: 4.5rem;
+}
+
+.tv-min-vin-tarih-arka {
+  position: absolute;
+  inset: 19% 14% 18% 14%;
+  z-index: 1;
+  background-color: #4b0910;
+}
+
+.tv-min-vin-tarih-img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.tv-min-vin-baslik {
+  margin: 0;
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.12rem, 1.8vw, 1.45rem);
+  line-height: 0.96;
+  color: #4b0910;
+}
+
+.tv-min-buyuk .tv-min-vin-baslik {
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+}
+
+.tv-min-vin-sag {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem;
+  background-color: rgba(36, 6, 12, 0.76);
+}
+
+.tv-min-vin-cerceve {
+  position: relative;
+  width: min(86%, 5.6rem);
+  aspect-ratio: 1 / 1;
+}
+
+.tv-min-buyuk .tv-min-vin-cerceve {
+  width: min(82%, 8.8rem);
+}
+
+.tv-min-vin-ic-alan {
+  position: absolute;
+  inset: 16%;
+  background-color: #5b252b;
+}
+
+.tv-min-vin-cerceve-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* ── Romantik Mektup Minyatürü ── */
+.tv-min-romantik {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 0.9rem;
+  background-color: #fbf7f2;
+  background-image:
+    linear-gradient(180deg, rgba(251, 247, 242, 0.28), rgba(251, 247, 242, 0.28)),
+    var(--tv-rom-bg-url);
+  background-size: cover;
+  background-position: center;
+  border: 1px solid #e6d4d0;
+}
+
+.tv-min-rom-sahne {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.tv-min-rom-zarf-kutu {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 100%;
+}
+
+.tv-min-rom-zarf-img {
+  display: block;
+  width: min(100%, 10.75rem);
+  max-height: 9.25rem;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 16px rgba(58, 22, 26, 0.14));
+}
+
+.tv-min-buyuk .tv-min-rom-zarf-img {
+  width: min(100%, 16rem);
+  max-height: 14rem;
+}
+
+.tv-min-rom-zarf-yazi {
+  position: absolute;
+  top: 23%;
+  width: 58%;
+  transform: rotate(-7.5deg);
+  text-align: center;
+  font-family: 'Dancing Script', 'Cormorant Garamond', cursive;
+  font-weight: 600;
+  font-size: 0.85rem;
+  line-height: 1.05;
+  color: #4b0910;
+}
+
+.tv-min-buyuk .tv-min-rom-zarf-yazi {
+  font-size: 1.35rem;
+}
+
+.tv-min-rom-polaroid {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 5.4rem);
+  margin-inline: auto;
+  transform: rotate(3.5deg);
+  filter: drop-shadow(0 8px 14px rgba(42, 24, 18, 0.14));
+}
+
+.tv-min-buyuk .tv-min-rom-polaroid {
+  width: min(100%, 8.4rem);
+}
+
+.tv-min-rom-polaroid-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.tv-min-rom-polaroid-ic {
+  position: absolute;
+  z-index: 2;
+  left: 11.75%;
+  top: 9.95%;
+  width: 76.15%;
+  height: 64.65%;
+  transform: rotate(-6.14deg);
+  border-radius: 1.4%;
+  background-color: #f1e3df;
+}
+
+/* ── Enerjik Editorial Minyatürü ── */
+.tv-min-enerjik {
+  display: flex;
+  flex-direction: column;
+  background-color: #fff8e7;
+  border: 1px solid rgba(216, 67, 21, 0.35);
+}
+
+.tv-min-en-izgara {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  min-height: 0;
+}
+
+.tv-min-en-sol {
+  background-color: #ffc7da;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem;
+}
+
+.tv-min-en-foto-kart {
+  width: min(82%, 4.6rem);
+  aspect-ratio: 4 / 5;
+  background-color: #fff8e7;
+  border: 2px solid #d84315;
+}
+
+.tv-min-buyuk .tv-min-en-foto-kart {
+  width: min(76%, 7.4rem);
+}
+
+.tv-min-en-sag {
+  background-color: #d7b4e8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.tv-min-en-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background-color: #ffd54f;
+  color: #1f1215;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.tv-min-en-baslik {
+  margin: 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  font-weight: 700;
+  line-height: 1.02;
+  color: #d84315;
+}
+
+.tv-min-buyuk .tv-min-en-baslik {
+  font-size: clamp(1.5rem, 2.7vw, 2.15rem);
+}
+
+.tv-min-en-baslik em {
+  color: #c2185b;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.tv-min-en-bant {
+  background-color: #ff6b00;
+  color: #ffffff;
+  padding: 0.34rem 0.75rem;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Arşivlenen Tema Yedek Görünümü ── */
+.tv-min-varsayilan {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+  border: 1px solid;
+}
+
+.tv-min-var-etiket {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tv-min-var-baslik {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.15;
+}

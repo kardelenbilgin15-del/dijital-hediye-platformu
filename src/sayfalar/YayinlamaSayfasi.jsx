@@ -90,15 +90,7 @@ export function YayinlamaSayfasi() {
   }, [metin.sayfaBasligi]);
 
   useEffect(() => {
-    const { fotografSayisi: ozetFotoSayisi, videoSayisi: ozetVideoSayisi } =
-    ozetMedyaSayilariniHesapla({
-      sablon: aktifSablon,
-      slotMedyalari,
-      fotograflar,
-      videolar,
-    });
-
-  return () => {
+    return () => {
       if (kopyaZamanlayiciRef.current) {
         clearTimeout(kopyaZamanlayiciRef.current);
       }
@@ -183,9 +175,7 @@ export function YayinlamaSayfasi() {
       });
 
       const basariVerisi = yayinBasariVerisiOlustur(sonuc, {
-        siteBasligi:
-          (slotMetinleri?.recipient_name || '').trim() ||
-          kisiselBilgiler.siteBasligi,
+        siteBasligi: kisiselBilgiler.siteBasligi,
         gunAdi: gunMetni?.ad,
       });
       if (!basariVerisi) {

@@ -145,6 +145,7 @@ export function SablonMedyaSlotu({
           src={cozulen.medya.onizlemeUrl}
           kadraj={cozulen.medya.kadraj || null}
           sabitOran={slot.hedefOran || null}
+          className={gorselSinifi}
           metin={metin}
           onYuklemeHatasi={() => onVideoHatasi?.(slot.slotId, cozulen.medya)}
         />

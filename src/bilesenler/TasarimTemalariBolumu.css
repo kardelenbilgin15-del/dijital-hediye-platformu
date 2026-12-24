@@ -8,7 +8,7 @@
 
 .temalar-izgara {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem;
 }
 
@@ -27,32 +27,14 @@
   transform: translateY(-2px);
 }
 
-.tema-vitrin {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 10.5rem;
-  padding: 1.25rem;
-  border: 1px solid;
-  border-radius: 1px;
-}
-
-.tema-vitrin-ust {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1.75rem;
-}
-
-.tema-vitrin-cizgi {
-  width: 2rem;
-  height: 1px;
+.tema-vitrin-cerceve {
+  width: 100%;
 }
 
 .tema-palet-noktalari {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.28rem;
 }
 
 .tema-palet-nokta {
@@ -62,49 +44,11 @@
   border: 1px solid;
 }
 
-.tema-vitrin-baslik {
-  margin: 0;
-  font-size: 1.5rem;
-  line-height: 1.2;
-}
-
-.tema-vitrin-alt {
-  margin: 0.35rem 0 0;
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-}
-
-/* Tema bazlı tipografi karakterleri */
-.tema-yazi-duz .tema-vitrin-baslik {
-  font-family: var(--yazi-duz);
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-
-.tema-yazi-serif .tema-vitrin-baslik {
-  font-family: var(--yazi-serif);
-  font-weight: 500;
-}
-
-.tema-yazi-serif-italik .tema-vitrin-baslik {
-  font-family: var(--yazi-serif);
-  font-style: italic;
-  font-weight: 500;
-}
-
-.tema-yazi-editorial .tema-vitrin-baslik {
-  font-family: var(--yazi-serif);
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  font-size: 1.2rem;
-}
-
-.tema-yazi-duz-yumusak .tema-vitrin-baslik {
-  font-family: var(--yazi-duz);
-  font-size: 1.28rem;
-  font-weight: 600;
+.tema-renk-grubu {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .tema-govde {

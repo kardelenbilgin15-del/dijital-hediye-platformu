@@ -5,7 +5,7 @@ import { ozelGunlerVerisi } from '../veri/ozelGunlerVerisi';
 import './OzelGunlerBolumu.css';
 
 /**
- * Yedi farklı özel günü etkileşimli örnek mektup ön izlemesiyle sunan bölüm.
+ * On farklı özel günü etkileşimli örnek mektup ön izlemesiyle sunan bölüm.
  */
 export function OzelGunlerBolumu() {
   const { ceviri } = useDil();

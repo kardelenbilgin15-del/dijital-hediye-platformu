@@ -25,7 +25,7 @@
   align-items: center;
   gap: 1rem;
   width: 100%;
-  padding: 1.15rem 1rem;
+  padding: 0.92rem 1rem;
   border: 0;
   border-bottom: 1px solid var(--renk-sinir);
   background-color: transparent;
@@ -71,6 +71,8 @@
 }
 
 .ozel-gun-onizleme {
+  position: sticky;
+  top: 5.75rem;
   padding: clamp(1.75rem, 3.5vw, 2.5rem);
   background-color: var(--renk-fildisi);
   border: 1px solid var(--renk-sinir);

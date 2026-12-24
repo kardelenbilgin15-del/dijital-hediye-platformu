@@ -30,13 +30,19 @@ export function SonOnizlemeSayfasi() {
   const metin = ceviri.sonOnizleme;
   const sablonFormMetni = ceviri.icerikAkisi.sablonFormu;
 
+  const temaMetni = ceviri.tasarimTemalari.ogeler[tasarimTemasi];
+  const gunMetni = ceviri.olusturAkisi.ozelGunAdimi.kategoriler[ozelGun];
+  const eksikVarMi = !sablonEksikleri.tamamMi;
+
   useEffect(() => {
-    const ozelBaslik =
-      (slotMetinleri?.recipient_name || '').trim() ||
-      kisiselBilgiler.siteBasligi.trim();
-    document.title = ozelBaslik || metin.sayfaBasligi;
+    const ozelBaslik = kisiselBilgiler.siteBasligi.trim();
+    const varsayilanBaslik =
+      gunMetni?.ad && temaMetni?.ad
+        ? `${gunMetni.ad} · ${temaMetni.ad}`
+        : metin.sayfaBasligi;
+    document.title = ozelBaslik || varsayilanBaslik;
     window.scrollTo(0, 0);
-  }, [slotMetinleri, kisiselBilgiler.siteBasligi, metin.sayfaBasligi]);
+  }, [kisiselBilgiler.siteBasligi, gunMetni?.ad, temaMetni?.ad, metin.sayfaBasligi]);
 
   if (yayinlananSite) {
     return <Navigate to="/olustur/yayinla" replace />;
@@ -45,10 +51,6 @@ export function SonOnizlemeSayfasi() {
   if (!ozelGun || !tasarimTemasi || !aktifSablon) {
     return <Navigate to="/olustur" replace />;
   }
-
-  const temaMetni = ceviri.tasarimTemalari.ogeler[tasarimTemasi];
-  const gunMetni = ceviri.olusturAkisi.ozelGunAdimi.kategoriler[ozelGun];
-  const eksikVarMi = !sablonEksikleri.tamamMi;
 
   return (
     <div className="son-onizleme-sayfa">

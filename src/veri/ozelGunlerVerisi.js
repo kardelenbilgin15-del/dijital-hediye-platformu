@@ -34,8 +34,23 @@ export const ozelGunlerVerisi = [
     vurguRengi: '#8E8477',
   },
   {
-    anahtar: 'sanaOzel',
+    anahtar: 'mezuniyet',
     sira: '07',
+    vurguRengi: '#7E7267',
+  },
+  {
+    anahtar: 'yeniIsBasari',
+    sira: '08',
+    vurguRengi: '#8D7A68',
+  },
+  {
+    anahtar: 'tesekkur',
+    sira: '09',
+    vurguRengi: '#A3867C',
+  },
+  {
+    anahtar: 'sanaOzel',
+    sira: '10',
     vurguRengi: '#9D726E',
   },
 ];
