@@ -7,7 +7,7 @@ import './RomanticEditorialSite.css';
 
 export const ROMANTIK_GORSEL_YOLLARI = Object.freeze({
   arkaplan: encodeURI(publicVarlikYolu('images/romantik/arkaplan 65 saydamlıkla kullandım.jpeg')),
-  mektupZarf: encodeURI(publicVarlikYolu('images/romantik/giris\u0327 yazısı yazılacak mektup.png')),
+  mektupZarf: encodeURI(publicVarlikYolu('images/romantik/giriş yazısı yazılacak mektup.png')),
   kartpostalVideo: encodeURI(publicVarlikYolu('images/romantik/kartpostal video konulacak.png')),
   cerceveSol: encodeURI(publicVarlikYolu('images/romantik/cercevesoldakullanılacak.png')),
   cerceveSag: encodeURI(publicVarlikYolu('images/romantik/cercevesagdakullanılacak.png')),

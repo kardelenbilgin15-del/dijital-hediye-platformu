@@ -288,7 +288,7 @@ test('Faz 22 (4/6): 6 gercek gorsel dosyasi diskte mevcuttur ve 5 bolumlu Polaro
 
   const beklenenVarliklar = [
     'arkaplan 65 saydamlıkla kullandım.jpeg',
-    'giris\u0327 yazısı yazılacak mektup.png',
+    'giriş yazısı yazılacak mektup.png',
     'kartpostal video konulacak.png',
     'cercevesoldakullanılacak.png',
     'cercevesagdakullanılacak.png',
@@ -302,9 +302,8 @@ test('Faz 22 (4/6): 6 gercek gorsel dosyasi diskte mevcuttur ve 5 bolumlu Polaro
       fs.existsSync(path.join(dir, dosyaAdi)),
       `Romantik varlik bulunamadi: ${dosyaAdi}`
     );
-    const jsxAnahtari = dosyaAdi.replace('\u0327', '\\u0327');
     assert.ok(
-      jsx.includes(dosyaAdi) || jsx.includes(jsxAnahtari),
+      jsx.includes(dosyaAdi),
       `RomanticEditorialSite.jsx icinde eksik varlik yolu: ${dosyaAdi}`
     );
   }
