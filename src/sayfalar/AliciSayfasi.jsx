@@ -2,6 +2,16 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useDil } from '../baglam/DilBaglami';
 import { AliciErisimFormu } from '../bilesenler/erisim/AliciErisimFormu';
+import { AnnelereGunuCicekToreni } from '../bilesenler/erisim/AnnelereGunuCicekToreni';
+import { ArkadaslikAnilarToreni } from '../bilesenler/erisim/ArkadaslikAnilarToreni';
+import { BabalarGunuIzToreni } from '../bilesenler/erisim/BabalarGunuIzToreni';
+import { DogumGunuPastaToreni } from '../bilesenler/erisim/DogumGunuPastaToreni';
+import { MezuniyetAgacToreni } from '../bilesenler/erisim/MezuniyetAgacToreni';
+import { SanaOzelEvrenToreni } from '../bilesenler/erisim/SanaOzelEvrenToreni';
+import { SevgililerGunuKalpToreni } from '../bilesenler/erisim/SevgililerGunuKalpToreni';
+import { TesekkurNotToreni } from '../bilesenler/erisim/TesekkurNotToreni';
+import { YeniIsBasariYildizToreni } from '../bilesenler/erisim/YeniIsBasariYildizToreni';
+import { YildonumuMektupToreni } from '../bilesenler/erisim/YildonumuMektupToreni';
 import { KisiselWebSitesi } from '../bilesenler/onizleme/KisiselWebSitesi';
 import {
   aliciSablonunuCoz,
@@ -9,6 +19,9 @@ import {
   geciciAliciVerisiTemizle,
   hediyeYoluOlustur,
 } from '../veri/aliciErisimYardimcilari';
+import { dogumGunuToreniGerekliMi } from '../veri/dogumGunuToreniVerisi';
+import { faz35ToreniTipiGetir } from '../veri/faz35TorenleriVerisi';
+import { girisToreniTipiGetir } from '../veri/girisTorenleriVerisi';
 import { siteKoduBicimle } from '../veri/yayinlamaServisi';
 import './AliciSayfasi.css';
 
@@ -27,6 +40,7 @@ export function AliciSayfasi() {
   const [acilanVeri, setAcilanVeri] = useState(() =>
     geciciAliciVerisiOku(aktifParamKodu)
   );
+  const [torenTamamlandi, setTorenTamamlandi] = useState(false);
 
   // Ana sayfadan tek seferlik bellek içi aktarım tüketildikten sonra tamponu temizle.
   useEffect(() => {
@@ -37,6 +51,7 @@ export function AliciSayfasi() {
   }, []);
 
   useEffect(() => {
+    setTorenTamamlandi(false);
     setAcilanVeri((onceki) => {
       if (onceki && (!aktifParamKodu || onceki.siteKodu === aktifParamKodu)) {
         return onceki;
@@ -79,6 +94,7 @@ export function AliciSayfasi() {
 
   const erisimBasarili = (veri) => {
     geciciAliciVerisiTemizle();
+    setTorenTamamlandi(false);
     setAcilanVeri(veri);
     if (veri?.siteKodu && veri.siteKodu !== aktifParamKodu) {
       yonlendir(hediyeYoluOlustur(veri.siteKodu), { replace: true });
@@ -87,6 +103,7 @@ export function AliciSayfasi() {
 
   const sayfayiKilitle = () => {
     geciciAliciVerisiTemizle();
+    setTorenTamamlandi(false);
     setAcilanVeri(null);
   };
 
@@ -119,6 +136,126 @@ export function AliciSayfasi() {
   );
 
   if (gecerliAcilanVeri) {
+    const torenGosterilsinMi =
+      dogumGunuToreniGerekliMi(gecerliAcilanVeri) && !torenTamamlandi;
+
+    if (torenGosterilsinMi) {
+      return (
+        <DogumGunuPastaToreni
+          tasarimTemasi={gecerliAcilanVeri.tasarimTemasi}
+          ceviriTorenMetni={metin.dogumGunuToreni}
+          onTamamla={() => setTorenTamamlandi(true)}
+        />
+      );
+    }
+
+    const faz34TorenTipi = !torenTamamlandi
+      ? girisToreniTipiGetir(gecerliAcilanVeri)
+      : null;
+
+    if (faz34TorenTipi === 'yildonumu') {
+      return (
+        <YildonumuMektupToreni
+          tasarimTemasi={gecerliAcilanVeri.tasarimTemasi}
+          ceviriTorenMetni={metin.yildonumuToreni}
+          atlaMetni={metin.atlaButonu}
+          onTamamla={() => setTorenTamamlandi(true)}
+        />
+      );
+    }
+
+    if (faz34TorenTipi === 'sevgililerGunu') {
+      return (
+        <SevgililerGunuKalpToreni
+          tasarimTemasi={gecerliAcilanVeri.tasarimTemasi}
+          ceviriTorenMetni={metin.sevgililerGunuToreni}
+          atlaMetni={metin.atlaButonu}
+          onTamamla={() => setTorenTamamlandi(true)}
+        />
+      );
+    }
+
+    if (faz34TorenTipi === 'annelerGunu') {
+      return (
+        <AnnelereGunuCicekToreni
+          tasarimTemasi={gecerliAcilanVeri.tasarimTemasi}
+          ceviriTorenMetni={metin.annelerGunuToreni}
+          atlaMetni={metin.atlaButonu}
+          onTamamla={() => setTorenTamamlandi(true)}
+        />
+      );
+    }
+
+    const faz35TorenTipi = !torenTamamlandi
+      ? faz35ToreniTipiGetir(gecerliAcilanVeri)
+      : null;
+
+    if (faz35TorenTipi === 'babalarGunu') {
+      return (
+        <BabalarGunuIzToreni
+          tasarimTemasi={gecerliAcilanVeri.tasarimTemasi}
+          ceviriTorenMetni={metin.babalarGunuToreni}
+          atlaMetni={metin.atlaButonu}
+          onTamamla={() => setTorenTamamlandi(true)}
+        />
+      );
+    }
+
+    if (faz35TorenTipi === 'arkadaslik') {
+      return (
+        <ArkadaslikAnilarToreni
+          tasarimTemasi={gecerliAcilanVeri.tasarimTemasi}
+          ceviriTorenMetni={metin.arkadaslikToreni}
+          atlaMetni={metin.atlaButonu}
+          onTamamla={() => setTorenTamamlandi(true)}
+        />
+      );
+    }
+
+    if (faz35TorenTipi === 'mezuniyet') {
+      return (
+        <MezuniyetAgacToreni
+          tasarimTemasi={gecerliAcilanVeri.tasarimTemasi}
+          ceviriTorenMetni={metin.mezuniyetToreni}
+          atlaMetni={metin.atlaButonu}
+          onTamamla={() => setTorenTamamlandi(true)}
+        />
+      );
+    }
+
+    if (faz35TorenTipi === 'yeniIsBasari') {
+      return (
+        <YeniIsBasariYildizToreni
+          tasarimTemasi={gecerliAcilanVeri.tasarimTemasi}
+          ceviriTorenMetni={metin.yeniIsBasariToreni}
+          atlaMetni={metin.atlaButonu}
+          onTamamla={() => setTorenTamamlandi(true)}
+        />
+      );
+    }
+
+    if (faz35TorenTipi === 'tesekkur') {
+      return (
+        <TesekkurNotToreni
+          tasarimTemasi={gecerliAcilanVeri.tasarimTemasi}
+          ceviriTorenMetni={metin.tesekkurToreni}
+          atlaMetni={metin.atlaButonu}
+          onTamamla={() => setTorenTamamlandi(true)}
+        />
+      );
+    }
+
+    if (faz35TorenTipi === 'sanaOzel') {
+      return (
+        <SanaOzelEvrenToreni
+          tasarimTemasi={gecerliAcilanVeri.tasarimTemasi}
+          ceviriTorenMetni={metin.sanaOzelToreni}
+          atlaMetni={metin.atlaButonu}
+          onTamamla={() => setTorenTamamlandi(true)}
+        />
+      );
+    }
+
     const {
       sablon: aliciSablon,
       slotMetinleri: aliciSlotMetinleri,
@@ -126,7 +263,15 @@ export function AliciSayfasi() {
     } = aliciSablonunuCoz(gecerliAcilanVeri);
 
     return (
-      <div className="alici-hediye-sayfa">
+      <div
+        className={`alici-hediye-sayfa ${
+          dogumGunuToreniGerekliMi(gecerliAcilanVeri) ||
+          Boolean(girisToreniTipiGetir(gecerliAcilanVeri)) ||
+          Boolean(faz35ToreniTipiGetir(gecerliAcilanVeri))
+            ? 'alici-toren-sonrasi-acilis'
+            : ''
+        }`.trim()}
+      >
         <header className="alici-ust-cubuk">
           <div className="alici-ust-cubuk-ic">
             <span className="alici-ust-etiket">{metin.etiket}</span>

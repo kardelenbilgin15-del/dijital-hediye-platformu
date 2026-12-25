@@ -832,9 +832,12 @@
 .vin-barok-bolum {
   position: relative;
   z-index: 1;
+  overflow: hidden;
 }
 
 .vin-barok-ic-konteyner {
+  position: relative;
+  z-index: 1;
   width: min(100%, 84rem);
   margin-inline: auto;
   padding-inline: clamp(1.25rem, 4.5vw, 4.5rem);
@@ -868,6 +871,7 @@
 
 .vin-barok-pudra-panel {
   position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -887,6 +891,8 @@
 }
 
 .vin-barok-pudra-ic {
+  position: relative;
+  z-index: 1;
   width: 100%;
   flex: 1;
   display: flex;
@@ -1283,6 +1289,7 @@
 
 .vin-barok-kapanis-manzara {
   position: relative;
+  z-index: 1;
   width: 100%;
   height: clamp(220px, 32vh, 300px);
   display: flex;

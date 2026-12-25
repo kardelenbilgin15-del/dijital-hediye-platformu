@@ -1,0 +1,153 @@
+/* ==========================================================================
+   KUTLA — Faz 34: Sevgililer Günü Kalp Atışı Töreni
+   ========================================================================== */
+
+.kalp-sahne {
+  position: relative;
+  width: min(62vw, 220px);
+  aspect-ratio: 240 / 220;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: torenKalpGiris 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.kalp-merkez-svg {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.kalp-sahne.kalp-atiyor .kalp-merkez-svg {
+  animation: torenKalpAtis 1.1s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+.kalp-sahne.kalp-genisliyor .kalp-merkez-svg {
+  transition:
+    transform 0.82s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.72s ease;
+  transform: scale(13);
+}
+
+/* Kalp atışıyla genişleyen ince ışık halkası */
+.kalp-isik-halka {
+  position: absolute;
+  left: 50%;
+  top: 49%;
+  width: 82%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  border: 1.5px solid var(--gt-kalp-halka, rgba(168, 56, 80, 0.45));
+  z-index: 1;
+  opacity: 0;
+  transform: translate3d(-50%, -50%, 0) scale(0.75);
+  animation: torenKalpHalka 1.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.kalp-halka-2 {
+  animation-delay: 0.22s;
+}
+
+/* Yükselen küçük kalpler */
+.kalp-yuksel-parca {
+  position: absolute;
+  left: var(--kx, 15%);
+  top: var(--ky, 80%);
+  width: 26px;
+  height: 26px;
+  opacity: 0;
+  animation: torenKucukKalpYuksel var(--ksure, 3.2s)
+    cubic-bezier(0.37, 0, 0.63, 1) var(--kgecikme, 0ms) infinite;
+}
+
+.kalp-yuksel-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes torenKalpGiris {
+  from {
+    opacity: 0;
+    transform: scale(0.78);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes torenKalpAtis {
+  0%, 100% {
+    transform: scale(1);
+  }
+  16% {
+    transform: scale(1.13);
+  }
+  30% {
+    transform: scale(0.98);
+  }
+  44% {
+    transform: scale(1.09);
+  }
+  66% {
+    transform: scale(1);
+  }
+}
+
+@keyframes torenKalpHalka {
+  0% {
+    opacity: 0.68;
+    transform: translate3d(-50%, -50%, 0) scale(0.76);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(1.75);
+  }
+}
+
+@keyframes torenKucukKalpYuksel {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 0, 0) scale(calc(var(--kolcek, 1) * 0.72));
+  }
+  18% {
+    opacity: 0.88;
+  }
+  78% {
+    opacity: 0.74;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(
+        calc(-50% + 14px),
+        -190px,
+        0
+      )
+      scale(var(--kolcek, 1));
+  }
+}
+
+@media (max-width: 640px) {
+  .kalp-sahne {
+    width: min(56vw, 185px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kalp-sahne,
+  .kalp-sahne.kalp-atiyor .kalp-merkez-svg,
+  .kalp-isik-halka {
+    animation: none !important;
+  }
+  .kalp-sahne.kalp-genisliyor .kalp-merkez-svg {
+    transform: scale(1.08);
+    transition: opacity 0.25s ease;
+  }
+  .kalp-yuksel-parca {
+    display: none;
+  }
+}

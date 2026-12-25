@@ -1168,6 +1168,54 @@ export const metinler = {
       gizlilikNotu:
         'Medya dosyaları şifreli oturum için geçici bağlantılarla güvenli şekilde sunulur.',
       anaSayfayaDon: 'Ana Sayfaya Dön',
+      dogumGunuToreni: {
+        dilekMesaji: 'Bir dilek tut...',
+        geriSayimSablonu: '{saniye} saniye sonra üfle...',
+        kutlamaMesaji: 'Dileğin gerçek olsun...',
+        ariaEtiketi: 'Doğum günü dilek töreni',
+      },
+      atlaButonu: 'Atla',
+      yildonumuToreni: {
+        mesaj: 'Birlikte yazdığımız hikâyenin yeni bir sayfası...',
+        ariaEtiketi: 'Yıldönümü mühürlü mektup töreni',
+      },
+      sevgililerGunuToreni: {
+        mesaj: 'Sana söylemek istediğim küçük bir şey var...',
+        ariaEtiketi: 'Sevgililer Günü kalp töreni',
+      },
+      annelerGunuToreni: {
+        mesaj: 'Sevginle büyüyen her şey için teşekkürler.',
+        ariaEtiketi: 'Anneler Günü açan çiçek töreni',
+      },
+      babalarGunuToreni: {
+        mesaj: 'Bize kattığın her şey için...',
+        baslangic: 'Bize kattığın',
+        vurgu: 'her şey',
+        son: 'için...',
+        ariaEtiketi: 'Babalar Günü yıldız amblemi töreni',
+      },
+      arkadaslikToreni: {
+        mesaj: 'Biriktirdiğimiz güzel anlar...',
+        ariaEtiketi: 'Arkadaşlık anı defteri töreni',
+      },
+      mezuniyetToreni: {
+        mesaj: 'Benim gözümde emeklerin...',
+        ariaEtiketi: 'Mezuniyet kiraz çiçeği başarı ağacı töreni',
+      },
+      yeniIsBasariToreni: {
+        mesaj: 'Işığın daha da parlasın.',
+        ariaEtiketi: 'Yeni iş ve başarı kıvılcım akışı töreni',
+      },
+      tesekkurToreni: {
+        mesaj: 'Her şey için...',
+        merkezBaslik: 'Teşekkür Ederim',
+        dilModu: 'tr',
+        ariaEtiketi: 'Teşekkür çok dilli katlanmış mektup töreni',
+      },
+      sanaOzelToreni: {
+        mesaj: 'Sana ayırdığım küçük dünyam...',
+        ariaEtiketi: 'Sana Özel Orion takımyıldızı töreni',
+      },
     },
     yasalSayfalar: {
       anaSayfayaDon: 'Ana Sayfaya Dön',
@@ -2402,6 +2450,54 @@ export const metinler = {
       gizlilikNotu:
         'Media files are served securely with temporary signed links for your unlocked session.',
       anaSayfayaDon: 'Back to Home',
+      dogumGunuToreni: {
+        dilekMesaji: 'Make a wish...',
+        geriSayimSablonu: 'Blow out the candles in {saniye}...',
+        kutlamaMesaji: 'May your wish come true...',
+        ariaEtiketi: 'Birthday wish and candle ceremony',
+      },
+      atlaButonu: 'Skip',
+      yildonumuToreni: {
+        mesaj: 'A new page in the story we write together...',
+        ariaEtiketi: 'Anniversary sealed letter ceremony',
+      },
+      sevgililerGunuToreni: {
+        mesaj: 'There is a little something I want to tell you...',
+        ariaEtiketi: "Valentine's Day beating heart ceremony",
+      },
+      annelerGunuToreni: {
+        mesaj: 'Thank you for everything that grows with your love.',
+        ariaEtiketi: "Mother's Day blooming flower ceremony",
+      },
+      babalarGunuToreni: {
+        mesaj: 'For everything you have given us...',
+        baslangic: 'For',
+        vurgu: 'everything',
+        son: 'you have given us...',
+        ariaEtiketi: "Father's Day constellation words ceremony",
+      },
+      arkadaslikToreni: {
+        mesaj: 'Beautiful memories we collected...',
+        ariaEtiketi: 'Friendship memory album ceremony',
+      },
+      mezuniyetToreni: {
+        mesaj: 'Your efforts in my eyes...',
+        ariaEtiketi: 'Graduation cherry blossom tree ceremony',
+      },
+      yeniIsBasariToreni: {
+        mesaj: 'May your light shine even brighter.',
+        ariaEtiketi: 'New job and success spark flow ceremony',
+      },
+      tesekkurToreni: {
+        mesaj: 'For everything...',
+        merkezBaslik: 'Thank You',
+        dilModu: 'en',
+        ariaEtiketi: 'Thank you multilingual folded note ceremony',
+      },
+      sanaOzelToreni: {
+        mesaj: 'My little world saved just for you...',
+        ariaEtiketi: 'Just for You Orion constellation ceremony',
+      },
     },
     yasalSayfalar: {
       anaSayfayaDon: 'Back to Home',

@@ -1,0 +1,219 @@
+/* ==========================================================================
+   KUTLA — Faz 35: Sana Özel — Orion (Avcı) Takımyıldızı & Geniş Kozmik Portal
+   ========================================================================== */
+
+.sana-ozel-toren {
+  background: radial-gradient(
+    ellipse at 50% 44%,
+    color-mix(in srgb, var(--gt-zemin-ikincil, #1c2444) 86%, var(--f35-altin, #d8b86a)) 0%,
+    var(--gt-zemin, #0f1326) 76%
+  );
+}
+
+.evren-nebula-katman {
+  background:
+    radial-gradient(circle at 22% 28%, rgba(255, 240, 212, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 78% 68%, rgba(216, 184, 106, 0.09) 0%, transparent 44%);
+}
+
+.evren-uzak-yildiz {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.4;
+  animation: evrenParildama 2.6s ease-in-out infinite alternate;
+}
+
+.evren-sahne-merkez {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.85rem, 2.5vw, 1.5rem);
+  width: min(94vw, 48rem);
+  text-align: center;
+}
+
+/* Geniş Kozmik Alan */
+.evren-kozmik-alan {
+  position: relative;
+  width: min(94vw, 680px);
+  height: clamp(230px, 50vh, 390px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.evren-kozmik-alan.evren-portal-parla {
+  transform: scale(1.1);
+}
+
+.evren-takimyildiz-svg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 12px rgba(255, 241, 191, 0.25));
+  transition:
+    opacity 1.35s ease,
+    transform 1.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.evren-kozmik-alan.evren-portal-parla .evren-takimyildiz-svg {
+  transform: scale(1.32);
+  opacity: 0.42;
+}
+
+/* Aşama 1: Önce kendi aralarında bağımsız yanıp sönen Orion ışık taneleri */
+.orion-yildiz-nokta {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation:
+    orionDogus 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    orionKirpis 1.1s ease-in-out infinite alternate;
+}
+
+/* Aşama 2: Sonradan çizilen ince Orion takımyıldızı bağlantıları */
+.orion-bag-hat {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.evren-kozmik-alan.orion-cizgi-aktif .orion-bag-hat {
+  opacity: 0.85;
+  animation: orionCizgiCiz 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Genişleyen Kozmik Portal Halkaları */
+.evren-portal-cekirdek {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.portal-halka {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  border: 1.5px solid color-mix(in srgb, var(--f35-altin-parlak, #fff1bf) 75%, transparent);
+  box-shadow:
+    0 0 32px color-mix(in srgb, var(--f35-altin, #d8b86a) 42%, transparent),
+    inset 0 0 28px color-mix(in srgb, var(--f35-altin-parlak, #fff1bf) 24%, transparent);
+  transform: scale(0.2);
+  transition:
+    opacity 1.1s ease,
+    transform 2.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portal-halka-1 {
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--f35-altin-parlak, #fff1bf) 65%, #ffffff) 0%,
+    color-mix(in srgb, var(--f35-altin, #d8b86a) 22%, transparent) 55%,
+    transparent 82%
+  );
+}
+
+.portal-halka-2 {
+  width: 240px;
+  height: 240px;
+}
+
+.portal-halka-3 {
+  width: 340px;
+  height: 340px;
+}
+
+.evren-kozmik-alan.evren-portal-parla .portal-halka-1 {
+  opacity: 0.96;
+  transform: scale(4.2);
+}
+
+.evren-kozmik-alan.evren-portal-parla .portal-halka-2 {
+  opacity: 0.72;
+  transform: scale(2.8);
+}
+
+.evren-kozmik-alan.evren-portal-parla .portal-halka-3 {
+  opacity: 0.45;
+  transform: scale(2.1);
+}
+
+.sana-ozel-toren.evren-portal-acik .evren-mesaj {
+  opacity: 0.92;
+  transition: opacity 0.6s ease;
+}
+
+@keyframes evrenParildama {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 0.92;
+  }
+}
+
+@keyframes orionDogus {
+  from {
+    opacity: 0;
+    transform: scale(0.25);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes orionKirpis {
+  from {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes orionCizgiCiz {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .evren-kozmik-alan {
+    height: clamp(185px, 34vh, 240px);
+  }
+  .evren-sahne-merkez {
+    padding-bottom: 3.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .evren-uzak-yildiz,
+  .orion-yildiz-nokta,
+  .orion-bag-hat {
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+  .evren-kozmik-alan.evren-portal-parla .portal-halka-1 {
+    transform: scale(1.2);
+    opacity: 0.45;
+  }
+}

@@ -13,6 +13,7 @@ import {
   vintageKapakBasligiHazirla,
 } from '../../veri/vintageEditorialYardimcilari';
 import { OtomatikVideoOynatici } from './OtomatikVideoOynatici';
+import { OrtamAnimasyonKatmani } from './OrtamAnimasyonMotoru';
 import { SablonMedyaSlotu, SablonMetinSlotu } from './SablonSlotAlanlari';
 import './VintageEditorialSite.css';
 
@@ -238,6 +239,8 @@ export function VintageEditorialSite({
 
     const barokMetin = vinMetin.barok || {};
     const aktifOzelGun = sablon.ozelGun || ozelGun || 'sanaOzel';
+    const animasyonOzelGun = ozelGun || sablon?.ozelGun || null;
+    const animasyonTema = sablon?.tasarimTemasi || tema?.anahtar || 'vintage';
     const heroBaslik = barokMetin.ozelGunBasliklari?.[aktifOzelGun] || {
       satir1: gunMetni?.ad || '',
       satir2: '',
@@ -281,6 +284,12 @@ export function VintageEditorialSite({
           <div className="vin-barok-ust-serit" aria-hidden="true" />
           <div className="vin-barok-hero-izgara">
             <div className="vin-barok-pudra-panel">
+              <OrtamAnimasyonKatmani
+                ozelGun={animasyonOzelGun}
+                tasarimTemasi={animasyonTema}
+                bolumKonumu="acilis"
+                yogunluk="dusuk"
+              />
               <div className="vin-barok-pudra-ic">
                 <div className="vin-barok-tarih-satir">
                   <span className="vin-barok-ucgen sol" aria-hidden="true" />
@@ -342,6 +351,11 @@ export function VintageEditorialSite({
 
         {/* BÖLÜM 2 — İlk Anı ve Not Kolajı */}
         <section className="vin-barok-bolum vin-barok-bolum-2">
+          <OrtamAnimasyonKatmani
+            ozelGun={animasyonOzelGun}
+            tasarimTemasi={animasyonTema}
+            bolumKonumu="baslikCevresi"
+          />
           <div className="vin-barok-ic-konteyner">
             <div className="vin-barok-kolaj-izgara">
               {/* Sol Sütun: Kare Çerçeveli Fotoğraf 2 + Not 1 */}
@@ -424,6 +438,11 @@ export function VintageEditorialSite({
 
         {/* BÖLÜM 3 — Parşömen Mektup (Not 4) ve Video */}
         <section className="vin-barok-bolum vin-barok-bolum-3">
+          <OrtamAnimasyonKatmani
+            ozelGun={animasyonOzelGun}
+            tasarimTemasi={animasyonTema}
+            bolumKonumu="mesaj"
+          />
           <div className="vin-barok-ic-konteyner">
             <div className="vin-barok-mektup-video-izgara">
               <div className="vin-barok-parsomen-sarici">
@@ -483,6 +502,11 @@ export function VintageEditorialSite({
 
         {/* BÖLÜM 4 — İkinci Fotoğraf Galerisi (Yazısız Asimetrik Duvar) */}
         <section className="vin-barok-bolum vin-barok-bolum-4">
+          <OrtamAnimasyonKatmani
+            ozelGun={animasyonOzelGun}
+            tasarimTemasi={animasyonTema}
+            bolumKonumu="galeri"
+          />
           <div className="vin-barok-ic-konteyner">
             <div className="vin-barok-galeri-izgara">
               <div className="vin-barok-galeri-oge vin-barok-galeri-sol">
@@ -526,6 +550,11 @@ export function VintageEditorialSite({
 
         {/* BÖLÜM 5 — Kapanış Şeridi */}
         <footer className="vin-barok-bolum vin-barok-bolum-5">
+          <OrtamAnimasyonKatmani
+            ozelGun={animasyonOzelGun}
+            tasarimTemasi={animasyonTema}
+            bolumKonumu="kapanis"
+          />
           <div className="vin-barok-kapanis-manzara">
             <img
               src={VINTAGE_GORSEL_YOLLARI.manzara}

@@ -1,0 +1,273 @@
+/* ==========================================================================
+   KUTLA — Faz 33: Doğum Günü Dilek & Mum Üfleme Giriş Töreni
+   Tema kimlikleriyle uyumlu, bulanıklık/neon efektlerinden arındırılmış tam ekran sahne.
+   ========================================================================== */
+
+.dogum-gunu-toren {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: radial-gradient(
+    circle at 50% 42%,
+    var(--toren-zemin-vurgu, #f5f2eb) 0%,
+    var(--toren-zemin, #faf8f5) 75%
+  );
+  color: var(--toren-baslik-renk, #161615);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: torenSahneGiris 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dogum-gunu-toren.toren-cikis {
+  opacity: 0;
+  transform: scale(1.018);
+  pointer-events: none;
+}
+
+.toren-sahne {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.25rem, 3vw, 2rem);
+  width: min(100%, 32rem);
+  text-align: center;
+}
+
+.toren-pasta-kapsam {
+  width: min(76vw, 340px);
+  animation: torenPastaGiris 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.toren-pasta-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Mum alevleri (yakılı durum) */
+.toren-alev-yanik {
+  animation: torenAlevTitresim 1.15s ease-in-out var(--mum-gecikme, 0s) infinite
+    alternate;
+}
+
+/* Üfleme anında koordineli alev sönüşü */
+.toren-alev-sondu {
+  animation: torenAlevSon 0.34s cubic-bezier(0.4, 0, 0.2, 1)
+    var(--sonme-gecikme, 0ms) forwards;
+}
+
+/* Fitillerden yükselen ince gerçekçi duman kıvrımı */
+.toren-duman-iz {
+  opacity: 0;
+  animation: torenDumanYuksel 1.15s cubic-bezier(0.22, 1, 0.36, 1)
+    calc(var(--sonme-gecikme, 0ms) + 80ms) forwards;
+}
+
+/* Mesaj ve Geri Sayım Tipografisi — Seçilen Tema Diline Uyarlanır */
+.toren-mesaj {
+  margin: 0;
+  font-size: clamp(1.55rem, 3.6vw, 2.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--toren-baslik-renk, #161615);
+  animation: torenYaziBelir 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.toren-tema-minimalist .toren-mesaj {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.toren-tema-vintage .toren-mesaj {
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0.015em;
+}
+
+.toren-tema-romantik .toren-mesaj {
+  font-family: 'Dancing Script', 'Great Vibes', 'Cormorant Garamond', cursive;
+  font-weight: 600;
+  font-size: clamp(1.85rem, 4.4vw, 3rem);
+}
+
+.toren-tema-eglenceli .toren-mesaj {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* Kutlama Konfeti Patlaması */
+.toren-konfeti-katman {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.toren-konfeti-parca {
+  position: absolute;
+  left: var(--kx, 50%);
+  top: var(--ky, 50%);
+  width: clamp(22px, 3.2vw, 30px);
+  height: clamp(22px, 3.2vw, 30px);
+  opacity: 0;
+  animation: torenKonfetiPatla 2.2s cubic-bezier(0.22, 1, 0.36, 1)
+    var(--kgecikme, 0ms) both;
+}
+
+.toren-konfeti-final .toren-konfeti-parca {
+  animation-duration: 1.15s;
+}
+
+.toren-konfeti-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Keyframe'ler */
+@keyframes torenSahneGiris {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes torenPastaGiris {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes torenAlevTitresim {
+  0% {
+    transform: scale(0.96, 1.02) rotate(-2.5deg);
+  }
+  50% {
+    transform: scale(1.04, 1.08) rotate(2deg);
+  }
+  100% {
+    transform: scale(0.98, 0.96) rotate(-1.5deg);
+  }
+}
+
+@keyframes torenAlevSon {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  45% {
+    opacity: 0.72;
+    transform: scale(0.75, 0.55) rotate(18deg) skewX(10deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.15, 0.1) rotate(26deg);
+  }
+}
+
+@keyframes torenDumanYuksel {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0) scaleY(0.4);
+  }
+  25% {
+    opacity: 0.85;
+    transform: translate3d(3px, -6px, 0) scaleY(0.85);
+  }
+  70% {
+    opacity: 0.52;
+    transform: translate3d(-4px, -20px, 0) scaleY(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(2px, -32px, 0) scaleY(1.25);
+  }
+}
+
+@keyframes torenYaziBelir {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes torenKonfetiPatla {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(0.45) rotate(0deg);
+  }
+  18% {
+    opacity: 0.94;
+  }
+  75% {
+    opacity: 0.82;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(
+        calc(-50% + var(--kdx, 0px)),
+        calc(-50% + var(--kdy, 0px)),
+        0
+      )
+      scale(1.04) rotate(calc(var(--kaci, 20deg) * 2));
+  }
+}
+
+/* Mobil ve Dar Ekranlar */
+@media (max-width: 640px) {
+  .toren-pasta-kapsam {
+    width: min(78vw, 290px);
+  }
+}
+
+/* Azaltılmış Hareket Tercihi (Erişilebilirlik) */
+@media (prefers-reduced-motion: reduce) {
+  .dogum-gunu-toren,
+  .toren-pasta-kapsam,
+  .toren-alev-yanik,
+  .toren-mesaj {
+    animation: none !important;
+  }
+
+  .toren-alev-sondu {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .toren-konfeti-katman {
+    display: none;
+  }
+
+  .toren-duman-iz {
+    animation: none !important;
+    opacity: 0.45 !important;
+  }
+}

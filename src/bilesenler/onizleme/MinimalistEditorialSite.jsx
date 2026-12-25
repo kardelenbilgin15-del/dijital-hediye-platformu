@@ -8,6 +8,7 @@ import {
   sablonSlotGorunumleriniHazirla,
 } from '../../veri/slotGosterimYardimcilari';
 import { OtomatikVideoOynatici } from './OtomatikVideoOynatici';
+import { OrtamAnimasyonKatmani } from './OrtamAnimasyonMotoru';
 import {
   SablonMedyaSlotu,
   SablonMetinSlotu,
@@ -174,6 +175,8 @@ export function MinimalistEditorialSite({
 
     const kanvaMetin = minMetin.kanva;
     const aktifOzelGun = sablon.ozelGun || ozelGun || 'sanaOzel';
+    const animasyonOzelGun = ozelGun || sablon?.ozelGun || null;
+    const animasyonTema = sablon?.tasarimTemasi || tema?.anahtar || 'minimalist';
     const acilisBasligi =
       kanvaMetin.ozelGunBasliklari?.[aktifOzelGun] || gunMetni.ad;
 
@@ -221,6 +224,12 @@ export function MinimalistEditorialSite({
             className="min-ed-kanva-ekran min-ed-kanva-acilis"
             aria-label={acilisBasligi}
           >
+            <OrtamAnimasyonKatmani
+              ozelGun={animasyonOzelGun}
+              tasarimTemasi={animasyonTema}
+              bolumKonumu="acilis"
+              yogunluk="dusuk"
+            />
             <header className="min-ed-kanva-ust">
               {hazirlayanSlot && (
                 <SablonMetinSlotu
@@ -287,6 +296,11 @@ export function MinimalistEditorialSite({
               className="min-ed-kanva-ekran min-ed-kanva-tanitim-bolum"
               aria-label={kanvaMetin.senBenimIcinBaslik}
             >
+              <OrtamAnimasyonKatmani
+                ozelGun={animasyonOzelGun}
+                tasarimTemasi={animasyonTema}
+                bolumKonumu="baslikCevresi"
+              />
               <div className="min-ed-kanva-baslik-satir">
                 <h2 className="min-ed-kanva-bolum-baslik">
                   {kanvaMetin.senBenimIcinBaslik}
@@ -334,6 +348,12 @@ export function MinimalistEditorialSite({
               className="min-ed-kanva-ekran min-ed-kanva-panoramik"
               aria-label={kanvaMetin.gununAnlamiBaslik}
             >
+              <OrtamAnimasyonKatmani
+                ozelGun={animasyonOzelGun}
+                tasarimTemasi={animasyonTema}
+                bolumKonumu="baslikCevresi"
+                yogunluk="dusuk"
+              />
               <div className="min-ed-kanva-baslik-satir">
                 <h2 className="min-ed-kanva-bolum-baslik">
                   {kanvaMetin.gununAnlamiBaslik}
@@ -375,6 +395,11 @@ export function MinimalistEditorialSite({
               className="min-ed-kanva-ekran min-ed-kanva-anilar"
               aria-label={kanvaMetin.anilarimizBaslik}
             >
+              <OrtamAnimasyonKatmani
+                ozelGun={animasyonOzelGun}
+                tasarimTemasi={animasyonTema}
+                bolumKonumu="galeri"
+              />
               <div className="min-ed-kanva-baslik-satir">
                 <h2 className="min-ed-kanva-bolum-baslik">
                   {kanvaMetin.anilarimizBaslik}
@@ -435,6 +460,11 @@ export function MinimalistEditorialSite({
           {/* BÖLÜM E (Ekran 5) — Tek Kıtalık Şiir (solda) ve Fotoğraf 6 (sağda) */}
           {(siirSlot?.gosterilsinMi || foto6Slot?.gosterilsinMi) && (
             <section className="min-ed-kanva-ekran min-ed-kanva-siir">
+              <OrtamAnimasyonKatmani
+                ozelGun={animasyonOzelGun}
+                tasarimTemasi={animasyonTema}
+                bolumKonumu="mesaj"
+              />
               <div className="min-ed-kanva-siir-sol">
                 {siirSlot && siirSlot.gosterilsinMi && (
                   <SablonMetinSlotu
@@ -469,6 +499,11 @@ export function MinimalistEditorialSite({
 
           {/* BÖLÜM F + G (Ekran 6) — İYİ Kİ VARSIN (Video 3 solda, Fotoğraf 7 sağda) ve Alt İmza */}
           <div className="min-ed-kanva-ekran min-ed-kanva-kapanis-ekran">
+            <OrtamAnimasyonKatmani
+              ozelGun={animasyonOzelGun}
+              tasarimTemasi={animasyonTema}
+              bolumKonumu="kapanis"
+            />
             {kapanisBolumuGorunurMu && (
               <section
                 className="min-ed-kanva-kapanis"

@@ -17,17 +17,20 @@ function baslangicDiliniOku() {
 /**
  * Tüm uygulama genelinde Türkçe (varsayılan) ve İngilizce dil yönetimini sağlar.
  */
-export function DilSaglayici({ children }) {
-  const [dil, setDil] = useState(baslangicDiliniOku);
+export function DilSaglayici({ children, depolamaKullan = true }) {
+  const [dil, setDil] = useState(() =>
+    depolamaKullan ? baslangicDiliniOku() : 'tr'
+  );
 
   useEffect(() => {
     document.documentElement.lang = dil;
+    if (!depolamaKullan) return;
     try {
       localStorage.setItem(DIL_DEPOLAMA_ANAHTARI, dil);
     } catch {
       // Depolama erişilemezse sessizce devam et
     }
-  }, [dil]);
+  }, [dil, depolamaKullan]);
 
   const diliDegistir = (yeniDil) => {
     if (yeniDil === 'tr' || yeniDil === 'en') {

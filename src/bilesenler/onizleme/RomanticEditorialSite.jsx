@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useDil } from '../../baglam/DilBaglami';
 import { sablonSlotGorunumleriniHazirla } from '../../veri/slotGosterimYardimcilari';
 import { publicVarlikYolu } from '../../veri/varlikYolu';
+import { OrtamAnimasyonKatmani } from './OrtamAnimasyonMotoru';
 import { SablonMedyaSlotu, SablonMetinSlotu } from './SablonSlotAlanlari';
 import './RomanticEditorialSite.css';
 
@@ -270,6 +271,8 @@ export function RomanticEditorialSite({
     ozelGun && romantikMetin.ozelGunBasliklari?.[ozelGun]
       ? ozelGun
       : 'sanaOzel';
+  const animasyonOzelGun = ozelGun || sablon?.ozelGun || null;
+  const animasyonTema = sablon?.tasarimTemasi || 'romantik';
   const zarfBaslik =
     romantikMetin.ozelGunBasliklari?.[ozelGunAnahtari] || gunMetni?.ad || '';
   const kapanisSabitIfade = romantikMetin.kapanisIfadesi || 'Seni çok seven';
@@ -315,6 +318,12 @@ export function RomanticEditorialSite({
           className="romantik-bolum romantik-bolum-1"
           aria-label={zarfBaslik}
         >
+          <OrtamAnimasyonKatmani
+            ozelGun={animasyonOzelGun}
+            tasarimTemasi={animasyonTema}
+            bolumKonumu="acilis"
+            yogunluk="dusuk"
+          />
           <div className="romantik-hero-izgara">
             <div className="romantik-zarf-sutun">
               <div className="romantik-zarf-kapsayici">
@@ -325,6 +334,18 @@ export function RomanticEditorialSite({
                   className="romantik-zarf-gorsel"
                   draggable={false}
                   decoding="async"
+                  onError={(olay) => {
+                    const gorsel = olay.currentTarget;
+                    if (gorsel.dataset.nfdDene) return;
+                    gorsel.dataset.nfdDene = '1';
+                    gorsel.src = encodeURI(
+                      publicVarlikYolu(
+                        'images/romantik/giriş yazısı yazılacak mektup.png'.normalize(
+                          'NFD'
+                        )
+                      )
+                    );
+                  }}
                 />
                 <div className="romantik-zarf-baslik-alan">
                   <h1 className="romantik-zarf-baslik">{zarfBaslik}</h1>
@@ -364,6 +385,11 @@ export function RomanticEditorialSite({
 
         {/* BÖLÜM 2–3 POLAROİD ANI ZAMAN ÇİZELGESİ (1 Sol -> 2 Sağ -> 3 Sol -> 4 Sağ) */}
         <div className="romantik-anilar-akisi" ref={anilarKapsayiciRef}>
+          <OrtamAnimasyonKatmani
+            ozelGun={animasyonOzelGun}
+            tasarimTemasi={animasyonTema}
+            bolumKonumu="galeri"
+          />
           <RomantikZamanCizgisi
             kapsayiciRef={anilarKapsayiciRef}
             kartRefleri={kartRefleri}
@@ -443,6 +469,11 @@ export function RomanticEditorialSite({
 
       {/* BÖLÜM 4 — Dantel Şeritli ve Bordo Kurdeleli Mektup (Yazı 5) */}
       <section className="romantik-bolum romantik-bolum-4">
+        <OrtamAnimasyonKatmani
+          ozelGun={animasyonOzelGun}
+          tasarimTemasi={animasyonTema}
+          bolumKonumu="mesaj"
+        />
         <div className="romantik-mektup-bolum-ici">
           <div className="romantik-mektup-cerceve">
             {/* Üst sabit oranlı dantel + fiyonk + dalgalı üst kenar katmanı */}
@@ -508,6 +539,12 @@ export function RomanticEditorialSite({
 
         <div className="romantik-kapanis-ortu" aria-hidden="true" />
         <div className="romantik-kapanis-isilti" aria-hidden="true" />
+        <OrtamAnimasyonKatmani
+          ozelGun={animasyonOzelGun}
+          tasarimTemasi={animasyonTema}
+          bolumKonumu="kapanis"
+          arkaKatmanZ={1}
+        />
 
         <div className="romantik-kapanis-icerik">
           <div className="romantik-imza-blok">

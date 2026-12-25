@@ -26,6 +26,8 @@
 }
 
 .enerjik-ed-bolum-ic {
+  position: relative;
+  z-index: 1;
   max-width: 1220px;
   margin: 0 auto;
   width: 100%;
@@ -185,6 +187,8 @@
 }
 
 .enerjik-ed-hero-panel {
+  position: relative;
+  overflow: hidden;
   background-color: #D7B4E8;
   display: flex;
   align-items: center;
@@ -194,6 +198,8 @@
 }
 
 .enerjik-ed-hero-panel-ic {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -307,6 +313,8 @@
 
 /* ═══ BÖLÜM 2: ÜÇLÜ KARE ANILAR GALERİSİ ═══ */
 .enerjik-ed-bolum2 {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   background-color: #FFC7DA;
   padding: clamp(5rem, 7vw, 6.25rem) clamp(1.25rem, 4vw, 3.25rem);
@@ -368,6 +376,8 @@
 }
 
 .enerjik-ed-bolum3-panel {
+  position: relative;
+  overflow: hidden;
   background-color: #D7B4E8;
   display: flex;
   align-items: center;
@@ -376,6 +386,8 @@
 }
 
 .enerjik-ed-bolum3-panel-ic {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 520px;
   display: flex;
@@ -448,6 +460,8 @@
 
 /* ═══ BÖLÜM 4: TURUNCU FAVORİLER BÖLÜMÜ ═══ */
 .enerjik-ed-bolum4 {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   background-color: #FF6B00;
   padding: clamp(4.75rem, 6.5vw, 5.75rem) clamp(1.25rem, 4vw, 3.25rem);
@@ -544,6 +558,8 @@
 
 /* ═══ BÖLÜM 5: MEKTUP & İMZA KAPANIŞI ═══ */
 .enerjik-ed-bolum5 {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   background-color: #FFC7DA;
   padding: clamp(5rem, 7vw, 6.5rem) clamp(1.25rem, 4vw, 3.25rem);

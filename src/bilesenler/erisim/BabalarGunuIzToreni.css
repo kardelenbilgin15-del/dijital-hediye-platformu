@@ -1,0 +1,125 @@
+/* ==========================================================================
+   KUTLA — Faz 35: Babalar Günü — Asimetrik Yıldızlar & Parlayan "her şey" Vurgusu
+   ========================================================================== */
+
+.babalar-asimetrik-yildiz {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0;
+  box-shadow: 0 0 10px color-mix(in srgb, var(--f35-altin-parlak, #fff4ce) 75%, transparent);
+  animation:
+    babalarDaginikYildiz 1.6s ease-in-out forwards,
+    babalarYildizNabiz 2.8s ease-in-out 1.4s infinite alternate;
+}
+
+.babalar-merkez-duzen {
+  width: min(94vw, 48rem);
+}
+
+.babalar-ana-cumle {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2em 0.36em;
+  text-align: center;
+  font-size: clamp(1.5rem, 3.6vw, 2.6rem);
+  line-height: 1.45;
+  color: color-mix(in srgb, var(--gt-yazi-renk, #f5efe3) 76%, transparent);
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gt-tema-minimalist .babalar-ana-cumle {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 300;
+}
+
+.gt-tema-vintage .babalar-ana-cumle {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.gt-tema-romantik .babalar-ana-cumle {
+  font-family: 'Dancing Script', 'Cormorant Garamond', cursive;
+  font-size: clamp(1.8rem, 4.2vw, 3rem);
+}
+
+.gt-tema-eglenceli .babalar-ana-cumle {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.babalar-ana-cumle.babalar-cumle-gorunur {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.babalar-duz-kelime {
+  opacity: 0.72;
+  transition: opacity 0.8s ease;
+}
+
+.babalar-ana-cumle.babalar-her-sey-parlak .babalar-duz-kelime {
+  opacity: 0.54;
+}
+
+.babalar-vurgu-kelime {
+  display: inline-block;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--f35-altin, #d8b86a) 68%, var(--gt-yazi-renk, #f5efe3));
+  opacity: 0.75;
+  transition:
+    color 0.9s ease,
+    opacity 0.9s ease,
+    text-shadow 0.9s ease,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.babalar-ana-cumle.babalar-cumle-gorunur .babalar-vurgu-kelime {
+  opacity: 0.94;
+}
+
+/* Final aşamada "her şey" yazısı diğer kelimelerden belirgin biçimde daha parlak */
+.babalar-ana-cumle.babalar-her-sey-parlak .babalar-vurgu-kelime {
+  opacity: 1;
+  color: #ffffff;
+  transform: scale(1.06);
+  text-shadow:
+    0 0 12px var(--f35-altin-parlak, #fff4ce),
+    0 0 28px var(--f35-altin, #d8b86a),
+    0 0 48px color-mix(in srgb, var(--f35-altin, #d8b86a) 75%, transparent);
+}
+
+@keyframes babalarDaginikYildiz {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+
+@keyframes babalarYildizNabiz {
+  from {
+    opacity: 0.42;
+  }
+  to {
+    opacity: 0.96;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .babalar-asimetrik-yildiz {
+    opacity: 0.85 !important;
+    animation: none !important;
+  }
+}

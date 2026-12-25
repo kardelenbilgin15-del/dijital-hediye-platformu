@@ -1,0 +1,223 @@
+/* ==========================================================================
+   KUTLA — Faz 34: Yıldönümü Mühürlü Aşk Mektubu Töreni
+   ========================================================================== */
+
+.mektup-sahne {
+  position: relative;
+  width: min(82vw, 336px);
+  aspect-ratio: 336 / 236;
+  perspective: 960px;
+  filter: drop-shadow(0 20px 36px rgba(24, 12, 14, 0.22));
+  animation: torenMektupGiris 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mektup-arka-duvar {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid;
+  border-radius: 3px;
+  z-index: 1;
+}
+
+.mektup-ic-kagit {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: 8%;
+  height: 76%;
+  border: 1px solid;
+  border-radius: 2px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transform-origin: bottom center;
+  transform: translate3d(0, 0, 0) scaleY(0.84);
+  transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+.mektup-sahne.mektup-acik .mektup-ic-kagit {
+  z-index: 4;
+  transform: translate3d(0, -46%, 0) scaleY(1);
+}
+
+.mektup-ic-kat-cizgisi {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 48%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.mektup-ic-hat-svg {
+  width: 78%;
+  height: auto;
+}
+
+.mektup-on-yuzey-svg {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.mektup-ust-kapak-mentese {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58.5%;
+  z-index: 5;
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition:
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    z-index 0s linear 0.35s;
+}
+
+.mektup-sahne.mektup-acik .mektup-ust-kapak-mentese {
+  transform: rotateX(174deg);
+  z-index: 1;
+}
+
+.mektup-ust-kapak-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Balmumu Mühür ve Kırılma Animasyonu */
+.mektup-muhur-kapsam {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: 68px;
+  height: 68px;
+  z-index: 6;
+  transform: translate3d(-50%, -50%, 0);
+}
+
+.mektup-muhur-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.mektup-muhur-parilti {
+  opacity: 0;
+  animation: torenMuhurParla 1.15s ease-in-out 0.25s both;
+}
+
+.mektup-muhur-sol,
+.mektup-muhur-sag {
+  transform-origin: center;
+  transition:
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.65s ease 0.2s;
+}
+
+.mektup-sahne.muhur-kirildi .mektup-muhur-sol {
+  transform: translate3d(-9px, 3px, 0) rotate(-13deg);
+  opacity: 0;
+}
+
+.mektup-sahne.muhur-kirildi .mektup-muhur-sag {
+  transform: translate3d(9px, 4px, 0) rotate(14deg);
+  opacity: 0;
+}
+
+/* Çevre Gül Yaprakları */
+.mektup-yaprak-parca {
+  position: absolute;
+  left: var(--yx, 10%);
+  top: var(--yy, 15%);
+  width: 28px;
+  height: 28px;
+  opacity: 0;
+  animation: torenYaprakSuzul 3.6s cubic-bezier(0.37, 0, 0.63, 1)
+    var(--ygecikme, 0ms) infinite;
+}
+
+.mektup-yaprak-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes torenMektupGiris {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes torenMuhurParla {
+  0% {
+    opacity: 0;
+    transform: translate3d(-24px, 0, 0);
+  }
+  45% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0);
+  }
+}
+
+@keyframes torenYaprakSuzul {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -20px, 0) rotate(var(--yaci, 0deg));
+  }
+  20% {
+    opacity: 0.86;
+  }
+  80% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(
+        calc(-50% + var(--ydx, 20px)),
+        calc(-50% + var(--ydy, 88px)),
+        0
+      )
+      rotate(calc(var(--yaci, 0deg) + 34deg));
+  }
+}
+
+@media (max-width: 640px) {
+  .mektup-sahne {
+    width: min(82vw, 290px);
+  }
+  .mektup-muhur-kapsam {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mektup-sahne {
+    animation: none !important;
+  }
+  .mektup-ust-kapak-mentese,
+  .mektup-ic-kagit,
+  .mektup-muhur-sol,
+  .mektup-muhur-sag {
+    transition-duration: 0.2s !important;
+  }
+  .mektup-yaprak-parca {
+    display: none;
+  }
+}

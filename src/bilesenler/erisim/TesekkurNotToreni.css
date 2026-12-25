@@ -1,0 +1,244 @@
+/* ==========================================================================
+   KUTLA — Faz 35: Teşekkür — 2 Katlamalı (Dikey+Yatay) Çok Dilli Tipografik Sayfa
+   ========================================================================== */
+
+.tesekkur-merkez {
+  width: min(100%, 38rem);
+}
+
+.tesekkur-sayfa-kapsam {
+  position: relative;
+  width: min(92vw, 460px);
+  height: clamp(275px, 50vh, 388px);
+  perspective: 1400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Katlı 1/4 Boyutlu Kapalı Kâğıt (Önce Dikey Açılır -> Sonra Yatay Katlanır/Açılır) */
+.tesekkur-katli-paket {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  background: var(--f35-not-kat, #e8e0d1);
+  border: 1.5px solid color-mix(in srgb, var(--f35-murekkep, #1a1917) 26%, transparent);
+  border-radius: 6px;
+  box-shadow: 0 18px 34px -14px rgba(0, 0, 0, 0.28);
+  z-index: 6;
+  transform-origin: center center;
+  transition:
+    width 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s ease,
+    background-color 0.8s ease;
+}
+
+/* 1. Dikey Kat Açılışı (Yatayda 2 kat genişler) */
+.tesekkur-sayfa-kapsam.kat-yatay-acik .tesekkur-katli-paket {
+  width: 100%;
+  height: 50%;
+  background: var(--f35-not-kagit, #fdfbf7);
+}
+
+/* 2. Yatay Kat Açılışı (Tam boy sayfaya dönüşür ve içerik belirir) */
+.tesekkur-sayfa-kapsam.kat-tam-acik .tesekkur-katli-paket {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.paket-kat-cizgi {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    transparent 52%,
+    rgba(0, 0, 0, 0.06) 100%
+  );
+}
+
+/* Tam Açılan Büyük Tipografi Sayfası */
+.tesekkur-acik-sayfa {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: clamp(0.9rem, 2.6vw, 1.45rem);
+  background: var(--f35-not-kagit, #fdfbf7);
+  border: 1.5px solid color-mix(in srgb, var(--f35-murekkep, #1a1917) 24%, transparent);
+  border-radius: 8px;
+  box-shadow: 0 26px 52px -22px rgba(0, 0, 0, 0.34);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  opacity: 0;
+  transform: scaleY(0.5);
+  transform-origin: center center;
+  transition:
+    opacity 0.65s ease 0.15s,
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tesekkur-sayfa-kapsam.kat-tam-acik .tesekkur-acik-sayfa {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+/* 4 Çeyrek İnce Kâğıt Kat İzleri */
+.sayfa-kat-dikey {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--f35-murekkep, #1a1917) 14%, transparent) 20%,
+    color-mix(in srgb, var(--f35-murekkep, #1a1917) 14%, transparent) 80%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+.sayfa-kat-yatay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in srgb, var(--f35-murekkep, #1a1917) 14%, transparent) 18%,
+    color-mix(in srgb, var(--f35-murekkep, #1a1917) 14%, transparent) 82%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* Çok Dilli Tipografi Duvarı */
+.tipografi-duvar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.22rem 0.56rem;
+  line-height: 1.18;
+  user-select: none;
+}
+
+.tesekkur-orta-satir {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.15rem 0;
+}
+
+.tipografi-yan {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.18rem 0.42rem;
+  line-height: 1.12;
+  user-select: none;
+}
+
+.tipo-kelime {
+  color: var(--f35-murekkep-soluk, rgba(26, 25, 23, 0.34));
+  white-space: nowrap;
+}
+
+.tipo-xs {
+  font-size: clamp(0.62rem, 1.5vw, 0.78rem);
+}
+
+.tipo-sm {
+  font-size: clamp(0.76rem, 1.8vw, 0.94rem);
+}
+
+.tipo-md {
+  font-size: clamp(0.88rem, 2.2vw, 1.12rem);
+}
+
+.tipo-duz {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 400;
+}
+
+.tipo-serif {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+}
+
+.tipo-italik {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Tam Ortadaki Büyük Ana Dil Vurgusu ("Teşekkür Ederim" / "Thank You") */
+.tesekkur-merkez-baslik-alani {
+  position: relative;
+  z-index: 3;
+  padding: 0.35rem 0.75rem;
+  margin: auto 0;
+}
+
+.tesekkur-merkez-baslik {
+  display: inline-block;
+  color: var(--f35-murekkep, #1a1917);
+  font-size: clamp(1.85rem, 5.2vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 0.75s ease 0.25s,
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+
+.gt-tema-minimalist .tesekkur-merkez-baslik {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.gt-tema-vintage .tesekkur-merkez-baslik {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+}
+
+.gt-tema-romantik .tesekkur-merkez-baslik {
+  font-family: 'Dancing Script', 'Cormorant Garamond', cursive;
+  font-size: clamp(2.1rem, 5.8vw, 3.15rem);
+}
+
+.gt-tema-eglenceli .tesekkur-merkez-baslik {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+}
+
+.tesekkur-sayfa-kapsam.kat-tam-acik .tesekkur-merkez-baslik {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tesekkur-katli-paket {
+    display: none;
+  }
+  .tesekkur-acik-sayfa,
+  .tesekkur-merkez-baslik {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

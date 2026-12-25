@@ -124,3 +124,22 @@
 .alici-hediye-ana {
   flex: 1;
 }
+
+.alici-toren-sonrasi-acilis {
+  animation: aliciTorenSonrasiGiris 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes aliciTorenSonrasiGiris {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alici-toren-sonrasi-acilis {
+    animation: none;
+  }
+}

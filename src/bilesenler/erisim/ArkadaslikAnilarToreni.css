@@ -1,0 +1,295 @@
+/* ==========================================================================
+   KUTLA — Faz 35: Arkadaşlık ("Biriktirdiğimiz güzel anlar...") Yakınlaşan Anı Defteri
+   ========================================================================== */
+
+.arkadaslik-merkez {
+  width: min(100%, 44rem);
+}
+
+.defter-sahne {
+  position: relative;
+  width: min(88vw, 412px);
+  height: clamp(220px, 48vw, 276px);
+  perspective: 1700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 1.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Kapağı açılınca tüm defter kullanıcıya doğru yaklaşarak büyür */
+.defter-sahne.defter-yakinlas {
+  transform: scale(1.19);
+}
+
+.defter-kitap-govde {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  transform-style: preserve-3d;
+  border-radius: 10px;
+  box-shadow: 0 26px 52px -20px rgba(0, 0, 0, 0.38);
+}
+
+.defter-sayfa {
+  position: relative;
+  padding: clamp(0.6rem, 2.2vw, 1.05rem);
+  background-color: var(--f35-sayfa, #fbf9f4);
+  background-image: linear-gradient(
+    to bottom,
+    transparent 91%,
+    color-mix(in srgb, var(--f35-sayfa-cizgi, #c9c2b6) 24%, transparent) 91%
+  );
+  background-size: 100% 21px;
+  border: 1.5px solid color-mix(in srgb, var(--f35-kapak, #262421) 34%, transparent);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.defter-sayfa-sol {
+  border-radius: 10px 0 0 10px;
+  border-right: none;
+  opacity: 0;
+  transition: opacity 0.45s ease 0.25s;
+}
+
+.defter-sahne.defter-kapak-acik .defter-sayfa-sol {
+  opacity: 1;
+}
+
+.defter-sayfa-sag {
+  border-radius: 0 10px 10px 0;
+}
+
+.defter-sirt-cizgi {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 16px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.09) 46%,
+    rgba(0, 0, 0, 0.16) 50%,
+    rgba(0, 0, 0, 0.06) 55%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Menteşe Sırtı Sol Kenardan Düzgün Sola Dönen 3D Yazısız Ön Kapak */
+.defter-on-kapak {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 50%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  z-index: 8;
+  transition:
+    transform 1.15s cubic-bezier(0.28, 0.85, 0.36, 1),
+    opacity 0.4s ease 0.9s;
+}
+
+.defter-sahne.defter-kapak-acik .defter-on-kapak {
+  transform: rotateY(-172deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.kapak-on-yuz,
+.kapak-ic-yuz {
+  position: absolute;
+  inset: 0;
+  border-radius: 3px 10px 10px 3px;
+  backface-visibility: hidden;
+}
+
+.kapak-on-yuz {
+  background: var(--f35-kapak, #262421);
+  border: 1.5px solid color-mix(in srgb, var(--f35-kapak-kenar, #bfa77a) 55%, transparent);
+  box-shadow: 0 18px 38px -14px rgba(0, 0, 0, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.kapak-ic-yuz {
+  background: var(--f35-sayfa, #fbf9f4);
+  transform: rotateY(180deg);
+  border-radius: 10px 3px 3px 10px;
+}
+
+.kapak-sirt-serit {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  background: rgba(0, 0, 0, 0.24);
+  border-radius: 3px 0 0 3px;
+}
+
+.kapak-dikis-cerceve {
+  width: 100%;
+  height: 100%;
+  border: 1px dashed color-mix(in srgb, var(--f35-kapak-kenar, #bfa77a) 52%, transparent);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kapak-kabartma-amblem {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.4px solid color-mix(in srgb, var(--f35-kapak-kenar, #bfa77a) 72%, transparent);
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.06);
+}
+
+.kapak-kose {
+  position: absolute;
+  right: 6px;
+  width: 14px;
+  height: 14px;
+  border-right: 2px solid var(--f35-kapak-kenar, #bfa77a);
+}
+
+.kapak-kose-ust {
+  top: 6px;
+  border-top: 2px solid var(--f35-kapak-kenar, #bfa77a);
+  border-top-right-radius: 4px;
+}
+
+.kapak-kose-alt {
+  bottom: 6px;
+  border-bottom: 2px solid var(--f35-kapak-kenar, #bfa77a);
+  border-bottom-right-radius: 4px;
+}
+
+/* İç Sayfalardaki Arkadaşlık Çizim Fotoğrafları ve Yazı Temsili Notlar */
+.ani-kart {
+  position: relative;
+  width: clamp(90px, 24vw, 136px);
+  padding: 6px 6px 8px;
+  background: #ffffff;
+  border: 1px solid color-mix(in srgb, var(--f35-sayfa-cizgi, #c9c2b6) 55%, transparent);
+  border-radius: 4px;
+  box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.34);
+  opacity: 0;
+  transition:
+    opacity 0.65s ease,
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ani-kart-sol {
+  align-self: flex-start;
+  transform: translate3d(-12px, -8px, 0) rotate(-6deg) scale(0.9);
+  transition-delay: 140ms;
+}
+
+.ani-kart-sag {
+  align-self: flex-end;
+  transform: translate3d(12px, 8px, 0) rotate(6deg) scale(0.9);
+  transition-delay: 300ms;
+}
+
+.defter-sahne.defter-kapak-acik .ani-kart-sol {
+  opacity: 1;
+  transform: translate3d(2px, 2px, 0) rotate(-3.5deg) scale(1);
+}
+
+.defter-sahne.defter-kapak-acik .ani-kart-sag {
+  opacity: 1;
+  transform: translate3d(-2px, -2px, 0) rotate(3deg) scale(1);
+}
+
+.ani-bant {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 34px;
+  height: 11px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: color-mix(in srgb, var(--f35-bant, #d6ccba) 88%, transparent);
+  border-radius: 2px;
+}
+
+.ani-cizim-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+}
+
+.ani-altyazi-cizgi {
+  display: block;
+  width: 82%;
+  height: 10px;
+  margin: 5px auto 0;
+}
+
+.ani-not-kagidi {
+  width: clamp(78px, 21vw, 118px);
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--f35-bant, #f3e4b2) 34%, #ffffff);
+  border-left: 2.5px solid var(--f35-vurgu, #3a3834);
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transition:
+    opacity 0.65s ease 360ms,
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 360ms;
+}
+
+.ani-not-sol {
+  align-self: flex-end;
+  transform: translateY(8px) rotate(2deg);
+}
+
+.ani-not-sag {
+  align-self: flex-start;
+  transform: translateY(-8px) rotate(-2deg);
+}
+
+.defter-sahne.defter-kapak-acik .ani-not-kagidi {
+  opacity: 1;
+  transform: translateY(0) rotate(0deg);
+}
+
+.ani-karalama-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 640px) {
+  .defter-sahne.defter-yakinlas {
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .defter-on-kapak {
+    display: none;
+  }
+  .defter-sayfa-sol,
+  .ani-kart,
+  .ani-not-kagidi {
+    opacity: 1 !important;
+  }
+  .defter-sahne.defter-yakinlas {
+    transform: scale(1.05);
+  }
+}

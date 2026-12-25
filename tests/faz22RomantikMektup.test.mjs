@@ -335,6 +335,11 @@ test('Faz 22 (4/6): 6 gercek gorsel dosyasi diskte mevcuttur ve 5 bolumlu Polaro
   assert.ok(jsx.includes('romantik-svg-cizgi'));
   assert.ok(jsx.includes('<circle'));
   assert.ok(jsx.includes('romantik-mektup-cerceve'));
+
+  const viteYapilandirma = oku('vite.config.js');
+  assert.ok(viteYapilandirma.includes('unicodeStatikVarlikEklentisi'));
+  assert.ok(viteYapilandirma.includes("normalize('NFC')"));
+  assert.ok(jsx.includes(".normalize("));
 });
 
 test('Faz 22 (5/6): Romantik Mektup yayinlama, sunucu dogrulama ve alici cozumlemesi 12 slot ile kadraji korur', async () => {

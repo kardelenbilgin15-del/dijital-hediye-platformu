@@ -1,5 +1,6 @@
 import { useId } from 'react';
 import { sablonSlotGorunumleriniHazirla } from '../../veri/slotGosterimYardimcilari';
+import { OrtamAnimasyonKatmani } from './OrtamAnimasyonMotoru';
 import { SablonMedyaSlotu, SablonMetinSlotu } from './SablonSlotAlanlari';
 import './EnerjikEditorialSite.css';
 
@@ -35,6 +36,8 @@ export function EnerjikEditorialSite({
   const altYayId = `enerjik-alt-yay-${monogramId}`;
 
   const gunAnahtari = ozelGun || sablon?.ozelGun || 'sanaOzel';
+  const animasyonOzelGun = ozelGun || sablon?.ozelGun || null;
+  const animasyonTema = sablon?.tasarimTemasi || 'eglenceli';
   const enerjikMetin = metin?.eglenceli?.enerjik || {};
   const gunKopya =
     enerjikMetin.ozelGunler?.[gunAnahtari] ||
@@ -152,6 +155,12 @@ export function EnerjikEditorialSite({
           </div>
 
           <div className="enerjik-ed-hero-panel">
+            <OrtamAnimasyonKatmani
+              ozelGun={animasyonOzelGun}
+              tasarimTemasi={animasyonTema}
+              bolumKonumu="acilis"
+              yogunluk="dusuk"
+            />
             <div className="enerjik-ed-hero-panel-ic">
               <h1 className="enerjik-ed-hero-baslik">
                 <span className="enerjik-ed-hero-satir">
@@ -204,6 +213,11 @@ export function EnerjikEditorialSite({
         className="enerjik-ed-bolum2"
         aria-label={gunKopya.galeriBaslik}
       >
+        <OrtamAnimasyonKatmani
+          ozelGun={animasyonOzelGun}
+          tasarimTemasi={animasyonTema}
+          bolumKonumu="galeri"
+        />
         <div className="enerjik-ed-bolum-ic">
           <div className="enerjik-ed-bolum-baslik-alani">
             <h2 className="enerjik-ed-bolum-baslik">{gunKopya.galeriBaslik}</h2>
@@ -257,6 +271,11 @@ export function EnerjikEditorialSite({
         aria-label={`${videoBaslik.duz || ''} ${videoBaslik.vurgu || ''}`.trim()}
       >
         <div className="enerjik-ed-bolum3-panel">
+          <OrtamAnimasyonKatmani
+            ozelGun={animasyonOzelGun}
+            tasarimTemasi={animasyonTema}
+            bolumKonumu="mesaj"
+          />
           <div className="enerjik-ed-bolum3-panel-ic">
             <h2 className="enerjik-ed-bolum3-baslik">
               <span>{videoBaslik.duz}</span>{' '}
@@ -331,6 +350,11 @@ export function EnerjikEditorialSite({
         className="enerjik-ed-bolum4"
         aria-label={`${gunKopya.favorilerBaslikSatir1 || ''} ${gunKopya.favorilerBaslikSatir2 || ''}`.trim()}
       >
+        <OrtamAnimasyonKatmani
+          ozelGun={animasyonOzelGun}
+          tasarimTemasi={animasyonTema}
+          bolumKonumu="baslikCevresi"
+        />
         <div className="enerjik-ed-bolum-ic">
           <div className="enerjik-ed-favoriler-izgara">
             <div className="enerjik-ed-favoriler-sol">
@@ -397,6 +421,11 @@ export function EnerjikEditorialSite({
 
       {/* ═══ BÖLÜM 5: EDİTORYAL MEKTUP & İMZA KAPANIŞI ═══ */}
       <footer className="enerjik-ed-bolum5" aria-label={gunKopya.mektupBaslik}>
+        <OrtamAnimasyonKatmani
+          ozelGun={animasyonOzelGun}
+          tasarimTemasi={animasyonTema}
+          bolumKonumu="kapanis"
+        />
         <div className="enerjik-ed-bolum-ic">
           <div className="enerjik-ed-bolum-baslik-alani">
             <h2 className="enerjik-ed-bolum-baslik">{gunKopya.mektupBaslik}</h2>

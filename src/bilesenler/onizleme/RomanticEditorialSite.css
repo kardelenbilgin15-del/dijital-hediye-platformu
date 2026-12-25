@@ -71,11 +71,14 @@
    ===================================================================== */
 
 .romantik-bolum-1 {
+  overflow: hidden;
   padding: clamp(2.5rem, 5.5vw, 4.75rem) clamp(1.25rem, 4.5vw, 4.25rem)
     clamp(2.25rem, 5vw, 4.25rem);
 }
 
 .romantik-hero-izgara {
+  position: relative;
+  z-index: 1;
   max-width: 78rem;
   margin: 0 auto;
   display: grid;
@@ -370,11 +373,14 @@
    ===================================================================== */
 
 .romantik-bolum-4 {
+  overflow: hidden;
   background-color: var(--rom-krem-zemin);
   padding: 0 clamp(0.75rem, 3vw, 2.5rem) clamp(3rem, 6vw, 5.25rem);
 }
 
 .romantik-mektup-bolum-ici {
+  position: relative;
+  z-index: 1;
   max-width: 76rem;
   margin: 0 auto;
 }
